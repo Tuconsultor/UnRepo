@@ -70,7 +70,12 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
           filterOpen: document.querySelector("#advancedFilters").open,
         };
       });
-      assert.equal(discovery.resources, 391, "Stage 1 modified the complete catalog");
+      const shadow = JSON.parse(fs.readFileSync("data/catalog.json", "utf8"));
+      assert.ok(Array.isArray(shadow.resources) && shadow.resources.length >= MIN_RESOURCES, "Versioned catalog missing or below baseline");
+      assert.equal(shadow.resource_count, shadow.resources.length, "Versioned count mismatch");
+      assert.equal(discovery.resources, shadow.resources.length, "Stage 1 modified the complete catalog");
+      const actualInventory = await page.evaluate(() => resources.map(r => ({title:r.title, url:r.url, desc:r.desc, category:r.category, tag:r.tag})));
+      assert.deepEqual(actualInventory, shadow.resources.map(r => ({title:r.title,url:r.source_url,desc:r.description,category:r.category,tag:r.tags[0]})), "Browser catalog differs from versioned inventory");
       assert.equal(discovery.guideCount, 5, "Guide and laboratory links were lost");
       assert.ok(discovery.searchTop < discovery.guideTop && discovery.guideTop < discovery.resultsTop,
         "Discovery-first visual ordering failed");
@@ -96,7 +101,7 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
         }
         return {total: resources.length, failures: failures.slice(0,12), failuresCount: failures.length};
       });
-      assert.equal(integrity.total, 391, "Stage 2 catalog count changed");
+      assert.equal(integrity.total, shadow.resources.length, "Stage 2 catalog count changed");
       assert.deepEqual(integrity.failures, [], "Stage 2 card invariants failed: " + integrity.failuresCount);
       assert.equal(integrity.failuresCount, 0, "Stage 2 contains altered resource content");
       assert.ok(await page.locator("#catalog .card .card-details").count() >= 24, "Cards lack semantic disclosure");
@@ -129,7 +134,44 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
         await page.locator("#catalog .card").first().screenshot({path: REPORT + "/stage2-card-" + width + ".png"});
       }
       await page.setViewportSize({width:1280, height:800});
-      console.log("PASS Stage 2 cards: 391/391 titles, descriptions, licenses, sources and cautions; disclosure + 5 widths");
+      console.log("PASS Stage 2 cards: " + integrity.total + "/" + shadow.resources.length + " titles, descriptions, licenses, sources and cautions; disclosure + 5 widths");
+      // Native UX: verify actual interactions, not just DOM presence.
+      if (await page.locator("#nxCommandOpen").count()) {
+        await page.locator("#search").focus();
+        await page.keyboard.press("Control+k");
+        await page.locator("#nxCommand").waitFor({state:"visible"});
+        assert.equal(await page.locator("#nxCommandInput").evaluate(el => el === document.activeElement),true);
+        await page.keyboard.press("ArrowDown");
+        assert.equal(await page.locator("#nxCommandList button").first().evaluate(el => el === document.activeElement),true);
+        await page.keyboard.press("ArrowUp");
+        await page.keyboard.press("Escape");
+        await page.locator("#nxCommand").waitFor({state:"hidden"});
+        assert.equal(await page.locator("#search").evaluate(el => el === document.activeElement),true,"Command focus not restored");
+        await page.locator("#nxCommandOpen").click();
+        await page.locator("#nxCommandInput").fill("AudioCraft");
+        await page.locator("#nxCommandList button").filter({hasText:"AudioCraft"}).first().click();
+        assert.equal(await page.locator("#search").inputValue(),"AudioCraft");
+        assert.ok((await page.locator("#catalog").textContent()).includes("AudioCraft"));
+        await page.locator("#clearFilters").click();
+        await page.locator("#catalog .card .card-details summary").first().click();
+        await page.locator("#catalog .card .favorite").first().click();
+        assert.ok((await page.locator("#nxToast").textContent()).includes("Guardado"));
+        assert.equal(await page.locator("#catalog .card .card-details").first().evaluate(el=>el.open),true);
+        assert.equal(await page.locator("#catalog .card .favorite").first().evaluate(el=>el===document.activeElement),true);
+        await page.locator("#catalog .card .favorite").first().click();
+        await page.locator("#catalog .card .card-details summary").first().click();
+        await page.context().grantPermissions(["clipboard-read","clipboard-write"],{origin:new URL(BASE).origin});
+        const firstUrl=await page.locator("#catalog .card a.external").first().getAttribute("href");
+        await page.locator("#catalog .card .nx-copy").first().click();
+        await page.waitForFunction(()=>document.querySelector("#nxToast").textContent.includes("copiado"));
+        assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),firstUrl);
+        await page.emulateMedia({reducedMotion:"reduce"});
+        await page.locator("#sort").selectOption("name");
+        assert.equal(await page.locator("#catalog .card").first().evaluate(el=>el.getAnimations().length),0,"Reduced motion not respected");
+        await page.locator("#sort").selectOption("original");
+        await page.emulateMedia({reducedMotion:"no-preference"});
+        console.log("PASS Native UX: shortcut, keyboard, focus, search, favorite feedback, disclosure, real clipboard and reduced motion");
+      }
       for (const [query, canonicalUrl] of PREVIEW_COHORT) {
         await page.locator("#search").fill(query);
         const links = await page.locator("#catalog .card a.external").evaluateAll(
@@ -311,6 +353,18 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
       assert.equal(await mobile.locator("#sidebar").evaluate(el => el.inert), true);
       assert.ok(await mobile.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 2),
         "Stage 1 caused mobile horizontal page overflow");
+      if (await mobile.locator("#nxCommandOpen").count()) {
+        await mobile.locator("#nxCommandOpen").click();
+        await mobile.locator("#nxCommand").waitFor({state:"visible"});
+        assert.ok(await mobile.locator("#nxCommand").evaluate(el=>{const r=el.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1}),"Mobile command dialog overflow");
+        await mobile.locator("#nxCommandInput").fill("AudioCraft");
+        await mobile.locator("#nxCommandList button").first().click();
+        assert.equal(await mobile.locator("#search").inputValue(),"AudioCraft");
+        await mobile.locator("#advancedFilters summary").click();
+        await mobile.locator("#clearFilters").click();
+        await mobile.locator("#advancedFilters summary").click();
+        console.log("PASS Native UX mobile command dialog and search");
+      }
       console.log("PASS Stage 1 mobile disclosure, accessible drawer and no page overflow");
     }
     await mobile.locator("#menuBtn").click();
