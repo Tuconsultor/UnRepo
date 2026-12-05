@@ -1192,7 +1192,7 @@ $("nxCommand").addEventListener("keydown",e=>{
   });
   let sequence = "";
   document.addEventListener("keydown", event => {
-    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.isComposing || dialog.open) return;
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.isComposing || dialog.open || $("nxCommand").open) return;
     if (event.target instanceof Element && event.target.closest('input,textarea,select,[contenteditable],[role="textbox"]')) return;
     if (event.key.length !== 1) return;
     sequence = (sequence + event.key.toLowerCase()).slice(-3);
