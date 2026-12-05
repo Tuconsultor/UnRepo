@@ -238,6 +238,29 @@ body{background:radial-gradient(ellipse at 85% 0%,#153047 0,transparent 37%),var
 .intelligence-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;max-width:100%;margin:0 0 10px;padding:10px 15px;border:1px solid #387e8b;border-radius:10px;background:#13313c;color:#baf6f2;text-decoration:none;font:600 12px/1.4 "Space Grotesk",system-ui,sans-serif;box-shadow:0 5px 17px #0309161f}
 .intelligence-cta:hover,.intelligence-cta:focus-visible{background:#1a4650;border-color:var(--ux-accent);color:#fff}
 @media(max-width:550px){.intelligence-cta{width:100%;margin-bottom:12px}}
+
+/* Nexus Native UX Phase 1: progressive enhancement, no external dependencies. */
+.nx-command-open{flex-shrink:0;min-height:44px;padding:6px 10px;font-size:12px}
+.nx-command-dialog{width:min(640px,calc(100% - 24px));max-height:min(78vh,680px);max-height:min(78dvh,680px);padding:0;border:1px solid #45677f;border-radius:18px;color:var(--text);background:#111d2d;box-shadow:0 22px 90px #000a;overflow:auto}
+.nx-command-dialog::backdrop{background:#060b15c9}
+.nx-command-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.nx-command-head h2{font-size:19px}
+.nx-command-body{padding:16px 18px}
+.nx-command-input{width:100%;min-height:48px;border:1px solid #56718c;border-radius:10px;background:#091524;color:var(--text);padding:10px 12px;font-size:16px}
+.nx-command-list{display:grid;gap:5px;margin:12px 0 0}
+.nx-command-option{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:12px;width:100%;min-height:48px;padding:10px 12px;border:1px solid transparent;border-radius:9px;color:var(--text);background:#18283d;overflow-wrap:anywhere}
+.nx-command-option:hover,.nx-command-option:focus-visible{border-color:var(--cyan);background:#20384a}
+.nx-command-option small{color:var(--muted);font-size:11px;flex-shrink:0}
+.nx-command-help{margin:8px 0;color:var(--muted);font-size:12px}
+.nx-toast{position:fixed;z-index:75;bottom:calc(14px + env(safe-area-inset-bottom));right:14px;max-width:min(390px,calc(100% - 28px));background:#162b3a;color:var(--text);border:1px solid #478198;border-radius:12px;padding:12px 16px;box-shadow:var(--shadow);overflow-wrap:anywhere}
+.nx-toast:empty{display:none}
+.nx-copy{background:#16283d;color:var(--text);border:1px solid #49607a;border-radius:8px;min-height:44px;min-width:44px;padding:6px 10px;font-size:12px}
+.nx-card-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.card-foot .tag{min-width:0;flex:1}
+.nx-card-actions .external{display:inline-flex;align-items:center;min-height:44px}
+.favorite{min-height:44px;min-width:44px}
+@media(max-width:550px){.nx-command-open{padding:6px 8px}.nx-command-dialog{margin:auto auto max(8px,env(safe-area-inset-bottom));max-height:85vh;max-height:85dvh;border-radius:18px 18px 10px 10px}.nx-command-head,.nx-command-body{padding:13px}.advanced-filters>summary{min-height:44px}.nx-card-actions{gap:4px}.nx-toast{left:14px;right:14px;max-width:none}}
+
 </style>
 <link rel="icon" type="image/png" href="./assets/social/unrepo-icon-2026.png"></head>
 <body>
@@ -268,7 +291,7 @@ body{background:radial-gradient(ellipse at 85% 0%,#153047 0,transparent 37%),var
 </section>
 <section class="search-panel" aria-label="Buscar y filtrar recursos">
 <label for="search" class="search-label">Buscar en el directorio</label>
-<div class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input id="search" autocomplete="off" type="search" placeholder="Ej. agentes de IA, RAG, pentesting, automatización…" aria-describedby="searchHelp"><span class="search-hint desktop-hint" aria-hidden="true">Ctrl / ⌘ + K</span></div>
+<div class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input id="search" autocomplete="off" type="search" placeholder="Ej. agentes de IA, RAG, pentesting, automatización…" aria-describedby="searchHelp"><button class="btn nx-command-open" id="nxCommandOpen" type="button" aria-haspopup="dialog" aria-controls="nxCommand" title="Ctrl o Cmd + K">⌘ Comandos</button></div>
 <p id="searchHelp" class="sr-only">Buscar por nombre, descripción o etiqueta. Los resultados se actualizan automáticamente.</p>
 <div class="filter-line">
 <div class="field"><label for="category">Categoría</label><select id="category"></select></div>
@@ -299,6 +322,17 @@ body{background:radial-gradient(ellipse at 85% 0%,#153047 0,transparent 37%),var
 </section>
 <footer class="footer"><span>© UnRepo · Curaduría tecnológica · Interfaz Nexus</span><span>Los enlaces externos pertenecen a sus respectivos autores.</span></footer>
 </main></div>
+
+<dialog class="nx-command-dialog" id="nxCommand" aria-labelledby="nxCommandTitle">
+<div class="nx-command-head"><h2 id="nxCommandTitle">Nexus Command Center</h2><button class="btn" type="button" id="nxCommandClose" aria-label="Cerrar comandos">×</button></div>
+<div class="nx-command-body">
+<label class="sr-only" for="nxCommandInput">Buscar recurso, categoría o acción</label>
+<input class="nx-command-input" id="nxCommandInput" type="search" autocomplete="off" placeholder="Busca recursos, categorías o acciones…" aria-describedby="nxCommandHelp">
+<p class="nx-command-help" id="nxCommandHelp">Escribe para buscar. Usa ↑ ↓ para navegar, Enter para seleccionar y Esc para cerrar.</p>
+<p class="sr-only" id="nxCommandStatus" role="status" aria-live="polite"></p>
+<div class="nx-command-list" id="nxCommandList" aria-label="Comandos disponibles"></div>
+</div></dialog>
+<div class="nx-toast" id="nxToast" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <dialog id="nexusSecret" class="nexus-secret" aria-labelledby="nexusSecretTitle" aria-describedby="nexusSecretSummary">
   <div class="nexus-secret-head"><span aria-hidden="true">✳ NEXUS / AUXILIARY ROUTES</span><button type="button" class="nexus-secret-close" id="nexusSecretClose" aria-label="Cerrar rutas ocultas">×</button></div>
@@ -997,17 +1031,17 @@ function options(select,items){select.replaceChildren();for(const [value,label] 
 function buildNav(){const nav=$("navigation");nav.replaceChildren();for(const [value,label,num] of [["all","Todo el directorio",resources.length],...categories.map(c=>[c,CATEGORY_NAMES[c]||c,countByCategory[c]])]){const btn=make("button","nav-btn");btn.type="button";btn.dataset.category=value;btn.setAttribute("aria-pressed",String(state.category===value));const left=make("span","nav-label",label);const right=make("b","",num);btn.append(left,right);btn.addEventListener("click",()=>{state.category=value;state.tag="all";state.limit=24;sync();closeMenu(mobileMenuQuery.matches);$("resultsTitle").scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});nav.append(btn)}}
 function updateTags(){const relevant=resources.filter(x=>state.category==="all"||x.category===state.category);const tags=[...new Set(relevant.map(x=>x.tag).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es"));if(state.tag!=="all"&&!tags.includes(state.tag))state.tag="all";options($("tag"),[["all","Todas las especialidades"],...tags.map(t=>[t,t])]);$("tag").value=state.tag}
 function results(){const q=normalized(state.search.trim());const words=q.split(/\s+/).filter(Boolean);const arr=resources.filter(x=>(state.category==="all"||x.category===state.category)&&(state.tag==="all"||x.tag===state.tag)&&(state.level==="all"||metadataFor(x).level===state.level)&&(state.license==="all"||metadataFor(x).license===state.license)&&(!state.favoritesOnly||favorites.has(x._id))&&words.every(w=>normalized([x.title,x.desc,x.category,x.tag,metadataFor(x).level,metadataFor(x).license,metadataFor(x).securityProfile,metadataFor(x).maturity,metadataFor(x).impact,metadataFor(x).sourceType].join(" ")).includes(w)));if(state.sort==="name")arr.sort((a,b)=>a.title.localeCompare(b.title,"es"));if(state.sort==="name-desc")arr.sort((a,b)=>b.title.localeCompare(a.title,"es"));if(state.sort==="category")arr.sort((a,b)=>a.category.localeCompare(b.category,"es")||a.title.localeCompare(b.title,"es"));return arr}
-function card(item){const article=make("article","card");const top=make("div","card-top");const symbol=make("span","card-symbol",ICONS[item.category]||"↗");symbol.setAttribute("aria-hidden","true");const fav=make("button","favorite",favorites.has(item._id)?"★":"☆");fav.type="button";fav.setAttribute("aria-pressed",String(favorites.has(item._id)));fav.setAttribute("aria-label",(favorites.has(item._id)?"Quitar de favoritos: ":"Guardar en favoritos: ")+item.title);fav.addEventListener("click",()=>{favorites.has(item._id)?favorites.delete(item._id):favorites.add(item._id);saveFavorites();sync()});const type=make("span","card-type",CATEGORY_NAMES[item.category]||item.category);top.append(symbol,type,fav);const h=make("h3","",item.title);const desc=make("p","resource-desc",item.desc||"Recurso disponible en su sitio original.");const meta=metadataFor(item);const facts=make("dl","resource-facts resource-facts-primary");const extraFacts=make("dl","resource-facts resource-facts-extra");let factIndex=0;for(const [label,value] of [["Nivel",meta.level+(meta.estimated?" (estimado)":"")],["Licencia",meta.license],...(meta.securityProfile?[["Perfil",meta.securityProfile]]:[]),...(meta.maturity?[["Madurez",meta.maturity]]:[]),...(meta.impact?[["Salto práctico",meta.impact]]:[]),...(meta.sourceType?[["Tipo",meta.sourceType]]:[])]){const group=make("div","fact");group.append(make("dt","",label),make("dd","",value));(factIndex++<2?facts:extraFacts).append(group)}
+function card(item){const article=make("article","card");article.dataset.nxKey=item._id;const top=make("div","card-top");const symbol=make("span","card-symbol",ICONS[item.category]||"↗");symbol.setAttribute("aria-hidden","true");const fav=make("button","favorite",favorites.has(item._id)?"★":"☆");fav.type="button";fav.setAttribute("aria-pressed",String(favorites.has(item._id)));fav.setAttribute("aria-label",(favorites.has(item._id)?"Quitar de favoritos: ":"Guardar en favoritos: ")+item.title);fav.addEventListener("click",()=>{favorites.has(item._id)?favorites.delete(item._id):favorites.add(item._id);saveFavorites();sync();nxNotify((favorites.has(item._id)?"Guardado en favoritos: ":"Retirado de favoritos: ")+item.title)});const type=make("span","card-type",CATEGORY_NAMES[item.category]||item.category);top.append(symbol,type,fav);const h=make("h3","",item.title);const desc=make("p","resource-desc",item.desc||"Recurso disponible en su sitio original.");const meta=metadataFor(item);const facts=make("dl","resource-facts resource-facts-primary");const extraFacts=make("dl","resource-facts resource-facts-extra");let factIndex=0;for(const [label,value] of [["Nivel",meta.level+(meta.estimated?" (estimado)":"")],["Licencia",meta.license],...(meta.securityProfile?[["Perfil",meta.securityProfile]]:[]),...(meta.maturity?[["Madurez",meta.maturity]]:[]),...(meta.impact?[["Salto práctico",meta.impact]]:[]),...(meta.sourceType?[["Tipo",meta.sourceType]]:[])]){const group=make("div","fact");group.append(make("dt","",label),make("dd","",value));(factIndex++<2?facts:extraFacts).append(group)}
 const gh=meta.remote;const githubInfo=make("div","github-info");if(gh){if(Number.isInteger(gh.stars))githubInfo.append(make("span","","★ "+gh.stars.toLocaleString("es-MX")+" estrellas"));if(gh.updated_at&&!Number.isNaN(Date.parse(gh.updated_at)))githubInfo.append(make("span","","Actualizado: "+new Date(gh.updated_at).toLocaleDateString("es-MX",{year:"numeric",month:"short",day:"numeric"})));if(gh.status==="not_verified")githubInfo.append(make("strong","archive-status","Sin verificar (dato anterior)"));
 else if(gh.archived===true||gh.status==="archived")githubInfo.append(make("strong","archive-status","Archivado"));
 else if(gh.disabled===true||gh.status==="disabled")githubInfo.append(make("strong","archive-status","Deshabilitado"));
 else if(gh.status==="available"||gh.archived===false){const updated=gh.updated_at?Date.parse(gh.updated_at):NaN;const days=Number.isFinite(updated)?Math.floor((Date.now()-updated)/86400000):null;githubInfo.append(make("span","",days===null?"Disponible · actividad desconocida":days>365?"Disponible · sin cambios publicados en +1 año":days>90?"Disponible · sin cambios publicados en 90 días":"Disponible · actividad reciente"));}
 if(gh.checked_at&&!Number.isNaN(Date.parse(gh.checked_at)))githubInfo.append(make("span","","Verificado: "+new Date(gh.checked_at).toLocaleDateString("es-MX",{day:"numeric",month:"short",year:"numeric"})));}
 const caution=make("p","resource-caution","Precaución: "+meta.caution);
-const details=make("details","card-details");const disclosure=make("summary","card-details-toggle","Detalles, actividad y precauciones");const detailContent=make("div","card-details-content");detailContent.append(extraFacts,githubInfo,caution);details.append(disclosure,detailContent);const foot=make("div","card-foot");const tag=make("span","tag",item.tag||CATEGORY_NAMES[item.category]||item.category);tag.title=item.tag||"";const link=make("a","external","Visitar ↗");link.href=item.url;link.target="_blank";link.rel="noopener noreferrer";link.setAttribute("aria-label","Visitar "+item.title+" (abre en nueva pestaña)");foot.append(tag,link);article.append(top,h,desc,facts,details,foot);return article}
+const details=make("details","card-details");const disclosure=make("summary","card-details-toggle","Detalles, actividad y precauciones");const detailContent=make("div","card-details-content");detailContent.append(extraFacts,githubInfo,caution);details.append(disclosure,detailContent);const foot=make("div","card-foot");const tag=make("span","tag",item.tag||CATEGORY_NAMES[item.category]||item.category);tag.title=item.tag||"";const link=make("a","external","Visitar ↗");link.href=item.url;link.target="_blank";link.rel="noopener noreferrer";link.setAttribute("aria-label","Visitar "+item.title+" (abre en nueva pestaña)");const copy=make("button","nx-copy","Copiar");copy.type="button";copy.setAttribute("aria-label","Copiar enlace de "+item.title);copy.addEventListener("click",()=>nxCopy(item.url));const actions=make("div","nx-card-actions");actions.append(copy,link);foot.append(tag,actions);article.append(top,h,desc,facts,details,foot);return article}
 function filterChip(label,action){const span=make("span","chip",label+" ");const btn=make("button","","×");btn.type="button";btn.setAttribute("aria-label","Quitar filtro "+label);btn.addEventListener("click",action);span.append(btn);return span}
 function renderChips(){const chips=$("activeFilters");chips.replaceChildren();if(state.category!=="all")chips.append(filterChip(CATEGORY_NAMES[state.category]||state.category,()=>{state.category="all";state.tag="all";sync()}));if(state.tag!=="all")chips.append(filterChip(state.tag,()=>{state.tag="all";sync()}));if(state.level!=="all")chips.append(filterChip("Nivel: "+state.level,()=>{state.level="all";sync()}));if(state.license!=="all")chips.append(filterChip("Licencia: "+state.license,()=>{state.license="all";sync()}));if(state.search.trim())chips.append(filterChip("Búsqueda: "+state.search,()=>{state.search="";$("search").value="";sync()}));if(state.favoritesOnly)chips.append(filterChip("Solo favoritos",()=>{state.favoritesOnly=false;sync()}))}
-function render(){const found=results();const target=$("catalog");target.replaceChildren();const page=found.slice(0,state.limit);for(const resource of page)target.append(card(resource));if(!found.length){const empty=make("div","empty");const title=make("strong","","Sin coincidencias");const message=make("p","","Prueba otra palabra, selecciona otra categoría o limpia los filtros para explorar todo el catálogo.");const clear=make("button","btn btn-primary","Limpiar filtros");clear.type="button";clear.addEventListener("click",clearAll);empty.append(title,message,clear);target.append(empty)}$("resultsInfo").textContent=found.length+" resultado"+(found.length===1?"":"s")+" · mostrando "+page.length;const more=$("loadMore");more.hidden=found.length<=state.limit;more.textContent="Mostrar más recursos ("+(found.length-state.limit)+" restantes) ↓";$("savedStat").textContent=favorites.size;const favToggle=$("favToggle");favToggle.setAttribute("aria-pressed",String(state.favoritesOnly));favToggle.innerHTML=state.favoritesOnly?"★ <span class='btn-text'>Favoritos</span>":"☆ <span class='btn-text'>Favoritos</span>";renderChips()}
+function render(){const found=results();const target=$("catalog");const nxBefore=nxSnapshot(target);target.replaceChildren();const page=found.slice(0,state.limit);for(const resource of page)target.append(card(resource));if(!found.length){const empty=make("div","empty");const title=make("strong","","Sin coincidencias");const message=make("p","","Prueba otra palabra, selecciona otra categoría o limpia los filtros para explorar todo el catálogo.");const clear=make("button","btn btn-primary","Limpiar filtros");clear.type="button";clear.addEventListener("click",clearAll);empty.append(title,message,clear);target.append(empty)}$("resultsInfo").textContent=found.length+" resultado"+(found.length===1?"":"s")+" · mostrando "+page.length;const more=$("loadMore");more.hidden=found.length<=state.limit;more.textContent="Mostrar más recursos ("+(found.length-state.limit)+" restantes) ↓";$("savedStat").textContent=favorites.size;const favToggle=$("favToggle");favToggle.setAttribute("aria-pressed",String(state.favoritesOnly));favToggle.innerHTML=state.favoritesOnly?"★ <span class='btn-text'>Favoritos</span>":"☆ <span class='btn-text'>Favoritos</span>";renderChips();nxRestore(target,nxBefore)}
 function sync(){updateTags();$("category").value=state.category;$("level").value=state.level;$("license").value=state.license;document.querySelectorAll(".nav-btn").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.category===state.category)));render()}
 function clearAll(){state.category="all";state.tag="all";state.level="all";state.license="all";state.search="";state.favoritesOnly=false;state.limit=24;$("search").value="";sync()}
 const mobileMenuQuery=window.matchMedia("(max-width:830px)");
@@ -1028,8 +1062,115 @@ $("favToggle").addEventListener("click",()=>{state.favoritesOnly=!state.favorite
 $("loadMore").addEventListener("click",()=>{state.limit+=24;render()});
 $("menuBtn").addEventListener("click",()=>setMenuState(!$("sidebar").classList.contains("open")));
 $("sidebarBackdrop").addEventListener("click",()=>closeMenu(true));
-document.addEventListener("keydown",e=>{const mobileOpen=mobileMenuQuery.matches&&$("sidebar").classList.contains("open");if(e.key==="Tab"&&mobileOpen){const controls=[...$("sidebar").querySelectorAll('a[href],button:not([disabled])')].filter(x=>x.getClientRects().length);if(controls.length){const first=controls[0],last=controls[controls.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();if(mobileOpen)closeMenu();$("search").focus()}if(e.key==="Escape"){if(mobileOpen){e.preventDefault();closeMenu(true)}else if(document.activeElement===$("search")){$("search").blur()}}});
+document.addEventListener("keydown",e=>{const mobileOpen=mobileMenuQuery.matches&&$("sidebar").classList.contains("open");if(e.key==="Tab"&&mobileOpen){const controls=[...$("sidebar").querySelectorAll('a[href],button:not([disabled])')].filter(x=>x.getClientRects().length);if(controls.length){const first=controls[0],last=controls[controls.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}}if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==="k"&&!e.isComposing){if($("nexusSecret").open)return;e.preventDefault();if($("nxCommand").open){$("nxCommand").close();return}if(mobileOpen)closeMenu();nxOpenCommand()}if(e.key==="Escape"){if(mobileOpen){e.preventDefault();closeMenu(true)}else if(document.activeElement===$("search")){$("search").blur()}}});
 document.addEventListener("pointerdown",e=>{if(mobileMenuQuery.matches&&$("sidebar").classList.contains("open")&&!$("sidebar").contains(e.target)&&!$("menuBtn").contains(e.target)&&!$("sidebarBackdrop").contains(e.target))closeMenu()});
+
+
+/* Native UX functions: declarations are hoisted before initial catalog render. */
+function nxNotify(message){
+  const el=$("nxToast");if(!el)return;
+  clearTimeout(nxNotify.timer);el.textContent=message;
+  nxNotify.timer=setTimeout(()=>{el.textContent=""},3500);
+}
+async function nxCopy(url){
+  try{
+    if(!navigator.clipboard||!navigator.clipboard.writeText)throw Error("Clipboard unavailable");
+    await navigator.clipboard.writeText(url);nxNotify("Enlace copiado al portapapeles.");
+  }catch(_){nxNotify("No se pudo copiar. Usa Visitar o el menú de tu navegador para copiar el enlace.")}
+}
+function nxSnapshot(target){
+  const cards=[...target.querySelectorAll("[data-nx-key]")];
+  const active=document.activeElement;
+  const activeCard=active instanceof Element?active.closest("[data-nx-key]"):null;
+  const role=activeCard&&target.contains(activeCard)?[".favorite",".nx-copy",".external","summary"].find(sel=>active.matches(sel)):null;
+  const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const rects=new Map(),expanded=new Set();
+  for(const card of cards){
+    if(card.querySelector("details[open]"))expanded.add(card.dataset.nxKey);
+    if(!reduce&&typeof card.animate==="function"&&rects.size<30){
+      const r=card.getBoundingClientRect();
+      if(r.bottom>0&&r.top<window.innerHeight)rects.set(card.dataset.nxKey,r);
+    }
+  }
+  return {rects,expanded,focusKey:role?activeCard.dataset.nxKey:null,role,reduce};
+}
+function nxRestore(target,before){
+  const cards=[...target.querySelectorAll("[data-nx-key]")];
+  for(const card of cards)if(before.expanded.has(card.dataset.nxKey)){const d=card.querySelector("details");if(d)d.open=true}
+  if(before.focusKey){
+    const same=cards.find(card=>card.dataset.nxKey===before.focusKey);
+    const focus=same?.querySelector(before.role)||$("favToggle");
+    focus?.focus({preventScroll:true});
+  }
+  if(before.reduce||!before.rects.size)return;
+  let count=0;
+  for(const card of cards){
+    if(count>=24)break;
+    const old=before.rects.get(card.dataset.nxKey);
+    if(!old||typeof card.animate!=="function")continue;
+    const now=card.getBoundingClientRect();
+    if(now.bottom<=0||now.top>=window.innerHeight)continue;
+    const dx=old.left-now.left,dy=old.top-now.top;
+    if(Math.abs(dx)+Math.abs(dy)<2||Math.abs(dy)>window.innerHeight)continue;
+    card.animate([{translate:dx+"px "+dy+"px"},{translate:"0px 0px"}],{duration:190,easing:"cubic-bezier(.2,.8,.2,1)"});
+    count++;
+  }
+}
+function nxOpenCommand(){
+  const d=$("nxCommand");if(d.open||$("nexusSecret").open)return;
+  if(typeof d.showModal!=="function"){$("search").focus();return}
+  nxOpenCommand.prior=document.activeElement;
+  $("nxCommandInput").value="";d.showModal();nxRenderCommands();$("nxCommandInput").focus();
+}
+function nxGoToCatalog(query,category){
+  clearAll();
+  if(category)state.category=category;
+  if(query){state.search=query;$("search").value=query}
+  sync();$("resultsTitle").setAttribute("tabindex","-1");
+  $("resultsTitle").focus({preventScroll:true});
+  $("resultsTitle").scrollIntoView({block:"start",behavior:"auto"});
+}
+function nxRenderCommands(){
+  const raw=$("nxCommandInput").value.trim(),q=normalized(raw),words=q.split(/\s+/).filter(Boolean);
+  const match=value=>words.every(w=>normalized(value).includes(w));
+  const commands=[
+    {label:"Explorar todo el directorio",kind:"Acción",run:()=>nxGoToCatalog()},
+    {label:"Mostrar favoritos",kind:"Acción",run:()=>{clearAll();state.favoritesOnly=true;sync();$("resultsTitle").setAttribute("tabindex","-1");$("resultsTitle").focus()}},
+    {label:"Abrir filtros avanzados",kind:"Acción",run:()=>{$("advancedFilters").open=true;$("tag").focus()}},
+    {label:"Buscar en el catálogo",kind:"Acción",run:()=>{$("search").focus()}},
+    ...[...document.querySelectorAll(".knowledge-hub a[href],.intelligence-cta[href]")].filter(a=>a.id!=="osintLabOpen").map(a=>({label:(a.closest("section")?.querySelector("strong")?.textContent||a.textContent).trim(),kind:"Guía / Lab",run:()=>{location.href=a.href}})),
+    ...categories.map(c=>({label:CATEGORY_NAMES[c]||c,kind:"Categoría",run:()=>nxGoToCatalog("",c)}))
+  ];
+  const rows=commands.filter(c=>match(c.label+" "+c.kind)).slice(0,raw?6:8);
+  if(raw){
+    rows.unshift({label:"Buscar «"+raw+"» en todo el catálogo",kind:"Búsqueda",run:()=>nxGoToCatalog(raw)});
+    const hits=resources.filter(r=>match([r.title,r.tag,r.category,CATEGORY_NAMES[r.category]||""].join(" "))).sort((a,b)=>Number(normalized(b.title).startsWith(q))-Number(normalized(a.title).startsWith(q))).slice(0,7);
+    rows.push(...hits.map(r=>({label:r.title,kind:"Recurso",run:()=>nxGoToCatalog(r.title)})));
+  }
+  const target=$("nxCommandList");target.replaceChildren();
+  for(const row of rows){
+    const b=make("button","nx-command-option");b.type="button";b.append(make("span","",row.label),make("small","",row.kind));
+    b.addEventListener("click",()=>{$("nxCommand").close();row.run()});target.append(b);
+  }
+  $("nxCommandStatus").textContent=rows.length+" comandos disponibles";
+}
+$("nxCommandOpen").addEventListener("click",nxOpenCommand);
+$("nxCommandClose").addEventListener("click",()=>$("nxCommand").close());
+$("nxCommand").addEventListener("close",()=>{
+  const prior=nxOpenCommand.prior;
+  if(document.activeElement===document.body||$("nxCommand").contains(document.activeElement))prior?.focus();
+  nxOpenCommand.prior=null;
+});
+$("nxCommandInput").addEventListener("input",nxRenderCommands);
+$("nxCommand").addEventListener("keydown",e=>{
+  if(e.isComposing)return;
+  const input=$("nxCommandInput"),buttons=[...$("nxCommandList").querySelectorAll("button")];
+  if(!buttons.length)return;
+  const index=buttons.indexOf(document.activeElement);
+  if(e.key==="ArrowDown"){e.preventDefault();buttons[Math.min(index+1,buttons.length-1)].focus()}
+  else if(e.key==="ArrowUp"&&index>=0){e.preventDefault();(index===0?input:buttons[index-1]).focus()}
+  else if(e.key==="Enter"&&document.activeElement===input){e.preventDefault();buttons[0].click()}
+});
 
 // Secreto de Nexus: escribir "xus" fuera de campos de texto o tocar ✳ cinco veces.
 (() => {
