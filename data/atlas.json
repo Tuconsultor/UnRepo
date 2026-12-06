@@ -1,0 +1,672 @@
+{
+  "schema_version": 1,
+  "editorial_protocol": "EIP-001",
+  "description": "Conexiones editoriales Atlas. Cada extremo remite a documentación primaria ya observada; la combinación es hipótesis no probada. Las relaciones explícitas se importan de knowledge-v2.json y la pertenencia temática se deriva de catalog.json.",
+  "editorial_edges": [
+    {
+      "source_id": "https://github.com/YosysHQ/yosys",
+      "target_id": "https://github.com/librelane/librelane",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Diseño digital: síntesis RTL y orquestación de implementación ASIC. Requiere comprobar versiones, PDK y configuración.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/YosysHQ/yosys",
+          "url": "https://github.com/YosysHQ/yosys/blob/main/README.md",
+          "blob_sha": "2ec76a196f9da29d793347f66e7a389aab7595eb"
+        },
+        {
+          "resource_id": "https://github.com/librelane/librelane",
+          "url": "https://github.com/librelane/librelane/blob/main/Readme.md",
+          "blob_sha": "fe55d07c91e6c2fdb7bb1301ffb199295ca3f773"
+        }
+      ]
+    },
+    {
+      "source_id": "https://github.com/librelane/librelane",
+      "target_id": "https://github.com/The-OpenROAD-Project/OpenROAD",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Flujo ASIC y diseño físico digital: etapas complementarias; comprobar herramientas y PDK compatibles.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/librelane/librelane",
+          "url": "https://github.com/librelane/librelane/blob/main/Readme.md",
+          "blob_sha": "fe55d07c91e6c2fdb7bb1301ffb199295ca3f773"
+        },
+        {
+          "resource_id": "https://github.com/The-OpenROAD-Project/OpenROAD",
+          "url": "https://github.com/The-OpenROAD-Project/OpenROAD/blob/master/README.md",
+          "blob_sha": "98de44bcad6f923bf8df1127128687f7794c72b8"
+        }
+      ]
+    },
+    {
+      "source_id": "https://github.com/open-webui/open-webui",
+      "target_id": "https://github.com/ggml-org/llama.cpp",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Interfaz para modelos e inferencia local; comprobar API compatible y configuración del servidor.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/open-webui/open-webui",
+          "url": "https://github.com/open-webui/open-webui/blob/main/README.md",
+          "blob_sha": "f2262f90c1de38190e3399919f162d53527a576a"
+        },
+        {
+          "resource_id": "https://github.com/ggml-org/llama.cpp",
+          "url": "https://github.com/ggml-org/llama.cpp/blob/master/README.md",
+          "blob_sha": "8f2b101415404dd3572543d2750ba6e957ceba5f"
+        }
+      ]
+    },
+    {
+      "source_id": "https://github.com/radareorg/radare2",
+      "target_id": "https://github.com/simh/simh",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Preservación informática: análisis estático de programas autorizados y simulación de arquitecturas históricas; validar formatos y arquitectura.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/radareorg/radare2",
+          "url": "https://github.com/radareorg/radare2/blob/master/README.md",
+          "blob_sha": "51aaf280797835b2d3f0008fb8ecf7cfef321ebd"
+        },
+        {
+          "resource_id": "https://github.com/simh/simh",
+          "url": "https://github.com/simh/simh/blob/master/README.md",
+          "blob_sha": "0cb1f9fc2f5fc44a7954572951a47bab85c8738d"
+        }
+      ]
+    },
+    {
+      "source_id": "https://github.com/mamedev/mame",
+      "target_id": "https://github.com/FreeCAD/FreeCAD",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Preservación de hardware: documentación del comportamiento histórico y diseño paramétrico de piezas; la emulación no acredita dimensiones físicas.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/mamedev/mame",
+          "url": "https://github.com/mamedev/mame/blob/master/README.md",
+          "blob_sha": "5aaa707b2073c41f9ac55431ef6f1e5d73d19b7d"
+        },
+        {
+          "resource_id": "https://github.com/FreeCAD/FreeCAD",
+          "url": "https://github.com/FreeCAD/FreeCAD/blob/main/README.md",
+          "blob_sha": "0716db79170e079ba431c5bc206e7e456ec3c5c9"
+        }
+      ]
+    },
+    {
+      "source_id": "https://github.com/sigrokproject/libsigrokdecode",
+      "target_id": "https://github.com/FreeCAD/FreeCAD",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Diagnóstico electrónico de equipos propios y documentación mecánica de reparación; no hay integración de datos demostrada.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/sigrokproject/libsigrokdecode",
+          "url": "https://github.com/sigrokproject/libsigrokdecode/blob/master/README",
+          "blob_sha": "301f235fefaa5228e581ffc5cdca4537d6bf7d06"
+        },
+        {
+          "resource_id": "https://github.com/FreeCAD/FreeCAD",
+          "url": "https://github.com/FreeCAD/FreeCAD/blob/main/README.md",
+          "blob_sha": "0716db79170e079ba431c5bc206e7e456ec3c5c9"
+        }
+      ]
+    },
+    {
+      "source_id": "https://github.com/strace/strace",
+      "target_id": "https://github.com/open-telemetry/opentelemetry-collector",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Diagnóstico de procesos Linux y telemetría de aplicaciones: niveles diferentes de observación, no conexión automática.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/strace/strace",
+          "url": "https://github.com/strace/strace/blob/master/README.md",
+          "blob_sha": "195cb8af2c6f87abd385890bfece31159999e902"
+        },
+        {
+          "resource_id": "https://github.com/open-telemetry/opentelemetry-collector",
+          "url": "https://github.com/open-telemetry/opentelemetry-collector/blob/main/README.md",
+          "blob_sha": "c028f80eb57181883987deb1386a4a3f04a31929"
+        }
+      ]
+    },
+    {
+      "source_id": "https://github.com/aide/aide",
+      "target_id": "https://github.com/sleuthkit/sleuthkit",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Integridad de archivos y análisis forense autorizado: comparar cambios con evidencia de sistemas propios; preservar cadena de custodia.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/aide/aide",
+          "url": "https://github.com/aide/aide/blob/master/README",
+          "blob_sha": "3684b64d45174eb9a83846c2729fde7f3f0d99ab"
+        },
+        {
+          "resource_id": "https://github.com/sleuthkit/sleuthkit",
+          "url": "https://github.com/sleuthkit/sleuthkit/blob/develop-4.1x/README.md",
+          "blob_sha": "3c3dbae7da9f13c13f400aadd914b2b8d1d7f905"
+        }
+      ]
+    },
+    {
+      "source_id": "https://github.com/ArchiveBox/ArchiveBox",
+      "target_id": "https://github.com/webrecorder/pywb",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Archivado web y reproducción de colecciones; comprobar formatos, permisos y fidelidad.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/ArchiveBox/ArchiveBox",
+          "url": "https://github.com/ArchiveBox/ArchiveBox/blob/dev/README.md",
+          "blob_sha": "cb2abfd712622b291c4e3c0b95bf23a05c8642ee"
+        },
+        {
+          "resource_id": "https://github.com/webrecorder/pywb",
+          "url": "https://github.com/webrecorder/pywb/blob/main/README.rst",
+          "blob_sha": "5b4b3511acf61b7df8099abf915db87899d837d8"
+        }
+      ]
+    },
+    {
+      "source_id": "https://github.com/internetarchive/heritrix3",
+      "target_id": "https://github.com/webrecorder/warcio",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Recolección web y lectura de formatos de archivo; comprobar exportaciones y versiones WARC.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/internetarchive/heritrix3",
+          "url": "https://github.com/internetarchive/heritrix3/blob/master/README.md",
+          "blob_sha": "1aca0afa67a1c28207c87ab38f0f294df513b429"
+        },
+        {
+          "resource_id": "https://github.com/webrecorder/warcio",
+          "url": "https://github.com/webrecorder/warcio/blob/master/README.rst",
+          "blob_sha": "1cb9b59ea2998220518d39958a46caec9119716f"
+        }
+      ]
+    },
+    {
+      "source_id": "https://github.com/webrecorder/warcio",
+      "target_id": "https://github.com/ipfs/kubo",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Conservación de archivos web y distribución por contenido de documentos públicos autorizados; disponibilidad y privacidad requieren controles propios.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/webrecorder/warcio",
+          "url": "https://github.com/webrecorder/warcio/blob/master/README.rst",
+          "blob_sha": "1cb9b59ea2998220518d39958a46caec9119716f"
+        },
+        {
+          "resource_id": "https://github.com/ipfs/kubo",
+          "url": "https://github.com/ipfs/kubo/blob/master/README.md",
+          "blob_sha": "3d198e79f553782f93b8f5cf21d80424a90ed89a"
+        }
+      ]
+    },
+    {
+      "source_id": "https://github.com/syncthing/syncthing",
+      "target_id": "https://github.com/ArchiveBox/ArchiveBox",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Continuidad de colecciones entre equipos propios; sincronización no sustituye respaldo y requiere política de acceso.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/syncthing/syncthing",
+          "url": "https://github.com/syncthing/syncthing/blob/main/README.md",
+          "blob_sha": "3167b1b4d3a85927d7dc4cd6d1fb98e22cd12a66"
+        },
+        {
+          "resource_id": "https://github.com/ArchiveBox/ArchiveBox",
+          "url": "https://github.com/ArchiveBox/ArchiveBox/blob/dev/README.md",
+          "blob_sha": "cb2abfd712622b291c4e3c0b95bf23a05c8642ee"
+        }
+      ]
+    },
+    {
+      "source_id": "https://github.com/OpenBMB/MiniCPM-OCR",
+      "target_id": "https://github.com/run-llama/llama_index",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Reconocimiento documental e indexación; validar estructura de salida y exactitud antes de ingestión.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/OpenBMB/MiniCPM-OCR",
+          "url": "https://github.com/OpenBMB/MiniCPM-OCR/blob/main/README.md",
+          "blob_sha": "49d8bf99be0365563973d4c0635d9bb36a0274be"
+        },
+        {
+          "resource_id": "https://github.com/run-llama/llama_index",
+          "url": "https://github.com/run-llama/llama_index/blob/main/README.md",
+          "blob_sha": "572527a8f5293bcf001366da01e51549280ff2e0"
+        }
+      ]
+    },
+    {
+      "source_id": "https://github.com/Zipstack/unstract",
+      "target_id": "https://github.com/postgres/postgres",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Extracción estructurada de documentos y almacenamiento relacional; definir esquema y validación de campos.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/Zipstack/unstract",
+          "url": "https://github.com/Zipstack/unstract/blob/main/README.md",
+          "blob_sha": "8544270e4c62a64af016a0a3caf3f4fa34588e8b"
+        },
+        {
+          "resource_id": "https://github.com/postgres/postgres",
+          "url": "https://github.com/postgres/postgres/blob/master/README.md",
+          "blob_sha": "f6104c038b3d5c69e7dc058aa4518c3cbcf56731"
+        }
+      ]
+    },
+    {
+      "source_id": "https://github.com/HKUDS/LightRAG",
+      "target_id": "https://github.com/getzep/graphiti",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Recuperación documental y grafos temporales; posible arquitectura de conocimiento, no integración comprobada.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/HKUDS/LightRAG",
+          "url": "https://github.com/HKUDS/LightRAG/blob/main/README.md",
+          "blob_sha": "ec48f5aede2ff302ca5894109bd3b5996d0101f1"
+        },
+        {
+          "resource_id": "https://github.com/getzep/graphiti",
+          "url": "https://github.com/getzep/graphiti/blob/main/README.md",
+          "blob_sha": "4e64c5b8c985affb5a90aed69869eb03df040bc5"
+        }
+      ]
+    },
+    {
+      "source_id": "https://github.com/topoteretes/cognee",
+      "target_id": "https://github.com/mem0ai/mem0",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Memoria de agentes y organización de conocimiento: comparar alcances y redundancia antes de combinar.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/topoteretes/cognee",
+          "url": "https://github.com/topoteretes/cognee/blob/main/README.md",
+          "blob_sha": "f59ba46b83f79864dd56bcfc95596b993c6ef8ca"
+        },
+        {
+          "resource_id": "https://github.com/mem0ai/mem0",
+          "url": "https://github.com/mem0ai/mem0/blob/main/README.md",
+          "blob_sha": "c71164f0f7ee7e7f89935eeeaf83356d4b713b3f"
+        }
+      ]
+    },
+    {
+      "source_id": "https://github.com/github/spec-kit",
+      "target_id": "https://github.com/obra/superpowers",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Especificación y metodología de desarrollo asistido; adaptar procesos sin duplicar instrucciones.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/github/spec-kit",
+          "url": "https://github.com/github/spec-kit/blob/main/README.md",
+          "blob_sha": "a4ea4f520add603de250c59f96037f0eb7be46e5"
+        },
+        {
+          "resource_id": "https://github.com/obra/superpowers",
+          "url": "https://github.com/obra/superpowers/blob/main/README.md",
+          "blob_sha": "c5bb59fdaf17ba154e803c549cd71a73ef36c24b"
+        }
+      ]
+    },
+    {
+      "source_id": "https://github.com/agentsmd/agents.md",
+      "target_id": "https://github.com/github/github-mcp-server",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Contexto de ingeniería y acceso autorizado a repositorios; las instrucciones externas no adquieren autoridad.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/agentsmd/agents.md",
+          "url": "https://github.com/agentsmd/agents.md/blob/main/README.md",
+          "blob_sha": "8ce701e74909d5f08e2810380e0ff15f547aa0c8"
+        },
+        {
+          "resource_id": "https://github.com/github/github-mcp-server",
+          "url": "https://github.com/github/github-mcp-server/blob/main/README.md",
+          "blob_sha": "ab7377f1271c4630868c9b692bb13499d3eae77f"
+        }
+      ]
+    },
+    {
+      "source_id": "https://github.com/gastownhall/beads",
+      "target_id": "https://github.com/restatedev/restate",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Seguimiento persistente de tareas y ejecución durable: posible separación entre estado del proyecto y ejecución.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/gastownhall/beads",
+          "url": "https://github.com/gastownhall/beads/blob/main/README.md",
+          "blob_sha": "a0885754b72a9a9bddf8a7f9e412c27b63696051"
+        },
+        {
+          "resource_id": "https://github.com/restatedev/restate",
+          "url": "https://github.com/restatedev/restate/blob/main/README.md",
+          "blob_sha": "6ef156693eb3452f01e17d4e4e69d9b4fcfa22bb"
+        }
+      ]
+    },
+    {
+      "source_id": "https://github.com/dbos-inc/dbos-transact-py",
+      "target_id": "https://github.com/postgres/postgres",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Persistencia y flujos durables sobre PostgreSQL; el README de DBOS declara esa base, pero esta ficha es una complementariedad hasta verificar versión.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/dbos-inc/dbos-transact-py",
+          "url": "https://github.com/dbos-inc/dbos-transact-py/blob/main/README.md",
+          "blob_sha": "0673b0f91d427905e684b436d8edac0b100e66f1"
+        },
+        {
+          "resource_id": "https://github.com/postgres/postgres",
+          "url": "https://github.com/postgres/postgres/blob/master/README.md",
+          "blob_sha": "f6104c038b3d5c69e7dc058aa4518c3cbcf56731"
+        }
+      ]
+    },
+    {
+      "source_id": "https://github.com/windmill-labs/windmill",
+      "target_id": "https://github.com/open-telemetry/opentelemetry-collector",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Orquestación de procesos y observabilidad; comprobar exportadores y controles de datos.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/windmill-labs/windmill",
+          "url": "https://github.com/windmill-labs/windmill/blob/main/README.md",
+          "blob_sha": "b7505151d3c748be012b5d7ec541df9bd484a035"
+        },
+        {
+          "resource_id": "https://github.com/open-telemetry/opentelemetry-collector",
+          "url": "https://github.com/open-telemetry/opentelemetry-collector/blob/main/README.md",
+          "blob_sha": "c028f80eb57181883987deb1386a4a3f04a31929"
+        }
+      ]
+    },
+    {
+      "source_id": "https://github.com/triggerdotdev/trigger.dev",
+      "target_id": "https://github.com/nats-io/nats-server",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Tareas durables y mensajería entre servicios; evaluar semántica de entrega e idempotencia.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/triggerdotdev/trigger.dev",
+          "url": "https://github.com/triggerdotdev/trigger.dev/blob/main/README.md",
+          "blob_sha": "8ae394c507daccc0637f43beac72686ba930bde8"
+        },
+        {
+          "resource_id": "https://github.com/nats-io/nats-server",
+          "url": "https://github.com/nats-io/nats-server/blob/main/README.md",
+          "blob_sha": "4487552a792652c3e95d504e7b2f55507fdce05b"
+        }
+      ]
+    },
+    {
+      "source_id": "https://github.com/celery/celery",
+      "target_id": "https://github.com/taskforcesh/bullmq",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Alternativas para colas distribuidas en distintos ecosistemas; no se declara interoperabilidad.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/celery/celery",
+          "url": "https://github.com/celery/celery/blob/main/README.rst",
+          "blob_sha": "ed05384fb32e41a334d1ecb63ca1fdbecb6eaae0"
+        },
+        {
+          "resource_id": "https://github.com/taskforcesh/bullmq",
+          "url": "https://github.com/taskforcesh/bullmq/blob/master/README.md",
+          "blob_sha": "8ee86e62620cb310643f186ec66315475c1d69ed"
+        }
+      ]
+    },
+    {
+      "source_id": "https://github.com/valkey-io/valkey",
+      "target_id": "https://github.com/taskforcesh/bullmq",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Servidor de estructuras de datos y cola basada en Redis; compatibilidad concreta debe probarse.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/valkey-io/valkey",
+          "url": "https://github.com/valkey-io/valkey/blob/unstable/README.md",
+          "blob_sha": "70351d4789027f73dbcd4baba1299ad77c33efda"
+        },
+        {
+          "resource_id": "https://github.com/taskforcesh/bullmq",
+          "url": "https://github.com/taskforcesh/bullmq/blob/master/README.md",
+          "blob_sha": "8ee86e62620cb310643f186ec66315475c1d69ed"
+        }
+      ]
+    },
+    {
+      "source_id": "https://github.com/argoproj/argo-workflows",
+      "target_id": "https://github.com/open-telemetry/opentelemetry-collector",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Flujos de contenedores y observabilidad; verificar componentes de instrumentación.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/argoproj/argo-workflows",
+          "url": "https://github.com/argoproj/argo-workflows/blob/main/README.md",
+          "blob_sha": "3cd4ee13478c7f9b3f4ef7f80431fe57eedc3bf1"
+        },
+        {
+          "resource_id": "https://github.com/open-telemetry/opentelemetry-collector",
+          "url": "https://github.com/open-telemetry/opentelemetry-collector/blob/main/README.md",
+          "blob_sha": "c028f80eb57181883987deb1386a4a3f04a31929"
+        }
+      ]
+    },
+    {
+      "source_id": "https://github.com/facebookresearch/demucs",
+      "target_id": "https://github.com/audacity/audacity",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Separación de fuentes y edición de audio autorizado; comprobar formatos de exportación.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/facebookresearch/demucs",
+          "url": "https://github.com/facebookresearch/demucs/blob/main/README.md",
+          "blob_sha": "fe7e77b992b7918eba9491119d313abf5bc3eff1"
+        },
+        {
+          "resource_id": "https://github.com/audacity/audacity",
+          "url": "https://github.com/audacity/audacity/blob/master/README.md",
+          "blob_sha": "92c12c2c1853859cd008f4728563ba62f5d046c4"
+        }
+      ]
+    },
+    {
+      "source_id": "https://github.com/audacity/audacity",
+      "target_id": "https://github.com/KDE/kdenlive",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Edición de audio y montaje audiovisual; intercambio de archivos, no integración demostrada.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/audacity/audacity",
+          "url": "https://github.com/audacity/audacity/blob/master/README.md",
+          "blob_sha": "92c12c2c1853859cd008f4728563ba62f5d046c4"
+        },
+        {
+          "resource_id": "https://github.com/KDE/kdenlive",
+          "url": "https://github.com/KDE/kdenlive/blob/master/README.md",
+          "blob_sha": "aafacd56d79aeb85ff57fe1cfbbfd8e6a585db6d"
+        }
+      ]
+    },
+    {
+      "source_id": "https://github.com/Breakthrough/PySceneDetect",
+      "target_id": "https://github.com/Zulko/moviepy",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Detección de escenas y edición programática; validar tiempos de corte y formatos.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/Breakthrough/PySceneDetect",
+          "url": "https://github.com/Breakthrough/PySceneDetect/blob/main/README.md",
+          "blob_sha": "496afba8e5fa8113e688030742e825bd711b13b1"
+        },
+        {
+          "resource_id": "https://github.com/Zulko/moviepy",
+          "url": "https://github.com/Zulko/moviepy/blob/master/README.md",
+          "blob_sha": "2698836557c653908df0f866da020b7f636fd1d1"
+        }
+      ]
+    },
+    {
+      "source_id": "https://github.com/Zulko/moviepy",
+      "target_id": "https://github.com/KDE/kdenlive",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Edición programática y montaje manual; evaluar intercambio mediante archivos renderizados.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/Zulko/moviepy",
+          "url": "https://github.com/Zulko/moviepy/blob/master/README.md",
+          "blob_sha": "2698836557c653908df0f866da020b7f636fd1d1"
+        },
+        {
+          "resource_id": "https://github.com/KDE/kdenlive",
+          "url": "https://github.com/KDE/kdenlive/blob/master/README.md",
+          "blob_sha": "aafacd56d79aeb85ff57fe1cfbbfd8e6a585db6d"
+        }
+      ]
+    },
+    {
+      "source_id": "https://github.com/CS-SI/Orekit",
+      "target_id": "https://github.com/nasa/openmct",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Modelado orbital y visualización de series temporales; requiere transformación de datos y backend propio, no operación real de misión.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/CS-SI/Orekit",
+          "url": "https://github.com/CS-SI/Orekit/blob/develop/README.md",
+          "blob_sha": "1af9ac45d9c04bf139a69d8c9a5d305e30c30d98"
+        },
+        {
+          "resource_id": "https://github.com/nasa/openmct",
+          "url": "https://github.com/nasa/openmct/blob/master/README.md",
+          "blob_sha": "a88036f481ab0c3c6e73c44bfc4daf934b45d792"
+        }
+      ]
+    },
+    {
+      "source_id": "https://github.com/open-ephys/plugin-GUI",
+      "target_id": "https://github.com/nasa/openmct",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Adquisición de datos científicos y visualización genérica de telemetría; hipótesis interdisciplinaria sin integración clínica ni técnica probada.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/open-ephys/plugin-GUI",
+          "url": "https://github.com/open-ephys/plugin-GUI/blob/main/README.md",
+          "blob_sha": "cdda9da2a22e31f5e534a53dccedc371a50fb1e9"
+        },
+        {
+          "resource_id": "https://github.com/nasa/openmct",
+          "url": "https://github.com/nasa/openmct/blob/master/README.md",
+          "blob_sha": "a88036f481ab0c3c6e73c44bfc4daf934b45d792"
+        }
+      ]
+    },
+    {
+      "source_id": "https://github.com/OpenBCI/OpenBCI_GUI",
+      "target_id": "https://github.com/open-ephys/plugin-GUI",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Interfaces de investigación electrofisiológica con hardware distinto; comparar capacidades y compatibilidad, no asumir interoperabilidad.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/OpenBCI/OpenBCI_GUI",
+          "url": "https://github.com/OpenBCI/OpenBCI_GUI/blob/master/README.md",
+          "blob_sha": "0e646c3af372aeb3cbe2ae1674bb339376a3bbe4"
+        },
+        {
+          "resource_id": "https://github.com/open-ephys/plugin-GUI",
+          "url": "https://github.com/open-ephys/plugin-GUI/blob/main/README.md",
+          "blob_sha": "cdda9da2a22e31f5e534a53dccedc371a50fb1e9"
+        }
+      ]
+    },
+    {
+      "source_id": "https://github.com/openworm/OpenWorm",
+      "target_id": "https://github.com/FreeCAD/FreeCAD",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Modelado biológico computacional y representación geométrica educativa; hipótesis de representación, no simulación validada.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/openworm/OpenWorm",
+          "url": "https://github.com/openworm/OpenWorm/blob/master/README.md",
+          "blob_sha": "1be724a890b9c67799c403b234f3bd0357208b9d"
+        },
+        {
+          "resource_id": "https://github.com/FreeCAD/FreeCAD",
+          "url": "https://github.com/FreeCAD/FreeCAD/blob/main/README.md",
+          "blob_sha": "0716db79170e079ba431c5bc206e7e456ec3c5c9"
+        }
+      ]
+    },
+    {
+      "source_id": "https://github.com/stanford-oval/storm",
+      "target_id": "https://github.com/ArchiveBox/ArchiveBox",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Síntesis documental y preservación de fuentes públicas autorizadas; contrastar citas y evitar archivar datos privados.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/stanford-oval/storm",
+          "url": "https://github.com/stanford-oval/storm/blob/main/README.md",
+          "blob_sha": "e0dba464b54fc82a16119dbee1d073f2404dfaae"
+        },
+        {
+          "resource_id": "https://github.com/ArchiveBox/ArchiveBox",
+          "url": "https://github.com/ArchiveBox/ArchiveBox/blob/dev/README.md",
+          "blob_sha": "cb2abfd712622b291c4e3c0b95bf23a05c8642ee"
+        }
+      ]
+    },
+    {
+      "source_id": "https://github.com/exiftool/exiftool",
+      "target_id": "https://github.com/ArchiveBox/ArchiveBox",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Metadatos de archivos y conservación documental; controlar datos personales y verificar autenticidad por otros medios.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/exiftool/exiftool",
+          "url": "https://github.com/exiftool/exiftool/blob/master/README",
+          "blob_sha": "96b1c1c57a8e67766af12beae82447926d1aad63"
+        },
+        {
+          "resource_id": "https://github.com/ArchiveBox/ArchiveBox",
+          "url": "https://github.com/ArchiveBox/ArchiveBox/blob/dev/README.md",
+          "blob_sha": "cb2abfd712622b291c4e3c0b95bf23a05c8642ee"
+        }
+      ]
+    }
+  ]
+}
