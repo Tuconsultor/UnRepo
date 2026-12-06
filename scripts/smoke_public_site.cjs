@@ -419,7 +419,8 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
           await frontierPage.locator("#more").click();
           assert.equal(await frontierPage.locator("#cards > article").count(),48);
           await frontierPage.locator("#status").selectOption("documentary_review");
-          assert.equal(await frontierPage.locator("#cards > article").count(),overlay.annotations.length);
+          assert.equal(await frontierPage.locator("#cards > article").count(),Math.min(24,overlay.annotations.length));
+          assert.ok((await frontierPage.locator("#state").textContent()).includes(String(overlay.annotations.length)));
           await frontierPage.locator("#frontier").selectOption("F06");
           assert.equal(await frontierPage.locator("#cards > article").count(),overlay.annotations.filter(x=>x.frontier.some(f=>f.code==="F06")).length);
           await frontierPage.locator("#cards summary").first().click();

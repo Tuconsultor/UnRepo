@@ -2,12 +2,12 @@
   "schema_version": 1,
   "stage": "shadow_snapshot_not_rendered",
   "source": {
-    "branch": "content/agent-infrastructure-20261127",
-    "commit": "bd7a40ea96011fa40b8df98d9fb89ed3c4459ce7",
+    "branch": "feat/nexus-prometeo-legacy",
+    "commit": "98d8ce192f21c83a1d49942960b6d4dc875f8fa3",
     "file": "index.html",
     "data_array": "resourcesData"
   },
-  "resource_count": 395,
+  "resource_count": 415,
   "field_policy": "Unverified or unavailable attributes are null; this export does not replace RESOURCE_METADATA or live GitHub metadata.",
   "resources": [
     {
@@ -12099,6 +12099,726 @@
       "verification_status": "pending_review",
       "legacy_ui": {
         "icon": "fa-shuttle-space"
+      }
+    },
+    {
+      "id": "https://github.com/radareorg/radare2",
+      "title": "Radare2",
+      "canonical_url": "https://github.com/radareorg/radare2",
+      "source_url": "https://github.com/radareorg/radare2",
+      "source_type": "github_repository",
+      "category": "security",
+      "tags": [
+        "Nexus Legacy / Hacking clásico"
+      ],
+      "description": "Análisis de binarios y desensamblado. Documentación e interoperabilidad de software propio o autorizado.",
+      "capabilities": [
+        "Análisis de binarios y desensamblado"
+      ],
+      "use_cases": [
+        "Documentación e interoperabilidad de software propio o autorizado"
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": null,
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": "2026-12-06T21:00:00+00:00",
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/radareorg/radare2/blob/master/README.md"
+      ],
+      "limitations": "Los resultados necesitan interpretación y contraste; no ejecutamos binarios.",
+      "usage_notice": "Los resultados necesitan interpretación y contraste; no ejecutamos binarios.",
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-shield-alt"
+      }
+    },
+    {
+      "id": "https://github.com/ReFirmLabs/binwalk",
+      "title": "Binwalk",
+      "canonical_url": "https://github.com/ReFirmLabs/binwalk",
+      "source_url": "https://github.com/ReFirmLabs/binwalk",
+      "source_type": "github_repository",
+      "category": "security",
+      "tags": [
+        "Nexus Legacy / Hacking clásico"
+      ],
+      "description": "Identificación de archivos embebidos en firmware; versión 3 reescrita en Rust. Inventario de firmware de dispositivos propios y preservación.",
+      "capabilities": [
+        "Identificación de archivos embebidos en firmware; versión 3 reescrita en Rust"
+      ],
+      "use_cases": [
+        "Inventario de firmware de dispositivos propios y preservación"
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": null,
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": "2026-12-06T21:00:00+00:00",
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/ReFirmLabs/binwalk/blob/master/README.md"
+      ],
+      "limitations": "Firmas y análisis de entropía no demuestran por sí solos cifrado o autenticidad; tratar imágenes como datos no confiables.",
+      "usage_notice": "Firmas y análisis de entropía no demuestran por sí solos cifrado o autenticidad; tratar imágenes como datos no confiables.",
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-shield-alt"
+      }
+    },
+    {
+      "id": "https://github.com/strace/strace",
+      "title": "Strace",
+      "canonical_url": "https://github.com/strace/strace",
+      "source_url": "https://github.com/strace/strace",
+      "source_type": "github_repository",
+      "category": "dev",
+      "tags": [
+        "Nexus Legacy / Hacking clásico"
+      ],
+      "description": "Observación de llamadas al sistema y señales en Linux. Diagnóstico de fallos de programas y enseñanza de sistemas operativos.",
+      "capabilities": [
+        "Observación de llamadas al sistema y señales en Linux"
+      ],
+      "use_cases": [
+        "Diagnóstico de fallos de programas y enseñanza de sistemas operativos"
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": null,
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": "2026-12-06T21:00:00+00:00",
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/strace/strace/blob/master/README.md"
+      ],
+      "limitations": "Depende de permisos y de ptrace; una traza puede contener información sensible.",
+      "usage_notice": "Depende de permisos y de ptrace; una traza puede contener información sensible.",
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-terminal"
+      }
+    },
+    {
+      "id": "https://github.com/AFLplusplus/AFLplusplus",
+      "title": "AFL++",
+      "canonical_url": "https://github.com/AFLplusplus/AFLplusplus",
+      "source_url": "https://github.com/AFLplusplus/AFLplusplus",
+      "source_type": "github_repository",
+      "category": "security",
+      "tags": [
+        "Nexus Legacy / Hacking clásico"
+      ],
+      "description": "Pruebas de software mediante mutaciones e instrumentación. Pruebas de robustez de código propio en laboratorio.",
+      "capabilities": [
+        "Pruebas de software mediante mutaciones e instrumentación"
+      ],
+      "use_cases": [
+        "Pruebas de robustez de código propio en laboratorio"
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": null,
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": "2026-12-06T21:00:00+00:00",
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/AFLplusplus/AFLplusplus/blob/stable/README.md"
+      ],
+      "limitations": "La cobertura y los hallazgos requieren evaluación; no acredita ausencia de errores.",
+      "usage_notice": "La cobertura y los hallazgos requieren evaluación; no acredita ausencia de errores.",
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-shield-alt"
+      }
+    },
+    {
+      "id": "https://github.com/sleuthkit/sleuthkit",
+      "title": "The Sleuth Kit",
+      "canonical_url": "https://github.com/sleuthkit/sleuthkit",
+      "source_url": "https://github.com/sleuthkit/sleuthkit",
+      "source_type": "github_repository",
+      "category": "security",
+      "tags": [
+        "Nexus Legacy / Hacking clásico"
+      ],
+      "description": "Análisis forense de imágenes de discos y sistemas de archivos. Conservación y análisis autorizado de evidencia digital.",
+      "capabilities": [
+        "Análisis forense de imágenes de discos y sistemas de archivos"
+      ],
+      "use_cases": [
+        "Conservación y análisis autorizado de evidencia digital"
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": null,
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": "2026-12-06T21:00:00+00:00",
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/sleuthkit/sleuthkit/blob/develop-4.1x/README.md"
+      ],
+      "limitations": "Preservar cadena de custodia, permisos e integridad; no garantiza recuperación completa.",
+      "usage_notice": "Preservar cadena de custodia, permisos e integridad; no garantiza recuperación completa.",
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-shield-alt"
+      }
+    },
+    {
+      "id": "https://github.com/aide/aide",
+      "title": "AIDE",
+      "canonical_url": "https://github.com/aide/aide",
+      "source_url": "https://github.com/aide/aide",
+      "source_type": "github_repository",
+      "category": "security",
+      "tags": [
+        "Nexus Legacy / Hacking clásico"
+      ],
+      "description": "Monitoreo de integridad de archivos y atributos. Detección de cambios inesperados en sistemas administrados.",
+      "capabilities": [
+        "Monitoreo de integridad de archivos y atributos"
+      ],
+      "use_cases": [
+        "Detección de cambios inesperados en sistemas administrados"
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": null,
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": "2026-12-06T21:00:00+00:00",
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/aide/aide/blob/master/README"
+      ],
+      "limitations": "Depende de una línea base confiable y de reglas adecuadas; no sustituye investigación.",
+      "usage_notice": "Depende de una línea base confiable y de reglas adecuadas; no sustituye investigación.",
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-shield-alt"
+      }
+    },
+    {
+      "id": "https://github.com/flashrom/flashrom",
+      "title": "flashrom",
+      "canonical_url": "https://github.com/flashrom/flashrom",
+      "source_url": "https://github.com/flashrom/flashrom",
+      "source_type": "github_repository",
+      "category": "dev",
+      "tags": [
+        "Nexus Legacy / Hacking clásico"
+      ],
+      "description": "Gestión de chips de memoria flash compatibles. Preservación de firmware propio y reparación de equipos compatibles.",
+      "capabilities": [
+        "Gestión de chips de memoria flash compatibles"
+      ],
+      "use_cases": [
+        "Preservación de firmware propio y reparación de equipos compatibles"
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": null,
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": "2026-12-06T21:00:00+00:00",
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/flashrom/flashrom/blob/main/README.rst"
+      ],
+      "limitations": "El proyecto advierte riesgo de inutilizar equipos, especialmente portátiles; verificar compatibilidad y respaldo antes de cualquier operación.",
+      "usage_notice": "El proyecto advierte riesgo de inutilizar equipos, especialmente portátiles; verificar compatibilidad y respaldo antes de cualquier operación.",
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-terminal"
+      }
+    },
+    {
+      "id": "https://github.com/sigrokproject/libsigrokdecode",
+      "title": "libsigrokdecode",
+      "canonical_url": "https://github.com/sigrokproject/libsigrokdecode",
+      "source_url": "https://github.com/sigrokproject/libsigrokdecode",
+      "source_type": "github_repository",
+      "category": "dev",
+      "tags": [
+        "Nexus Legacy / Hacking clásico"
+      ],
+      "description": "Biblioteca para decodificación de señales y protocolos. Diagnóstico electrónico y enseñanza mediante capturas propias.",
+      "capabilities": [
+        "Biblioteca para decodificación de señales y protocolos"
+      ],
+      "use_cases": [
+        "Diagnóstico electrónico y enseñanza mediante capturas propias"
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": null,
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": "2026-12-06T21:00:00+00:00",
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/sigrokproject/libsigrokdecode/blob/master/README"
+      ],
+      "limitations": "Los snapshots no garantizan estabilidad de API; requiere captura e interpretación adecuadas.",
+      "usage_notice": "Los snapshots no garantizan estabilidad de API; requiere captura e interpretación adecuadas.",
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-terminal"
+      }
+    },
+    {
+      "id": "https://github.com/mamedev/mame",
+      "title": "MAME",
+      "canonical_url": "https://github.com/mamedev/mame",
+      "source_url": "https://github.com/mamedev/mame",
+      "source_type": "github_repository",
+      "category": "games",
+      "tags": [
+        "Nexus Legacy / Hacking clásico"
+      ],
+      "description": "Emulación y documentación del hardware histórico. Preservación de software y estudio de arquitectura de computadoras.",
+      "capabilities": [
+        "Emulación y documentación del hardware histórico"
+      ],
+      "use_cases": [
+        "Preservación de software y estudio de arquitectura de computadoras"
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": null,
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": "2026-12-06T21:00:00+00:00",
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/mamedev/mame/blob/master/README.md"
+      ],
+      "limitations": "La emulación no sustituye todo el hardware original; usar imágenes con derechos de acceso y reproducción.",
+      "usage_notice": "La emulación no sustituye todo el hardware original; usar imágenes con derechos de acceso y reproducción.",
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-gamepad"
+      }
+    },
+    {
+      "id": "https://github.com/simh/simh",
+      "title": "SIMH",
+      "canonical_url": "https://github.com/simh/simh",
+      "source_url": "https://github.com/simh/simh",
+      "source_type": "github_repository",
+      "category": "dev",
+      "tags": [
+        "Nexus Legacy / Hacking clásico"
+      ],
+      "description": "Simulación de arquitecturas históricas, incluidas VAX y PDP-11. Laboratorios de sistemas operativos y preservación informática.",
+      "capabilities": [
+        "Simulación de arquitecturas históricas, incluidas VAX y PDP-11"
+      ],
+      "use_cases": [
+        "Laboratorios de sistemas operativos y preservación informática"
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": null,
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": "2026-12-06T21:00:00+00:00",
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/simh/simh/blob/master/README.md"
+      ],
+      "limitations": "No garantiza fidelidad de todos los periféricos; revisar licencias de software invitado.",
+      "usage_notice": "No garantiza fidelidad de todos los periféricos; revisar licencias de software invitado.",
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-terminal"
+      }
+    },
+    {
+      "id": "https://github.com/ipfs/kubo",
+      "title": "Kubo (IPFS)",
+      "canonical_url": "https://github.com/ipfs/kubo",
+      "source_url": "https://github.com/ipfs/kubo",
+      "source_type": "github_repository",
+      "category": "knowledge",
+      "tags": [
+        "Nexus Frontier / Prometeo"
+      ],
+      "description": "Implementación de IPFS en Go. Distribución de documentos públicos identificados por contenido.",
+      "capabilities": [
+        "Implementación de IPFS en Go"
+      ],
+      "use_cases": [
+        "Distribución de documentos públicos identificados por contenido"
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": null,
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": "2026-12-06T21:00:00+00:00",
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/ipfs/kubo/blob/master/README.md"
+      ],
+      "limitations": "La disponibilidad no está garantizada por el identificador; no publicar datos privados ni asumir anonimato.",
+      "usage_notice": "La disponibilidad no está garantizada por el identificador; no publicar datos privados ni asumir anonimato.",
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-book"
+      }
+    },
+    {
+      "id": "https://github.com/syncthing/syncthing",
+      "title": "Syncthing",
+      "canonical_url": "https://github.com/syncthing/syncthing",
+      "source_url": "https://github.com/syncthing/syncthing",
+      "source_type": "github_repository",
+      "category": "dev",
+      "tags": [
+        "Nexus Frontier / Prometeo"
+      ],
+      "description": "Sincronización continua de archivos entre computadoras. Continuidad documental entre dispositivos propios.",
+      "capabilities": [
+        "Sincronización continua de archivos entre computadoras"
+      ],
+      "use_cases": [
+        "Continuidad documental entre dispositivos propios"
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": null,
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": "2026-12-06T21:00:00+00:00",
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/syncthing/syncthing/blob/main/README.md"
+      ],
+      "limitations": "La sincronización no sustituye respaldos independientes; revisar accesos y conflictos.",
+      "usage_notice": "La sincronización no sustituye respaldos independientes; revisar accesos y conflictos.",
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-terminal"
+      }
+    },
+    {
+      "id": "https://github.com/ArchiveBox/ArchiveBox",
+      "title": "ArchiveBox",
+      "canonical_url": "https://github.com/ArchiveBox/ArchiveBox",
+      "source_url": "https://github.com/ArchiveBox/ArchiveBox",
+      "source_type": "github_repository",
+      "category": "knowledge",
+      "tags": [
+        "Nexus Frontier / Prometeo"
+      ],
+      "description": "Archivado web autoalojado. Conservar publicaciones y referencias públicas autorizadas.",
+      "capabilities": [
+        "Archivado web autoalojado"
+      ],
+      "use_cases": [
+        "Conservar publicaciones y referencias públicas autorizadas"
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": null,
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": "2026-12-06T21:00:00+00:00",
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/ArchiveBox/ArchiveBox/blob/dev/README.md"
+      ],
+      "limitations": "No garantiza capturas completas; respetar privacidad, derechos y controles de acceso.",
+      "usage_notice": "No garantiza capturas completas; respetar privacidad, derechos y controles de acceso.",
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-book"
+      }
+    },
+    {
+      "id": "https://github.com/webrecorder/pywb",
+      "title": "pywb",
+      "canonical_url": "https://github.com/webrecorder/pywb",
+      "source_url": "https://github.com/webrecorder/pywb",
+      "source_type": "github_repository",
+      "category": "knowledge",
+      "tags": [
+        "Nexus Frontier / Prometeo"
+      ],
+      "description": "Creación y reproducción de archivos web. Bibliotecas históricas de contenido accesible y autorizado.",
+      "capabilities": [
+        "Creación y reproducción de archivos web"
+      ],
+      "use_cases": [
+        "Bibliotecas históricas de contenido accesible y autorizado"
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": null,
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": "2026-12-06T21:00:00+00:00",
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/webrecorder/pywb/blob/main/README.rst"
+      ],
+      "limitations": "La fidelidad de reproducción depende de lo capturado; no garantiza conservación completa.",
+      "usage_notice": "La fidelidad de reproducción depende de lo capturado; no garantiza conservación completa.",
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-book"
+      }
+    },
+    {
+      "id": "https://github.com/webrecorder/warcio",
+      "title": "warcio",
+      "canonical_url": "https://github.com/webrecorder/warcio",
+      "source_url": "https://github.com/webrecorder/warcio",
+      "source_type": "github_repository",
+      "category": "knowledge",
+      "tags": [
+        "Nexus Frontier / Prometeo"
+      ],
+      "description": "Lectura y escritura de archivos WARC y ARC. Interoperabilidad y análisis de colecciones web archivadas.",
+      "capabilities": [
+        "Lectura y escritura de archivos WARC y ARC"
+      ],
+      "use_cases": [
+        "Interoperabilidad y análisis de colecciones web archivadas"
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": null,
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": "2026-12-06T21:00:00+00:00",
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/webrecorder/warcio/blob/master/README.rst"
+      ],
+      "limitations": "El formato no acredita veracidad de lo almacenado; proteger datos personales y derechos.",
+      "usage_notice": "El formato no acredita veracidad de lo almacenado; proteger datos personales y derechos.",
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-book"
+      }
+    },
+    {
+      "id": "https://github.com/openworm/OpenWorm",
+      "title": "OpenWorm",
+      "canonical_url": "https://github.com/openworm/OpenWorm",
+      "source_url": "https://github.com/openworm/OpenWorm",
+      "source_type": "github_repository",
+      "category": "breakthroughs",
+      "tags": [
+        "Nexus Frontier / Prometeo"
+      ],
+      "description": "Investigación de modelos computacionales de C. elegans. Estudio educativo de simulación biológica.",
+      "capabilities": [
+        "Investigación de modelos computacionales de C. elegans"
+      ],
+      "use_cases": [
+        "Estudio educativo de simulación biológica"
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": null,
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": "2026-12-06T21:00:00+00:00",
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/openworm/OpenWorm/blob/master/README.md"
+      ],
+      "limitations": "Es un objetivo de investigación, no una reproducción completa demostrada del organismo.",
+      "usage_notice": "Es un objetivo de investigación, no una reproducción completa demostrada del organismo.",
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-flask"
+      }
+    },
+    {
+      "id": "https://github.com/open-ephys/plugin-GUI",
+      "title": "Open Ephys GUI",
+      "canonical_url": "https://github.com/open-ephys/plugin-GUI",
+      "source_url": "https://github.com/open-ephys/plugin-GUI",
+      "source_type": "github_repository",
+      "category": "breakthroughs",
+      "tags": [
+        "Nexus Frontier / Prometeo"
+      ],
+      "description": "Adquisición y visualización de datos electrofisiológicos mediante plugins. Investigación científica con equipos compatibles y supervisión.",
+      "capabilities": [
+        "Adquisición y visualización de datos electrofisiológicos mediante plugins"
+      ],
+      "use_cases": [
+        "Investigación científica con equipos compatibles y supervisión"
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": null,
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": "2026-12-06T21:00:00+00:00",
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/open-ephys/plugin-GUI/blob/main/README.md"
+      ],
+      "limitations": "Requiere hardware compatible y protocolos de investigación; no se acredita uso clínico.",
+      "usage_notice": "Requiere hardware compatible y protocolos de investigación; no se acredita uso clínico.",
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-flask"
+      }
+    },
+    {
+      "id": "https://github.com/OpenBCI/OpenBCI_GUI",
+      "title": "OpenBCI GUI",
+      "canonical_url": "https://github.com/OpenBCI/OpenBCI_GUI",
+      "source_url": "https://github.com/OpenBCI/OpenBCI_GUI",
+      "source_type": "github_repository",
+      "category": "breakthroughs",
+      "tags": [
+        "Nexus Frontier / Prometeo"
+      ],
+      "description": "Interfaz de software para dispositivos OpenBCI. Visualización educativa de señales con equipos compatibles.",
+      "capabilities": [
+        "Interfaz de software para dispositivos OpenBCI"
+      ],
+      "use_cases": [
+        "Visualización educativa de señales con equipos compatibles"
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": null,
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": "2026-12-06T21:00:00+00:00",
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/OpenBCI/OpenBCI_GUI/blob/master/README.md"
+      ],
+      "limitations": "No constituye diagnóstico ni terapia; respetar consentimiento y protección de datos.",
+      "usage_notice": "No constituye diagnóstico ni terapia; respetar consentimiento y protección de datos.",
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-flask"
+      }
+    },
+    {
+      "id": "https://github.com/FreeCAD/FreeCAD",
+      "title": "FreeCAD",
+      "canonical_url": "https://github.com/FreeCAD/FreeCAD",
+      "source_url": "https://github.com/FreeCAD/FreeCAD",
+      "source_type": "github_repository",
+      "category": "design",
+      "tags": [
+        "Nexus Frontier / Prometeo"
+      ],
+      "description": "Modelado tridimensional paramétrico. Diseño y documentación de piezas de reparación.",
+      "capabilities": [
+        "Modelado tridimensional paramétrico"
+      ],
+      "use_cases": [
+        "Diseño y documentación de piezas de reparación"
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": null,
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": "2026-12-06T21:00:00+00:00",
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/FreeCAD/FreeCAD/blob/main/README.md"
+      ],
+      "limitations": "Un modelo CAD no certifica resistencia, seguridad o fabricabilidad.",
+      "usage_notice": "Un modelo CAD no certifica resistencia, seguridad o fabricabilidad.",
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-drafting-compass"
+      }
+    },
+    {
+      "id": "https://github.com/internetarchive/heritrix3",
+      "title": "Heritrix",
+      "canonical_url": "https://github.com/internetarchive/heritrix3",
+      "source_url": "https://github.com/internetarchive/heritrix3",
+      "source_type": "github_repository",
+      "category": "knowledge",
+      "tags": [
+        "Nexus Frontier / Prometeo"
+      ],
+      "description": "Recolección web orientada a archivos históricos. Preservación institucional de páginas públicas autorizadas.",
+      "capabilities": [
+        "Recolección web orientada a archivos históricos"
+      ],
+      "use_cases": [
+        "Preservación institucional de páginas públicas autorizadas"
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": null,
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": "2026-12-06T21:00:00+00:00",
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/internetarchive/heritrix3/blob/master/README.md"
+      ],
+      "limitations": "Requiere políticas de alcance y respeto a privacidad y acceso; no captura toda la web.",
+      "usage_notice": "Requiere políticas de alcance y respeto a privacidad y acceso; no captura toda la web.",
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-book"
       }
     }
   ]
