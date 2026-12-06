@@ -13,6 +13,11 @@ on:
       - 'space-lab.html'
       - 'frontier.html'
       - 'atlas.html'
+      - 'oraculo.html'
+      - 'assets/js/oraculo-engine.js'
+      - 'assets/js/oraculo-explorer.js'
+      - 'data/oraculo-eval-v1.json'
+      - 'scripts/evaluate_oraculo.cjs'
       - 'assets/js/atlas-explorer.js'
       - 'data/atlas.json'
       - 'data/atlas.schema.json'
@@ -58,6 +63,8 @@ jobs:
           python scripts/validate_catalog.py
           node --check assets/js/frontier-explorer.js
           node --check assets/js/atlas-explorer.js
+          node --check assets/js/oraculo-explorer.js
+          node scripts/evaluate_oraculo.cjs
       - name: Refresh cache from GitHub API
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -89,6 +96,10 @@ jobs:
           cp space-lab.html /tmp/unrepo-nexus-gh-pages/space-lab.html
           cp frontier.html /tmp/unrepo-nexus-gh-pages/frontier.html
           cp atlas.html /tmp/unrepo-nexus-gh-pages/atlas.html
+          cp oraculo.html /tmp/unrepo-nexus-gh-pages/oraculo.html
+          cp assets/js/oraculo-engine.js /tmp/unrepo-nexus-gh-pages/assets/js/oraculo-engine.js
+          cp assets/js/oraculo-explorer.js /tmp/unrepo-nexus-gh-pages/assets/js/oraculo-explorer.js
+          cp data/oraculo-eval-v1.json /tmp/unrepo-nexus-gh-pages/data/oraculo-eval-v1.json
           cp assets/js/atlas-explorer.js /tmp/unrepo-nexus-gh-pages/assets/js/atlas-explorer.js
           cp data/atlas.json /tmp/unrepo-nexus-gh-pages/data/atlas.json
           cp data/atlas.schema.json /tmp/unrepo-nexus-gh-pages/data/atlas.schema.json
@@ -105,7 +116,7 @@ jobs:
           cd /tmp/unrepo-nexus-gh-pages
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html rea-roadmap.html intelligence.html resiliencia-agentes.html soporte-remoto-windows.html silicon-lab.html space-lab.html assets/social/unrepo-icon-2026.png assets/css/nexus-stage3.css data/github-metadata.json data/discovery-candidates.json frontier.html assets/js/frontier-explorer.js EPISTEMIC-INDEPENDENCE.md data/catalog.json data/catalog.schema.json data/knowledge-v2.json data/knowledge-v2.schema.json atlas.html assets/js/atlas-explorer.js data/atlas.json data/atlas.schema.json
+          git add index.html rea-roadmap.html intelligence.html resiliencia-agentes.html soporte-remoto-windows.html silicon-lab.html space-lab.html assets/social/unrepo-icon-2026.png assets/css/nexus-stage3.css data/github-metadata.json data/discovery-candidates.json frontier.html assets/js/frontier-explorer.js EPISTEMIC-INDEPENDENCE.md data/catalog.json data/catalog.schema.json data/knowledge-v2.json data/knowledge-v2.schema.json atlas.html assets/js/atlas-explorer.js data/atlas.json data/atlas.schema.json oraculo.html assets/js/oraculo-engine.js assets/js/oraculo-explorer.js data/oraculo-eval-v1.json
           if git diff --cached --quiet; then
             echo "No website changes to publish"
           else
@@ -133,6 +144,7 @@ jobs:
           NEXUS_BASE_URL: https://tuconsultor.github.io/UnRepo/
           NEXUS_EXPECT_FRONTIER: '1'
           NEXUS_EXPECT_ATLAS: '1'
+          NEXUS_EXPECT_ORACULO: '1'
         run: node scripts/smoke_public_site.cjs
       - name: Retain public validation evidence
         if: always()
