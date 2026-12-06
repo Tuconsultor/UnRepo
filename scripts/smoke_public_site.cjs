@@ -550,7 +550,7 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
         const dossier=JSON.parse(fs.readFileSync(await download.path(),"utf8"));assert.equal(dossier.indexed_count,catalog.resource_count);assert.equal(dossier.candidates[0].resource_id,"https://github.com/webrecorder/warcio");
         await op.locator("#oracle-query").fill("motor antigravedad probado para automóviles");await op.locator("#oracle-submit").click();
         assert.ok((await op.locator("#oracle-state").textContent()).includes("Evidencia insuficiente"));
-        await op.locator("#oracle-query").fill("__ORACLE_NO_MATCH_zzzz__");await op.locator("#oracle-submit").click();
+        await op.locator("#oracle-query").fill("zzzzunrepoimpossibleword");await op.locator("#oracle-submit").click();
         assert.equal(await op.locator("#oracle-results article").count(),0);
         await op.locator("#oracle-reset").click();assert.ok(await op.locator("#oracle-export").isDisabled());
         await op.locator("#oracle-category").selectOption("space");await op.locator("#oracle-query").fill("telemetría");await op.locator("#oracle-submit").click();
