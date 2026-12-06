@@ -389,6 +389,55 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
     console.log("PASS mobile menu, Easter egg, search and category filter");
 
     if (PREVIEW_MODE) {
+      // Frontier Explorer: verify the additive view and fail-closed data loading.
+      if (await page.locator('a[href="./frontier.html"]').count()) {
+        const frontierPage = await browser.newPage({viewport:{width:1280,height:800},locale:"es-MX"});
+        const frontierErrors=[];
+        frontierPage.on("pageerror",e=>frontierErrors.push(e.message));
+        try {
+          const response=await frontierPage.goto(BASE+"frontier.html",{waitUntil:"domcontentloaded"});
+          assert.equal(response.status(),200);
+          await frontierPage.waitForFunction(()=>document.querySelector("#results-section").getAttribute("aria-busy")==="false");
+          const expected=JSON.parse(fs.readFileSync("data/catalog.json","utf8")).resource_count;
+          const overlay=JSON.parse(fs.readFileSync("data/knowledge-v2.json","utf8"));
+          assert.equal(Number(await frontierPage.locator("#total").textContent()),expected);
+          assert.equal(Number(await frontierPage.locator("#reviewed").textContent()),overlay.annotations.length);
+          assert.equal(Number(await frontierPage.locator("#pending").textContent()),expected-overlay.annotations.length);
+          assert.equal(await frontierPage.locator("#taxonomy > div").count(),8);
+          await frontierPage.locator("#more").click();
+          assert.equal(await frontierPage.locator("#cards > article").count(),48);
+          await frontierPage.locator("#status").selectOption("documentary_review");
+          assert.equal(await frontierPage.locator("#cards > article").count(),overlay.annotations.length);
+          await frontierPage.locator("#frontier").selectOption("F06");
+          assert.equal(await frontierPage.locator("#cards > article").count(),overlay.annotations.filter(x=>x.frontier.some(f=>f.code==="F06")).length);
+          await frontierPage.locator("#cards summary").first().click();
+          assert.ok((await frontierPage.locator("#cards").textContent()).includes("Contexto jurídico: No evaluado."));
+          assert.ok(await frontierPage.getByRole("link",{name:"Documento primario ↗"}).first().isVisible());
+          await frontierPage.locator("#reset").click();
+          await frontierPage.locator("#query").fill("síntesis");
+          assert.ok((await frontierPage.locator("#cards").textContent()).includes("Yosys"));
+          await frontierPage.locator("#query").fill("__NEXUS_FRONTIER_NO_MATCH__");
+          assert.equal(await frontierPage.locator("#cards > article").count(),0);
+          await frontierPage.locator("#reset").click();
+          await frontierPage.locator("#status").selectOption("pending_review");
+          assert.ok((await frontierPage.locator("#state").textContent()).includes(String(expected-overlay.annotations.length)));
+          for(const width of [320,390,768,1440]){
+            await frontierPage.setViewportSize({width,height:850});
+            assert.ok(await frontierPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"Frontier overflow at "+width);
+          }
+          assert.deepEqual(frontierErrors,[]);
+          await frontierPage.screenshot({path:REPORT+"/frontier.png"});
+        }finally{await frontierPage.close()}
+        const unavailable=await browser.newPage();
+        await unavailable.route("**/data/knowledge-v2.json",route=>route.abort());
+        await unavailable.goto(BASE+"frontier.html",{waitUntil:"domcontentloaded"});
+        await unavailable.waitForFunction(()=>document.querySelector("#results-section").getAttribute("aria-busy")==="false");
+        assert.ok((await unavailable.locator("#state").textContent()).includes("No se pudo cargar"));
+        assert.equal(await unavailable.locator("#query").isDisabled(),true);
+        await unavailable.close();
+        console.log("PASS Frontier: inventory, documentary filters, evidence, search, pagination, four viewports and data failure");
+      }
+
       // Stage 3: test the proposed shared stylesheet and six specialist pages,
       // not just the previously deployed public site.
       const specialistRoutes = [
