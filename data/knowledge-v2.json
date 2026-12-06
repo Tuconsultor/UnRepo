@@ -538,6 +538,663 @@
         }
       ],
       "relations": []
+    },
+    {
+      "resource_id": "https://github.com/radareorg/radare2",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/radareorg/radare2/blob/master/README.md",
+          "blob_sha": "51aaf280797835b2d3f0008fb8ecf7cfef321ebd",
+          "reviewed_on": "2026-12-06",
+          "kind": "primary_documentation",
+          "scope": "README del proyecto consultado; capacidades declaradas por su autor, sin ejecución."
+        }
+      ],
+      "capabilities": [
+        "Análisis de binarios y desensamblado"
+      ],
+      "use_cases": [
+        "Documentación e interoperabilidad de software propio o autorizado"
+      ],
+      "limitations": [
+        "Los resultados necesitan interpretación y contraste; no ejecutamos binarios."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [
+        {
+          "code": "F02",
+          "reason": "Capacidad documentada de análisis técnico con usos legítimos y posibles abusos; no implica acusación de actividad ilícita.",
+          "evidence_url": "https://github.com/radareorg/radare2/blob/master/README.md"
+        }
+      ],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/ReFirmLabs/binwalk",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/ReFirmLabs/binwalk/blob/master/README.md",
+          "blob_sha": "fb517d90d1fae4cb2ffad1e0347c0843204b6d1b",
+          "reviewed_on": "2026-12-06",
+          "kind": "primary_documentation",
+          "scope": "README del proyecto consultado; capacidades declaradas por su autor, sin ejecución."
+        }
+      ],
+      "capabilities": [
+        "Identificación de archivos embebidos en firmware; versión 3 reescrita en Rust"
+      ],
+      "use_cases": [
+        "Inventario de firmware de dispositivos propios y preservación"
+      ],
+      "limitations": [
+        "Firmas y análisis de entropía no demuestran por sí solos cifrado o autenticidad; tratar imágenes como datos no confiables."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [
+        {
+          "code": "F02",
+          "reason": "Capacidad documentada de análisis técnico con usos legítimos y posibles abusos; no implica acusación de actividad ilícita.",
+          "evidence_url": "https://github.com/ReFirmLabs/binwalk/blob/master/README.md"
+        }
+      ],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/strace/strace",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/strace/strace/blob/master/README.md",
+          "blob_sha": "195cb8af2c6f87abd385890bfece31159999e902",
+          "reviewed_on": "2026-12-06",
+          "kind": "primary_documentation",
+          "scope": "README del proyecto consultado; capacidades declaradas por su autor, sin ejecución."
+        }
+      ],
+      "capabilities": [
+        "Observación de llamadas al sistema y señales en Linux"
+      ],
+      "use_cases": [
+        "Diagnóstico de fallos de programas y enseñanza de sistemas operativos"
+      ],
+      "limitations": [
+        "Depende de permisos y de ptrace; una traza puede contener información sensible."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/AFLplusplus/AFLplusplus",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/AFLplusplus/AFLplusplus/blob/stable/README.md",
+          "blob_sha": "3d2c5b096b745bf4127275692dea492882be547a",
+          "reviewed_on": "2026-12-06",
+          "kind": "primary_documentation",
+          "scope": "README del proyecto consultado; capacidades declaradas por su autor, sin ejecución."
+        }
+      ],
+      "capabilities": [
+        "Pruebas de software mediante mutaciones e instrumentación"
+      ],
+      "use_cases": [
+        "Pruebas de robustez de código propio en laboratorio"
+      ],
+      "limitations": [
+        "La cobertura y los hallazgos requieren evaluación; no acredita ausencia de errores."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/sleuthkit/sleuthkit",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/sleuthkit/sleuthkit/blob/develop-4.1x/README.md",
+          "blob_sha": "3c3dbae7da9f13c13f400aadd914b2b8d1d7f905",
+          "reviewed_on": "2026-12-06",
+          "kind": "primary_documentation",
+          "scope": "README del proyecto consultado; capacidades declaradas por su autor, sin ejecución."
+        }
+      ],
+      "capabilities": [
+        "Análisis forense de imágenes de discos y sistemas de archivos"
+      ],
+      "use_cases": [
+        "Conservación y análisis autorizado de evidencia digital"
+      ],
+      "limitations": [
+        "Preservar cadena de custodia, permisos e integridad; no garantiza recuperación completa."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/aide/aide",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/aide/aide/blob/master/README",
+          "blob_sha": "3684b64d45174eb9a83846c2729fde7f3f0d99ab",
+          "reviewed_on": "2026-12-06",
+          "kind": "primary_documentation",
+          "scope": "README del proyecto consultado; capacidades declaradas por su autor, sin ejecución."
+        }
+      ],
+      "capabilities": [
+        "Monitoreo de integridad de archivos y atributos"
+      ],
+      "use_cases": [
+        "Detección de cambios inesperados en sistemas administrados"
+      ],
+      "limitations": [
+        "Depende de una línea base confiable y de reglas adecuadas; no sustituye investigación."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/flashrom/flashrom",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/flashrom/flashrom/blob/main/README.rst",
+          "blob_sha": "a0ed3e823f84bc9fbe0a25d4d96cc6a3e0297998",
+          "reviewed_on": "2026-12-06",
+          "kind": "primary_documentation",
+          "scope": "README del proyecto consultado; capacidades declaradas por su autor, sin ejecución."
+        }
+      ],
+      "capabilities": [
+        "Gestión de chips de memoria flash compatibles"
+      ],
+      "use_cases": [
+        "Preservación de firmware propio y reparación de equipos compatibles"
+      ],
+      "limitations": [
+        "El proyecto advierte riesgo de inutilizar equipos, especialmente portátiles; verificar compatibilidad y respaldo antes de cualquier operación."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/sigrokproject/libsigrokdecode",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/sigrokproject/libsigrokdecode/blob/master/README",
+          "blob_sha": "301f235fefaa5228e581ffc5cdca4537d6bf7d06",
+          "reviewed_on": "2026-12-06",
+          "kind": "primary_documentation",
+          "scope": "README del proyecto consultado; capacidades declaradas por su autor, sin ejecución."
+        }
+      ],
+      "capabilities": [
+        "Biblioteca para decodificación de señales y protocolos"
+      ],
+      "use_cases": [
+        "Diagnóstico electrónico y enseñanza mediante capturas propias"
+      ],
+      "limitations": [
+        "Los snapshots no garantizan estabilidad de API; requiere captura e interpretación adecuadas."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/mamedev/mame",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/mamedev/mame/blob/master/README.md",
+          "blob_sha": "5aaa707b2073c41f9ac55431ef6f1e5d73d19b7d",
+          "reviewed_on": "2026-12-06",
+          "kind": "primary_documentation",
+          "scope": "README del proyecto consultado; capacidades declaradas por su autor, sin ejecución."
+        }
+      ],
+      "capabilities": [
+        "Emulación y documentación del hardware histórico"
+      ],
+      "use_cases": [
+        "Preservación de software y estudio de arquitectura de computadoras"
+      ],
+      "limitations": [
+        "La emulación no sustituye todo el hardware original; usar imágenes con derechos de acceso y reproducción."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [
+        {
+          "code": "F06",
+          "reason": "La fuente describe emulación o simulación de plataformas históricas, con interés de preservación.",
+          "evidence_url": "https://github.com/mamedev/mame/blob/master/README.md"
+        }
+      ],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/simh/simh",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/simh/simh/blob/master/README.md",
+          "blob_sha": "0cb1f9fc2f5fc44a7954572951a47bab85c8738d",
+          "reviewed_on": "2026-12-06",
+          "kind": "primary_documentation",
+          "scope": "README del proyecto consultado; capacidades declaradas por su autor, sin ejecución."
+        }
+      ],
+      "capabilities": [
+        "Simulación de arquitecturas históricas, incluidas VAX y PDP-11"
+      ],
+      "use_cases": [
+        "Laboratorios de sistemas operativos y preservación informática"
+      ],
+      "limitations": [
+        "No garantiza fidelidad de todos los periféricos; revisar licencias de software invitado."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [
+        {
+          "code": "F06",
+          "reason": "La fuente describe emulación o simulación de plataformas históricas, con interés de preservación.",
+          "evidence_url": "https://github.com/simh/simh/blob/master/README.md"
+        }
+      ],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/ipfs/kubo",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/ipfs/kubo/blob/master/README.md",
+          "blob_sha": "3d198e79f553782f93b8f5cf21d80424a90ed89a",
+          "reviewed_on": "2026-12-06",
+          "kind": "primary_documentation",
+          "scope": "README del proyecto consultado; capacidades declaradas por su autor, sin ejecución."
+        }
+      ],
+      "capabilities": [
+        "Implementación de IPFS en Go"
+      ],
+      "use_cases": [
+        "Distribución de documentos públicos identificados por contenido"
+      ],
+      "limitations": [
+        "La disponibilidad no está garantizada por el identificador; no publicar datos privados ni asumir anonimato."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/syncthing/syncthing",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/syncthing/syncthing/blob/main/README.md",
+          "blob_sha": "3167b1b4d3a85927d7dc4cd6d1fb98e22cd12a66",
+          "reviewed_on": "2026-12-06",
+          "kind": "primary_documentation",
+          "scope": "README del proyecto consultado; capacidades declaradas por su autor, sin ejecución."
+        }
+      ],
+      "capabilities": [
+        "Sincronización continua de archivos entre computadoras"
+      ],
+      "use_cases": [
+        "Continuidad documental entre dispositivos propios"
+      ],
+      "limitations": [
+        "La sincronización no sustituye respaldos independientes; revisar accesos y conflictos."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/ArchiveBox/ArchiveBox",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/ArchiveBox/ArchiveBox/blob/dev/README.md",
+          "blob_sha": "cb2abfd712622b291c4e3c0b95bf23a05c8642ee",
+          "reviewed_on": "2026-12-06",
+          "kind": "primary_documentation",
+          "scope": "README del proyecto consultado; capacidades declaradas por su autor, sin ejecución."
+        }
+      ],
+      "capabilities": [
+        "Archivado web autoalojado"
+      ],
+      "use_cases": [
+        "Conservar publicaciones y referencias públicas autorizadas"
+      ],
+      "limitations": [
+        "No garantiza capturas completas; respetar privacidad, derechos y controles de acceso."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/webrecorder/pywb",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/webrecorder/pywb/blob/main/README.rst",
+          "blob_sha": "5b4b3511acf61b7df8099abf915db87899d837d8",
+          "reviewed_on": "2026-12-06",
+          "kind": "primary_documentation",
+          "scope": "README del proyecto consultado; capacidades declaradas por su autor, sin ejecución."
+        }
+      ],
+      "capabilities": [
+        "Creación y reproducción de archivos web"
+      ],
+      "use_cases": [
+        "Bibliotecas históricas de contenido accesible y autorizado"
+      ],
+      "limitations": [
+        "La fidelidad de reproducción depende de lo capturado; no garantiza conservación completa."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/webrecorder/warcio",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/webrecorder/warcio/blob/master/README.rst",
+          "blob_sha": "1cb9b59ea2998220518d39958a46caec9119716f",
+          "reviewed_on": "2026-12-06",
+          "kind": "primary_documentation",
+          "scope": "README del proyecto consultado; capacidades declaradas por su autor, sin ejecución."
+        }
+      ],
+      "capabilities": [
+        "Lectura y escritura de archivos WARC y ARC"
+      ],
+      "use_cases": [
+        "Interoperabilidad y análisis de colecciones web archivadas"
+      ],
+      "limitations": [
+        "El formato no acredita veracidad de lo almacenado; proteger datos personales y derechos."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": [
+        {
+          "target_id": "https://github.com/webrecorder/pywb",
+          "kind": "documented_integration",
+          "reason": "El README describe warcio como derivado del componente WARC de pywb.",
+          "evidence_url": "https://github.com/webrecorder/warcio/blob/master/README.rst"
+        }
+      ]
+    },
+    {
+      "resource_id": "https://github.com/openworm/OpenWorm",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/openworm/OpenWorm/blob/master/README.md",
+          "blob_sha": "1be724a890b9c67799c403b234f3bd0357208b9d",
+          "reviewed_on": "2026-12-06",
+          "kind": "primary_documentation",
+          "scope": "README del proyecto consultado; capacidades declaradas por su autor, sin ejecución."
+        }
+      ],
+      "capabilities": [
+        "Investigación de modelos computacionales de C. elegans"
+      ],
+      "use_cases": [
+        "Estudio educativo de simulación biológica"
+      ],
+      "limitations": [
+        "Es un objetivo de investigación, no una reproducción completa demostrada del organismo."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [
+        {
+          "code": "F05",
+          "reason": "La fuente presenta un objetivo de modelado biológico en investigación, no un resultado clínico ni una simulación completa demostrada.",
+          "evidence_url": "https://github.com/openworm/OpenWorm/blob/master/README.md"
+        }
+      ],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/open-ephys/plugin-GUI",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/open-ephys/plugin-GUI/blob/main/README.md",
+          "blob_sha": "cdda9da2a22e31f5e534a53dccedc371a50fb1e9",
+          "reviewed_on": "2026-12-06",
+          "kind": "primary_documentation",
+          "scope": "README del proyecto consultado; capacidades declaradas por su autor, sin ejecución."
+        }
+      ],
+      "capabilities": [
+        "Adquisición y visualización de datos electrofisiológicos mediante plugins"
+      ],
+      "use_cases": [
+        "Investigación científica con equipos compatibles y supervisión"
+      ],
+      "limitations": [
+        "Requiere hardware compatible y protocolos de investigación; no se acredita uso clínico."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/OpenBCI/OpenBCI_GUI",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/OpenBCI/OpenBCI_GUI/blob/master/README.md",
+          "blob_sha": "0e646c3af372aeb3cbe2ae1674bb339376a3bbe4",
+          "reviewed_on": "2026-12-06",
+          "kind": "primary_documentation",
+          "scope": "README del proyecto consultado; capacidades declaradas por su autor, sin ejecución."
+        }
+      ],
+      "capabilities": [
+        "Interfaz de software para dispositivos OpenBCI"
+      ],
+      "use_cases": [
+        "Visualización educativa de señales con equipos compatibles"
+      ],
+      "limitations": [
+        "No constituye diagnóstico ni terapia; respetar consentimiento y protección de datos."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/FreeCAD/FreeCAD",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/FreeCAD/FreeCAD/blob/main/README.md",
+          "blob_sha": "0716db79170e079ba431c5bc206e7e456ec3c5c9",
+          "reviewed_on": "2026-12-06",
+          "kind": "primary_documentation",
+          "scope": "README del proyecto consultado; capacidades declaradas por su autor, sin ejecución."
+        }
+      ],
+      "capabilities": [
+        "Modelado tridimensional paramétrico"
+      ],
+      "use_cases": [
+        "Diseño y documentación de piezas de reparación"
+      ],
+      "limitations": [
+        "Un modelo CAD no certifica resistencia, seguridad o fabricabilidad."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/internetarchive/heritrix3",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/internetarchive/heritrix3/blob/master/README.md",
+          "blob_sha": "1aca0afa67a1c28207c87ab38f0f294df513b429",
+          "reviewed_on": "2026-12-06",
+          "kind": "primary_documentation",
+          "scope": "README del proyecto consultado; capacidades declaradas por su autor, sin ejecución."
+        }
+      ],
+      "capabilities": [
+        "Recolección web orientada a archivos históricos"
+      ],
+      "use_cases": [
+        "Preservación institucional de páginas públicas autorizadas"
+      ],
+      "limitations": [
+        "Requiere políticas de alcance y respeto a privacidad y acceso; no captura toda la web."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
     }
   ]
 }
