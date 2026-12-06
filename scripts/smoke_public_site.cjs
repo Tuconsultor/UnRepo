@@ -453,6 +453,56 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
 
     }
 
+    if ((PREVIEW_MODE && fs.existsSync("atlas.html")) || process.env.NEXUS_EXPECT_ATLAS === "1") {
+      if (!PREVIEW_MODE) {
+        await retry(async()=>{
+          for(const rel of ["atlas.html","assets/js/atlas-explorer.js","data/atlas.json","data/atlas.schema.json"]){
+            const response=await page.request.get(BASE+rel+"?atlas="+Date.now());
+            assert.equal(response.status(),200,"Atlas file missing: "+rel);
+            assert.ok((await response.body()).equals(fs.readFileSync(rel)),"Atlas file mismatch: "+rel);
+          }
+        },"Atlas public parity",32,15000);
+        console.log("PASS Atlas public parity: four exact files");
+      }
+      assert.ok(await page.locator('a[href="./atlas.html"]').count(),"Atlas entrypoint missing");
+      const ap=await browser.newPage({viewport:{width:1280,height:800},locale:"es-MX"});
+      const errors=[];ap.on("pageerror",e=>errors.push(e.message));
+      try{
+        const response=await ap.goto(BASE+"atlas.html",{waitUntil:"domcontentloaded"});
+        assert.equal(response.status(),200);
+        await ap.waitForFunction(()=>Number(document.querySelector("#atlas-resources").textContent)>0);
+        const catalog=JSON.parse(fs.readFileSync("data/catalog.json","utf8")), knowledge=JSON.parse(fs.readFileSync("data/knowledge-v2.json","utf8")), atlas=JSON.parse(fs.readFileSync("data/atlas.json","utf8"));
+        assert.equal(Number(await ap.locator("#atlas-resources").textContent()),catalog.resource_count);
+        assert.equal(Number(await ap.locator("#atlas-docs").textContent()),knowledge.annotations.reduce((n,a)=>n+a.relations.length,0));
+        assert.equal(Number(await ap.locator("#atlas-hyp").textContent()),atlas.editorial_edges.length);
+        await ap.locator("#atlas-query").fill("warcio");
+        await ap.locator("#atlas-choices button").filter({hasText:"warcio"}).first().click();
+        await ap.locator("#atlas-mode").selectOption("source_documented");
+        assert.ok((await ap.locator("#atlas-links").textContent()).includes("pywb"));
+        assert.ok(await ap.locator("#atlas-links a").count()>=1);
+        await ap.locator("#atlas-mode").selectOption("hypothesis_not_tested");
+        assert.ok((await ap.locator("#atlas-links").textContent()).includes("Hipótesis no probada"));
+        assert.equal(await ap.locator("#atlas-graph [data-neighbor]").count(),2);
+        await ap.locator("#atlas-links button").first().click();
+        assert.ok((await ap.locator("#atlas-title").textContent()).length>0);
+        await ap.locator("#atlas-query").fill("__ATLAS_NO_MATCH__");
+        assert.equal(await ap.locator("#atlas-choices button").count(),0);
+        await ap.locator("#atlas-query").fill("");
+        await ap.locator("#atlas-more").click();
+        assert.equal(await ap.locator("#atlas-choices button").count(),24);
+        for(const width of [320,390,768,1440]){await ap.setViewportSize({width,height:850});assert.ok(await ap.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"Atlas overflow: "+width)}
+        assert.deepEqual(errors,[]);
+        await ap.screenshot({path:REPORT+"/atlas.png"});
+      }finally{await ap.close()}
+      const broken=await browser.newPage();
+      await broken.route("**/data/atlas.json",route=>route.abort());
+      await broken.goto(BASE+"atlas.html",{waitUntil:"domcontentloaded"});
+      await broken.waitForFunction(()=>document.querySelector("#atlas-query").disabled);
+      assert.ok((await broken.locator("#atlas-state").textContent()).includes("No se pudo"));
+      await broken.close();
+      console.log("PASS Atlas: counts, provenance, typed relationships, navigation, search, pagination, four viewports and load failure");
+    }
+
     if (PREVIEW_MODE) {
       // Stage 3: test the proposed shared stylesheet and six specialist pages,
       // not just the previously deployed public site.

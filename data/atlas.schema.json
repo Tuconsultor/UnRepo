@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Nexus Atlas editorial edge overlay",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "editorial_protocol",
+    "description",
+    "editorial_edges"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "editorial_protocol": {
+      "const": "EIP-001"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "editorial_edges": {
+      "type": "array",
+      "minItems": 35,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "target_id",
+          "kind",
+          "status",
+          "reason",
+          "evidence"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "pattern": "^https?://"
+          },
+          "target_id": {
+            "type": "string",
+            "pattern": "^https?://"
+          },
+          "kind": {
+            "const": "editorial_complementarity"
+          },
+          "status": {
+            "const": "hypothesis_not_tested"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "resource_id",
+                "url",
+                "blob_sha"
+              ],
+              "properties": {
+                "resource_id": {
+                  "type": "string",
+                  "pattern": "^https?://"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://"
+                },
+                "blob_sha": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{40}$"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

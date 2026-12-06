@@ -137,6 +137,9 @@ def main() -> None:
     print(f"PASS: knowledge v2 preserves {knowledge['resource_count']} resources; "
           f"{knowledge['documentary_review_count']} documentary pilots and "
           f"{knowledge['pending_review_count']} pending review")
+    from validate_atlas import build as build_atlas
+    graph = build_atlas(ROOT)
+    print("PASS Atlas graph:", json.dumps(graph["stats"], ensure_ascii=False))
 
 
 if __name__ == "__main__":
