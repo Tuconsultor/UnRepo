@@ -1,0 +1,321 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tuconsultor.github.io/UnRepo/data/knowledge-v2.schema.json",
+  "title": "Nexus Knowledge v2 — additive overlay",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "stage",
+    "base_catalog",
+    "editorial_protocol",
+    "defaults",
+    "taxonomy",
+    "annotations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "stage": {
+      "const": "knowledge_overlay_not_rendered"
+    },
+    "base_catalog": {
+      "const": "data/catalog.json"
+    },
+    "editorial_protocol": {
+      "const": "EIP-001"
+    },
+    "defaults": {
+      "const": {
+        "review_status": "pending_review",
+        "existence": "not_assessed",
+        "claims_status": "not_assessed",
+        "sources": [],
+        "capabilities": [],
+        "use_cases": [],
+        "limitations": [],
+        "legal_context": [],
+        "social_acceptance": null,
+        "access_context": null,
+        "maturity": null,
+        "application_risk": null,
+        "frontier": [],
+        "relations": []
+      }
+    },
+    "taxonomy": {
+      "const": [
+        {
+          "code": "F01",
+          "label": "Censura documentada",
+          "criterion": "Supresión o prohibición de difusión con evidencia."
+        },
+        {
+          "code": "F02",
+          "label": "Doble uso",
+          "criterion": "Capacidades legítimas con riesgo de abuso sustentado."
+        },
+        {
+          "code": "F03",
+          "label": "Restricción jurídica",
+          "criterion": "Norma, jurisdicción, fecha y alcance documentados."
+        },
+        {
+          "code": "F04",
+          "label": "Controversia ética",
+          "criterion": "Debate ético identificable y sustentado."
+        },
+        {
+          "code": "F05",
+          "label": "Ciencia experimental",
+          "criterion": "Investigación con límites metodológicos documentados."
+        },
+        {
+          "code": "F06",
+          "label": "Arqueología tecnológica",
+          "criterion": "Tecnología histórica o discontinuada."
+        },
+        {
+          "code": "F07",
+          "label": "Riesgo de desaparición",
+          "criterion": "Cierre, retirada o fragilidad documental sustentada."
+        },
+        {
+          "code": "F08",
+          "label": "Tecnología emergente",
+          "criterion": "Novedad técnica y madurez sustentadas."
+        }
+      ]
+    },
+    "annotations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "resource_id",
+          "review_status",
+          "existence",
+          "claims_status",
+          "sources",
+          "capabilities",
+          "use_cases",
+          "limitations",
+          "legal_context",
+          "social_acceptance",
+          "access_context",
+          "maturity",
+          "application_risk",
+          "frontier",
+          "relations"
+        ],
+        "properties": {
+          "resource_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "review_status": {
+            "const": "documentary_review"
+          },
+          "existence": {
+            "const": "source_observed"
+          },
+          "claims_status": {
+            "const": "author_documented_not_reproduced"
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "url",
+                "blob_sha",
+                "reviewed_on",
+                "kind",
+                "scope"
+              ],
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://"
+                },
+                "blob_sha": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{40}$"
+                },
+                "reviewed_on": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "kind": {
+                  "const": "primary_documentation"
+                },
+                "scope": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "use_cases": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "legal_context": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "jurisdiction",
+                "norm",
+                "as_of",
+                "scope",
+                "source_url"
+              ],
+              "properties": {
+                "jurisdiction": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "norm": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "as_of": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "scope": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source_url": {
+                  "type": "string",
+                  "pattern": "^https://"
+                }
+              }
+            }
+          },
+          "social_acceptance": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "access_context": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "maturity": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "application_risk": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "frontier": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "code",
+                "reason",
+                "evidence_url"
+              ],
+              "properties": {
+                "code": {
+                  "enum": [
+                    "F01",
+                    "F02",
+                    "F03",
+                    "F04",
+                    "F05",
+                    "F06",
+                    "F07",
+                    "F08"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidence_url": {
+                  "type": "string",
+                  "pattern": "^https://"
+                }
+              }
+            }
+          },
+          "relations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "target_id",
+                "kind",
+                "reason",
+                "evidence_url"
+              ],
+              "properties": {
+                "target_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "kind": {
+                  "enum": [
+                    "complementary",
+                    "alternative",
+                    "historical_successor",
+                    "documented_integration"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidence_url": {
+                  "type": "string",
+                  "pattern": "^https://"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
