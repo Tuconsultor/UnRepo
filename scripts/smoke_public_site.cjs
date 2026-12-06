@@ -515,6 +515,24 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
         console.log("PASS Oracle public parity: four exact files");
       }
       assert.ok(await page.locator('a[href="./oraculo.html"]').count(),"Oracle entrypoint missing");
+      if(PREVIEW_MODE){
+        const cases=JSON.parse(fs.readFileSync("data/oraculo-eval-v1.json","utf8")).cases;
+        const baseline=await page.evaluate(cases=>{
+          const prior={...state};
+          try{
+            Object.assign(state,{category:"all",tag:"all",level:"all",license:"all",favoritesOnly:false,sort:"default"});
+            return cases.filter(t=>!t.expect_abstain).map(t=>{
+              state.search=t.query;
+              const found=results().slice(0,5).map(r=>r.url);
+              return {id:t.id,expected:t.relevant_ids,found,hits:t.relevant_ids.filter(id=>found.includes(id)).length};
+            });
+          }finally{Object.assign(state,prior)}
+        },cases);
+        const hits=baseline.reduce((n,t)=>n+t.hits,0),relevant=baseline.reduce((n,t)=>n+t.expected.length,0);
+        fs.writeFileSync(REPORT+"/oraculo-baseline.json",JSON.stringify({method:"Existing homepage results() with default filters and catalog order",hits,relevant,recall_at_5:hits/relevant,results:baseline},null,2));
+        console.log("ORACULO_BASELINE "+JSON.stringify({hits,relevant,recall_at_5:hits/relevant}));
+      }
+
       const op=await browser.newPage({viewport:{width:1280,height:800},locale:"es-MX",acceptDownloads:true});
       const errors=[],external=[];op.on("pageerror",e=>errors.push(e.message));op.on("request",r=>{if(!r.url().startsWith(BASE)&&!r.url().startsWith("blob:"))external.push(r.url())});
       try{
