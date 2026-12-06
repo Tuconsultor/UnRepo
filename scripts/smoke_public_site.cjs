@@ -388,9 +388,21 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
     await mobile.close();
     console.log("PASS mobile menu, Easter egg, search and category filter");
 
-    if (PREVIEW_MODE) {
-      // Frontier Explorer: verify the additive view and fail-closed data loading.
-      if (await page.locator('a[href="./frontier.html"]').count()) {
+    if ((PREVIEW_MODE && fs.existsSync("frontier.html")) || process.env.NEXUS_EXPECT_FRONTIER === "1") {
+      // Require exact public bytes before exercising the deployed feature.
+      if (!PREVIEW_MODE) {
+        await retry(async () => {
+          for (const rel of ["index.html","frontier.html","assets/js/frontier-explorer.js","EPISTEMIC-INDEPENDENCE.md","data/catalog.json","data/catalog.schema.json","data/knowledge-v2.json","data/knowledge-v2.schema.json"]) {
+            const response=await page.request.get(BASE+rel+"?frontier="+Date.now(),{timeout:30000});
+            assert.equal(response.status(),200,"Missing published file: "+rel);
+            assert.ok((await response.body()).equals(fs.readFileSync(rel)),"Public bytes differ: "+rel);
+          }
+        }, "Frontier production parity", 32, 15000);
+        await page.goto(BASE+"?frontier="+Date.now(),{waitUntil:"domcontentloaded"});
+        console.log("PASS Frontier public parity: eight exact files");
+      }
+      {
+        assert.ok(await page.locator('a[href="./frontier.html"]').count(),"Frontier entrypoint missing");
         const frontierPage = await browser.newPage({viewport:{width:1280,height:800},locale:"es-MX"});
         const frontierErrors=[];
         frontierPage.on("pageerror",e=>frontierErrors.push(e.message));
@@ -438,6 +450,9 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
         console.log("PASS Frontier: inventory, documentary filters, evidence, search, pagination, four viewports and data failure");
       }
 
+    }
+
+    if (PREVIEW_MODE) {
       // Stage 3: test the proposed shared stylesheet and six specialist pages,
       // not just the previously deployed public site.
       const specialistRoutes = [
