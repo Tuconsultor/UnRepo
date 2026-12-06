@@ -1,0 +1,543 @@
+{
+  "schema_version": 2,
+  "stage": "knowledge_overlay_not_rendered",
+  "base_catalog": "data/catalog.json",
+  "editorial_protocol": "EIP-001",
+  "defaults": {
+    "review_status": "pending_review",
+    "existence": "not_assessed",
+    "claims_status": "not_assessed",
+    "sources": [],
+    "capabilities": [],
+    "use_cases": [],
+    "limitations": [],
+    "legal_context": [],
+    "social_acceptance": null,
+    "access_context": null,
+    "maturity": null,
+    "application_risk": null,
+    "frontier": [],
+    "relations": []
+  },
+  "taxonomy": [
+    {
+      "code": "F01",
+      "label": "Censura documentada",
+      "criterion": "Supresión o prohibición de difusión con evidencia."
+    },
+    {
+      "code": "F02",
+      "label": "Doble uso",
+      "criterion": "Capacidades legítimas con riesgo de abuso sustentado."
+    },
+    {
+      "code": "F03",
+      "label": "Restricción jurídica",
+      "criterion": "Norma, jurisdicción, fecha y alcance documentados."
+    },
+    {
+      "code": "F04",
+      "label": "Controversia ética",
+      "criterion": "Debate ético identificable y sustentado."
+    },
+    {
+      "code": "F05",
+      "label": "Ciencia experimental",
+      "criterion": "Investigación con límites metodológicos documentados."
+    },
+    {
+      "code": "F06",
+      "label": "Arqueología tecnológica",
+      "criterion": "Tecnología histórica o discontinuada."
+    },
+    {
+      "code": "F07",
+      "label": "Riesgo de desaparición",
+      "criterion": "Cierre, retirada o fragilidad documental sustentada."
+    },
+    {
+      "code": "F08",
+      "label": "Tecnología emergente",
+      "criterion": "Novedad técnica y madurez sustentadas."
+    }
+  ],
+  "annotations": [
+    {
+      "resource_id": "https://github.com/tinyhumansai/openhuman",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/tinyhumansai/openhuman/blob/main/README.md",
+          "blob_sha": "43c8b2f6fde261c11c4a2e64c38277156b5f9bab",
+          "reviewed_on": "2026-12-06",
+          "kind": "primary_documentation",
+          "scope": "Documentación primaria del proyecto consultada; no se ejecutó código ni se reprodujeron resultados."
+        }
+      ],
+      "capabilities": [
+        "Aplicación de escritorio y biblioteca Rust para agentes"
+      ],
+      "use_cases": [
+        "Evaluación de asistentes autoalojados"
+      ],
+      "limitations": [
+        "El README indica beta temprana; las afirmaciones de rendimiento no se reprodujeron."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": "beta temprana según autor",
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/HKUDS/CLI-Anything",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/HKUDS/CLI-Anything/blob/main/README.md",
+          "blob_sha": "8a78b5420911eff5e7cc219bf1ecb2a12b562874",
+          "reviewed_on": "2026-12-06",
+          "kind": "primary_documentation",
+          "scope": "Documentación primaria del proyecto consultada; no se ejecutó código ni se reprodujeron resultados."
+        }
+      ],
+      "capabilities": [
+        "Interfaces CLI para herramientas de software existentes"
+      ],
+      "use_cases": [
+        "Integración de aplicaciones en flujos autorizados de agentes"
+      ],
+      "limitations": [
+        "La compatibilidad universal no está demostrada; revisar cada integración y sus permisos."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/Imbad0202/academic-research-skills",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/Imbad0202/academic-research-skills/blob/main/README.md",
+          "blob_sha": "c9b7b106563890f48425f8990493decf8d7e44b6",
+          "reviewed_on": "2026-12-06",
+          "kind": "primary_documentation",
+          "scope": "Documentación primaria del proyecto consultada; no se ejecutó código ni se reprodujeron resultados."
+        }
+      ],
+      "capabilities": [
+        "Flujo asistido de investigación y revisión con aprobación humana"
+      ],
+      "use_cases": [
+        "Planificación y revisión de manuscritos"
+      ],
+      "limitations": [
+        "La documentación declara CC BY-NC 4.0; revisar condiciones y verificar citas y resultados."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/obra/superpowers",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/obra/superpowers/blob/main/README.md",
+          "blob_sha": "c5bb59fdaf17ba154e803c549cd71a73ef36c24b",
+          "reviewed_on": "2026-12-06",
+          "kind": "primary_documentation",
+          "scope": "Documentación primaria del proyecto consultada; no se ejecutó código ni se reprodujeron resultados."
+        }
+      ],
+      "capabilities": [
+        "Metodología de desarrollo con skills, especificaciones y pruebas"
+      ],
+      "use_cases": [
+        "Organización de proyectos de software asistidos por IA"
+      ],
+      "limitations": [
+        "No demuestra que todo código generado sea correcto ni sustituye revisión."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/facebookresearch/demucs",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/facebookresearch/demucs/blob/main/README.md",
+          "blob_sha": "fe7e77b992b7918eba9491119d313abf5bc3eff1",
+          "reviewed_on": "2026-12-06",
+          "kind": "primary_documentation",
+          "scope": "Documentación primaria del proyecto consultada; no se ejecutó código ni se reprodujeron resultados."
+        }
+      ],
+      "capabilities": [
+        "Separación de fuentes musicales mediante modelos de audio"
+      ],
+      "use_cases": [
+        "Edición de grabaciones propias o autorizadas"
+      ],
+      "limitations": [
+        "El README indica que el repositorio original ya no recibe mantenimiento; separación imperfecta y derechos de las grabaciones aplicables."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": "repositorio original sin mantenimiento declarado",
+      "application_risk": null,
+      "frontier": [
+        {
+          "code": "F06",
+          "reason": "El autor declara que el repositorio original dejó de mantenerse; interesa preservar su trayectoria documental.",
+          "evidence_url": "https://github.com/facebookresearch/demucs/blob/main/README.md"
+        }
+      ],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/audacity/audacity",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/audacity/audacity/blob/master/README.md",
+          "blob_sha": "92c12c2c1853859cd008f4728563ba62f5d046c4",
+          "reviewed_on": "2026-12-06",
+          "kind": "primary_documentation",
+          "scope": "Documentación primaria del proyecto consultada; no se ejecutó código ni se reprodujeron resultados."
+        }
+      ],
+      "capabilities": [
+        "Edición y grabación multipista"
+      ],
+      "use_cases": [
+        "Preparación de audio y locuciones"
+      ],
+      "limitations": [
+        "El README advierte cambios estructurales importantes en la rama master."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/KDE/kdenlive",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/KDE/kdenlive/blob/master/README.md",
+          "blob_sha": "aafacd56d79aeb85ff57fe1cfbbfd8e6a585db6d",
+          "reviewed_on": "2026-12-06",
+          "kind": "primary_documentation",
+          "scope": "Documentación primaria del proyecto consultada; no se ejecutó código ni se reprodujeron resultados."
+        }
+      ],
+      "capabilities": [
+        "Edición de video basada en MLT y Qt"
+      ],
+      "use_cases": [
+        "Montaje audiovisual"
+      ],
+      "limitations": [
+        "El README distingue versiones estables y compilaciones experimentales; el desarrollo principal está en KDE Invent."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/open-webui/open-webui",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/open-webui/open-webui/blob/main/README.md",
+          "blob_sha": "f2262f90c1de38190e3399919f162d53527a576a",
+          "reviewed_on": "2026-12-06",
+          "kind": "primary_documentation",
+          "scope": "Documentación primaria del proyecto consultada; no se ejecutó código ni se reprodujeron resultados."
+        }
+      ],
+      "capabilities": [
+        "Interfaz de IA autoalojable con modelos locales o APIs compatibles"
+      ],
+      "use_cases": [
+        "Evaluación de interfaces para asistentes propios"
+      ],
+      "limitations": [
+        "Autoalojamiento no garantiza privacidad cuando se configuran proveedores externos."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/ggml-org/llama.cpp",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/blob/master/README.md",
+          "blob_sha": "8f2b101415404dd3572543d2750ba6e957ceba5f",
+          "reviewed_on": "2026-12-06",
+          "kind": "primary_documentation",
+          "scope": "Documentación primaria del proyecto consultada; no se ejecutó código ni se reprodujeron resultados."
+        }
+      ],
+      "capabilities": [
+        "Inferencia de modelos de lenguaje en C/C++"
+      ],
+      "use_cases": [
+        "Evaluación de inferencia local"
+      ],
+      "limitations": [
+        "Rendimiento y memoria dependen del modelo, hardware y configuración; no se midieron."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/YosysHQ/yosys",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/YosysHQ/yosys/blob/main/README.md",
+          "blob_sha": "2ec76a196f9da29d793347f66e7a389aab7595eb",
+          "reviewed_on": "2026-12-06",
+          "kind": "primary_documentation",
+          "scope": "Documentación primaria del proyecto consultada; no se ejecutó código ni se reprodujeron resultados."
+        }
+      ],
+      "capabilities": [
+        "Síntesis RTL con soporte Verilog y subconjuntos de SystemVerilog"
+      ],
+      "use_cases": [
+        "Educación y diseño lógico digital"
+      ],
+      "limitations": [
+        "Síntesis no equivale a verificación del circuito ni fabricación; existen límites de lenguaje."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/librelane/librelane",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/librelane/librelane/blob/main/Readme.md",
+          "blob_sha": "fe55d07c91e6c2fdb7bb1301ffb199295ca3f773",
+          "reviewed_on": "2026-12-06",
+          "kind": "primary_documentation",
+          "scope": "Documentación primaria del proyecto consultada; no se ejecutó código ni se reprodujeron resultados."
+        }
+      ],
+      "capabilities": [
+        "Infraestructura para flujos de implementación ASIC"
+      ],
+      "use_cases": [
+        "Estudio de flujos de diseño digital reproducibles"
+      ],
+      "limitations": [
+        "Requiere herramientas y kits de proceso compatibles; no acredita fabricación."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/The-OpenROAD-Project/OpenROAD",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/The-OpenROAD-Project/OpenROAD/blob/master/README.md",
+          "blob_sha": "98de44bcad6f923bf8df1127128687f7794c72b8",
+          "reviewed_on": "2026-12-06",
+          "kind": "primary_documentation",
+          "scope": "Documentación primaria del proyecto consultada; no se ejecutó código ni se reprodujeron resultados."
+        }
+      ],
+      "capabilities": [
+        "Automatización de diseño físico digital"
+      ],
+      "use_cases": [
+        "Educación en implementación física de circuitos"
+      ],
+      "limitations": [
+        "La documentación describe RTL a GDSII; no demuestra fabricación ni tiempos garantizados."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/CS-SI/Orekit",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/CS-SI/Orekit/blob/develop/README.md",
+          "blob_sha": "1af9ac45d9c04bf139a69d8c9a5d305e30c30d98",
+          "reviewed_on": "2026-12-06",
+          "kind": "primary_documentation",
+          "scope": "Documentación primaria del proyecto consultada; no se ejecutó código ni se reprodujeron resultados."
+        }
+      ],
+      "capabilities": [
+        "Biblioteca Java de dinámica espacial"
+      ],
+      "use_cases": [
+        "Estudios educativos de dinámica orbital"
+      ],
+      "limitations": [
+        "La exactitud depende de datos, modelos, referencias y validación; no se verificaron resultados."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/nasa/openmct",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/nasa/openmct/blob/master/README.md",
+          "blob_sha": "a88036f481ab0c3c6e73c44bfc4daf934b45d792",
+          "reviewed_on": "2026-12-06",
+          "kind": "primary_documentation",
+          "scope": "Documentación primaria del proyecto consultada; no se ejecutó código ni se reprodujeron resultados."
+        }
+      ],
+      "capabilities": [
+        "Marco de visualización de telemetría"
+      ],
+      "use_cases": [
+        "Visualización de series temporales con datos propios o públicos"
+      ],
+      "limitations": [
+        "Requiere integración y fuentes de datos; no otorga acceso a sistemas de control."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/exiftool/exiftool",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/exiftool/exiftool/blob/master/README",
+          "blob_sha": "96b1c1c57a8e67766af12beae82447926d1aad63",
+          "reviewed_on": "2026-12-06",
+          "kind": "primary_documentation",
+          "scope": "Documentación primaria del proyecto consultada; no se ejecutó código ni se reprodujeron resultados."
+        }
+      ],
+      "capabilities": [
+        "Lectura y escritura de metadatos en múltiples formatos"
+      ],
+      "use_cases": [
+        "Inventario documental y protección de privacidad en archivos propios"
+      ],
+      "limitations": [
+        "Los metadatos pueden contener información personal o ser modificados; no acreditan autenticidad por sí solos."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [
+        {
+          "code": "F02",
+          "reason": "La capacidad documentada de leer y modificar metadatos permite gestión legítima de archivos y plantea riesgos de privacidad e integridad; evaluación editorial de la capacidad, no acusación de uso ilícito.",
+          "evidence_url": "https://github.com/exiftool/exiftool/blob/master/README"
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

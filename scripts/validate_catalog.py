@@ -131,6 +131,12 @@ def main() -> None:
     print(f"PASS: {len(ids)} stable favorites IDs and {len(canonical_urls)} unique canonical URLs")
     print("PASS: no source items or legacy presentation fields were lost")
     print("NOTE: public browser behavior and external resource accessibility are NOT checked here")
+    # Validate the additive Genesis view in the existing catalog-integrity CI job.
+    from validate_knowledge import validate as validate_knowledge
+    knowledge = validate_knowledge(ROOT)
+    print(f"PASS: knowledge v2 preserves {knowledge['resource_count']} resources; "
+          f"{knowledge['documentary_review_count']} documentary pilots and "
+          f"{knowledge['pending_review_count']} pending review")
 
 
 if __name__ == "__main__":
