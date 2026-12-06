@@ -103,3 +103,31 @@ jobs:
             git push origin HEAD:refs/heads/gh-pages
           fi
 
+  verify-public-frontier:
+    needs: refresh
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install existing pinned Chromium test tooling
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.65.1
+          npx playwright install --with-deps chromium
+      - name: Verify Genesis files and Frontier against published bytes and interactions
+        env:
+          NEXUS_BASE_URL: https://tuconsultor.github.io/UnRepo/
+          NEXUS_EXPECT_FRONTIER: '1'
+        run: node scripts/smoke_public_site.cjs
+      - name: Retain public validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexus-frontier-public-verification
+          path: artifacts/browser-smoke/
+          retention-days: 14
+          if-no-files-found: warn
