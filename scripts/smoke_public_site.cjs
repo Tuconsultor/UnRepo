@@ -503,6 +503,69 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
       console.log("PASS Atlas: counts, provenance, typed relationships, navigation, search, pagination, four viewports and load failure");
     }
 
+    if ((PREVIEW_MODE && fs.existsSync("oraculo.html")) || process.env.NEXUS_EXPECT_ORACULO === "1") {
+      if(!PREVIEW_MODE) {
+        await retry(async()=>{
+          for(const rel of ["oraculo.html","assets/js/oraculo-engine.js","assets/js/oraculo-explorer.js","data/oraculo-eval-v1.json"]){
+            const response=await page.request.get(BASE+rel+"?oracle="+Date.now());
+            assert.equal(response.status(),200,"Oracle asset missing: "+rel);
+            assert.ok((await response.body()).equals(fs.readFileSync(rel)),"Oracle bytes differ: "+rel);
+          }
+        },"Oracle public parity",32,15000);
+        console.log("PASS Oracle public parity: four exact files");
+      }
+      assert.ok(await page.locator('a[href="./oraculo.html"]').count(),"Oracle entrypoint missing");
+      if(PREVIEW_MODE){
+        const cases=JSON.parse(fs.readFileSync("data/oraculo-eval-v1.json","utf8")).cases;
+        const baseline=await page.evaluate(cases=>{
+          const prior={...state};
+          try{
+            Object.assign(state,{category:"all",tag:"all",level:"all",license:"all",favoritesOnly:false,sort:"default"});
+            return cases.filter(t=>!t.expect_abstain).map(t=>{
+              state.search=t.query;
+              const found=results().slice(0,5).map(r=>r.url);
+              return {id:t.id,expected:t.relevant_ids,found,hits:t.relevant_ids.filter(id=>found.includes(id)).length};
+            });
+          }finally{Object.assign(state,prior)}
+        },cases);
+        const hits=baseline.reduce((n,t)=>n+t.hits,0),relevant=baseline.reduce((n,t)=>n+t.expected.length,0);
+        fs.writeFileSync(REPORT+"/oraculo-baseline.json",JSON.stringify({method:"Existing homepage results() with default filters and catalog order",hits,relevant,recall_at_5:hits/relevant,results:baseline},null,2));
+        console.log("ORACULO_BASELINE "+JSON.stringify({hits,relevant,recall_at_5:hits/relevant}));
+      }
+
+      const op=await browser.newPage({viewport:{width:1280,height:800},locale:"es-MX",acceptDownloads:true});
+      const errors=[],external=[];op.on("pageerror",e=>errors.push(e.message));op.on("request",r=>{if(!r.url().startsWith(BASE)&&!r.url().startsWith("blob:"))external.push(r.url())});
+      try{
+        assert.equal((await op.goto(BASE+"oraculo.html",{waitUntil:"domcontentloaded"})).status(),200);
+        await op.waitForFunction(()=>!document.querySelector("#oracle-query").disabled);
+        const catalog=JSON.parse(fs.readFileSync("data/catalog.json","utf8"));
+        assert.ok((await op.locator("#oracle-state").textContent()).includes(String(catalog.resource_count)));
+        await op.locator("#oracle-query").fill("warcio");
+        await op.locator("#oracle-expand").check();
+        await op.locator("#oracle-submit").click();
+        assert.ok((await op.locator("#oracle-results article").first().textContent()).includes("warcio"));
+        await op.locator("#oracle-results details summary").first().click();
+        assert.ok(await op.getByRole("link",{name:"Documento primario ↗"}).first().isVisible());
+        const downloadPromise=op.waitForEvent("download");await op.locator("#oracle-export").click();const download=await downloadPromise;
+        const dossier=JSON.parse(fs.readFileSync(await download.path(),"utf8"));assert.equal(dossier.indexed_count,catalog.resource_count);assert.equal(dossier.candidates[0].resource_id,"https://github.com/webrecorder/warcio");
+        await op.locator("#oracle-query").fill("motor antigravedad probado para automóviles");await op.locator("#oracle-submit").click();
+        assert.ok((await op.locator("#oracle-state").textContent()).includes("Evidencia insuficiente"));
+        await op.locator("#oracle-query").fill("zzzzunrepoimpossibleword");await op.locator("#oracle-submit").click();
+        assert.equal(await op.locator("#oracle-results article").count(),0);
+        await op.locator("#oracle-reset").click();assert.ok(await op.locator("#oracle-export").isDisabled());
+        await op.locator("#oracle-category").selectOption("space");await op.locator("#oracle-query").fill("telemetría");await op.locator("#oracle-submit").click();
+        assert.ok((await op.locator("#oracle-results").textContent()).includes("NASA Open MCT"));
+        for(const width of [320,390,768,1440]){await op.setViewportSize({width,height:850});assert.ok(await op.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"Oracle overflow: "+width)}
+        assert.deepEqual(errors,[]);assert.deepEqual(external,[],"Oracle sent an external request");
+        await op.screenshot({path:REPORT+"/oraculo.png"});
+      }finally{await op.close()}
+      const broken=await browser.newPage();await broken.route("**/data/knowledge-v2.json",route=>route.abort());
+      await broken.goto(BASE+"oraculo.html",{waitUntil:"domcontentloaded"});
+      await broken.waitForFunction(()=>document.querySelector("#oracle-state").textContent.includes("No se pudo"));
+      assert.ok(await broken.locator("#oracle-query").isDisabled());await broken.close();
+      console.log("PASS Oracle: local retrieval, provenance, abstention, filters, export, four viewports, no external requests and load failure");
+    }
+
     if (PREVIEW_MODE) {
       // Stage 3: test the proposed shared stylesheet and six specialist pages,
       // not just the previously deployed public site.
