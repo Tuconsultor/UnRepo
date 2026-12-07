@@ -566,6 +566,53 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
       console.log("PASS Oracle: local retrieval, provenance, abstention, filters, export, four viewports, no external requests and load failure");
     }
 
+    if ((PREVIEW_MODE && fs.existsSync("hefesto.html")) || process.env.NEXUS_EXPECT_HEFESTO === "1") {
+      if(!PREVIEW_MODE){
+        await retry(async()=>{
+          for(const rel of ["hefesto.html","assets/js/hefesto-engine.js","assets/js/hefesto-explorer.js","data/hefesto-examples.json"]){
+            const response=await page.request.get(BASE+rel+"?hefesto="+Date.now());
+            assert.equal(response.status(),200,"Hefesto asset missing: "+rel);
+            assert.ok((await response.body()).equals(fs.readFileSync(rel)),"Hefesto bytes differ: "+rel);
+          }
+        },"Hefesto public parity",32,15000);
+        console.log("PASS Hefesto public parity: four exact files");
+      }
+      assert.ok(await page.locator('a[href="./hefesto.html"]').count(),"Hefesto entrypoint missing");
+      const hp=await browser.newPage({viewport:{width:1280,height:800},locale:"es-MX",acceptDownloads:true});
+      const errors=[],external=[];hp.on("pageerror",e=>errors.push(e.message));hp.on("request",r=>{if(!r.url().startsWith(BASE)&&!r.url().startsWith("blob:"))external.push(r.url())});
+      try{
+        assert.equal((await hp.goto(BASE+"hefesto.html",{waitUntil:"domcontentloaded"})).status(),200);
+        await hp.waitForFunction(()=>!document.querySelector("#hf-controls").disabled);
+        const catalog=JSON.parse(fs.readFileSync("data/catalog.json","utf8"));
+        assert.ok((await hp.locator("#hf-state").textContent()).includes(String(catalog.resource_count)));
+        for(const preset of ["preservacion","documentacion","datos"]){
+          await hp.locator("#hf-example").selectOption(preset);await hp.locator("#hf-load-example").click();
+          assert.equal(await hp.locator("#hf-components article").count(),3);
+          assert.equal(await hp.locator("#hf-interfaces article").count(),2);
+          await hp.locator("#hf-generate").click();assert.ok((await hp.locator("#hf-result").textContent()).includes("PROPUESTA"));
+          const pending=hp.waitForEvent("download");await hp.locator("#hf-json").click();const download=await pending;
+          const d=JSON.parse(fs.readFileSync(await download.path(),"utf8"));assert.equal(d.overall_status,"proposal");assert.ok(d.interfaces.every(i=>i.compatibility_status==="unknown"));assert.equal(d.experiments.length,0);
+        }
+        const mdPending=hp.waitForEvent("download");await hp.locator("#hf-md").click();const md=await mdPending;assert.ok(fs.readFileSync(await md.path(),"utf8").includes("PROPUESTA"));
+        await hp.locator("#hf-reset").click();assert.ok(await hp.locator("#hf-json").isDisabled());
+        const dossier={schema_version:1,index_revision:"oracle-lexical-v1",query:"warcio",candidates:[{resource_id:"https://github.com/webrecorder/warcio",evidence_refs:[{url:"https://fake.invalid"}]}]};
+        await hp.locator("#hf-import").setInputFiles({name:"dossier.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(dossier))});
+        await hp.waitForFunction(()=>!document.querySelector("#hf-import-all").disabled);
+        await hp.locator("#hf-import-all").click();assert.equal(await hp.locator("#hf-components article").count(),1);
+        await hp.locator("#hf-objective").fill("Estudiar un archivo sintético");await hp.locator("#hf-generate").click();
+        assert.ok((await hp.locator("#hf-result").textContent()).includes("PROPUESTA"));assert.equal(await hp.locator('#hf-result a[href="https://fake.invalid"]').count(),0);
+        await hp.locator("#hf-search").fill("pywb");await hp.locator("#hf-add").click();assert.equal(await hp.locator("#hf-components article").count(),2);
+        await hp.locator("#hf-add-edge").click();assert.equal(await hp.locator("#hf-interfaces article").count(),1);
+        await hp.locator("#hf-generate").click();
+        for(const width of [320,390,768,1440]){await hp.setViewportSize({width,height:850});assert.ok(await hp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"Hefesto overflow: "+width)}
+        assert.deepEqual(errors,[]);assert.deepEqual(external,[],"Hefesto sent an external request");
+        await hp.screenshot({path:REPORT+"/hefesto.png"});
+      }finally{await hp.close()}
+      const broken=await browser.newPage();await broken.route("**/data/hefesto-examples.json",route=>route.abort());await broken.goto(BASE+"hefesto.html",{waitUntil:"domcontentloaded"});
+      await broken.waitForFunction(()=>document.querySelector("#hf-state").textContent.includes("No se pudo"));assert.ok(await broken.locator("#hf-controls").isDisabled());await broken.close();
+      console.log("PASS Hefesto H1: examples, contracts, dossier import, provenance, JSON/Markdown, four viewports, no external requests and load failure");
+    }
+
     if (PREVIEW_MODE) {
       // Stage 3: test the proposed shared stylesheet and six specialist pages,
       // not just the previously deployed public site.
