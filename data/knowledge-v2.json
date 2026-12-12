@@ -1469,20 +1469,52 @@
           "reviewed_on": "2026-12-06",
           "kind": "primary_documentation",
           "scope": "README del proyecto consultado; documentación del autor, sin ejecución ni reproducción de resultados."
+        },
+        {
+          "url": "https://github.com/vercel-labs/skills/blob/d6a9216cb6f70efaec9906aa923dd4a3d4b1f5a3/README.md",
+          "blob_sha": "db9c6c7828f763628230842ca38a08db1ed809d4",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Funciones de descubrimiento e instalación del proyecto que contiene find-skills."
+        },
+        {
+          "url": "https://github.com/vercel-labs/skills/blob/d6a9216cb6f70efaec9906aa923dd4a3d4b1f5a3/skills/find-skills/SKILL.md",
+          "blob_sha": "a41bdd074bb587afd861332cf2f473f3154de4d7",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Selección de resultados y ofrecimiento de instalación al usuario."
+        },
+        {
+          "url": "https://github.com/vercel-labs/skills/blob/d6a9216cb6f70efaec9906aa923dd4a3d4b1f5a3/docs/agents.md",
+          "blob_sha": "28a977034ab3c8222d7d4927ffbb4e93822d715d",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Listado de agentes contemplados por la CLI."
+        },
+        {
+          "url": "https://github.com/vercel-labs/skills/blob/d6a9216cb6f70efaec9906aa923dd4a3d4b1f5a3/LICENSE",
+          "blob_sha": "eabe3008f6c0275929faa8b07d406e82717648cc",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Licencia del proyecto en la revisión citada. No se evaluaron las condiciones de proveedores externos."
         }
       ],
       "capabilities": [
-        "CLI de descubrimiento e instalación de habilidades"
+        "CLI de descubrimiento e instalación de habilidades",
+        "La habilidad find-skills ayuda a buscar opciones, revisar su procedencia y ofrecer la instalación de una habilidad seleccionada."
       ],
       "use_cases": [
-        "Gestión de extensiones reutilizables"
+        "Gestión de extensiones reutilizables",
+        "Comparar extensiones para una necesidad definida y documentar la elección antes de modificar un entorno."
       ],
       "limitations": [
-        "Compatibilidad y seguridad dependen de cada habilidad y agente."
+        "Compatibilidad y seguridad dependen de cada habilidad y agente.",
+        "La guía prevé ofrecer la instalación si el usuario quiere proceder. El descubrimiento por sí solo no concede autorización para hacer cambios.",
+        "La popularidad por instalaciones no acredita la calidad de una habilidad ni su compatibilidad con Muse."
       ],
       "legal_context": [],
       "social_acceptance": null,
-      "access_context": null,
+      "access_context": "find-skills forma parte del repositorio de Skills CLI. El catálogo skills.sh también presenta una ficha específica.",
       "maturity": null,
       "application_risk": null,
       "frontier": [],
@@ -2295,6 +2327,806 @@
       "legal_context": [],
       "social_acceptance": null,
       "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/kinghacker0/WhatsApp-OSINT",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/kinghacker0/WhatsApp-OSINT/blob/421b7182679a38fe1a71b967910f1d514ad4da2f/README.md",
+          "blob_sha": "12c636ff20a86ae76d917258ba2f75bc0ffd7906",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Declaraciones del autor sobre seis funciones, dependencia de RapidAPI y requisitos de acceso. Revisión documental sin ejecución."
+        }
+      ],
+      "capabilities": [
+        "Consulta de información de perfil y de cuentas comerciales según el autor."
+      ],
+      "use_cases": [
+        "Evaluar qué datos de una cuenta propia podrían quedar expuestos a un proveedor externo."
+      ],
+      "limitations": [
+        "El autor anuncia seis funciones. La documentación por sí sola no comprueba acceso a dispositivos vinculados ni a ajustes privados.",
+        "Falta verificar qué datos recibe, conserva y devuelve el proveedor. No se evaluaron cuentas reales."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": "El proyecto requiere una clave y un plan de RapidAPI. Disponibilidad y costos pendientes de verificar.",
+      "maturity": null,
+      "application_risk": "Una revisión de privacidad de una cuenta propia puede revelar datos personales al intermediario. Conviene evaluar sus condiciones antes de compartir información.",
+      "frontier": [
+        {
+          "code": "F02",
+          "reason": "Una revisión de privacidad de una cuenta propia puede revelar datos personales al intermediario. Conviene evaluar sus condiciones antes de compartir información.",
+          "evidence_url": "https://github.com/kinghacker0/WhatsApp-OSINT/blob/421b7182679a38fe1a71b967910f1d514ad4da2f/README.md"
+        }
+      ],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/antoniaci/blackbird",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/antoniaci/blackbird/blob/471ef970b4cd45378de1270c1b2b06687aa158b7/README.md",
+          "blob_sha": "9d2ca646a63890d815ffc87d694ee04bdb230e82",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Apartados sobre búsqueda, exportación, IA y cobertura de WhatsMyName. Revisión documental sin ejecución."
+        }
+      ],
+      "capabilities": [
+        "Búsqueda por alias o correo, informes PDF y CSV y análisis opcional con IA."
+      ],
+      "use_cases": [
+        "Revisar menciones de un alias propio y separar las coincidencias confirmadas de los homónimos."
+      ],
+      "limitations": [
+        "Las más de 600 plataformas de WhatsMyName se refieren al alias. La cobertura equivalente para correo queda sin demostrar.",
+        "Un informe automático puede atribuir a una misma persona cuentas de titulares distintos. La precisión de los perfiles no se evaluó."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": "La documentación describe un límite diario para la función de IA.",
+      "maturity": null,
+      "application_risk": "La autoevaluación de la huella digital puede convertirse en perfilado de terceros si se confunden coincidencias de alias con identidad verificada.",
+      "frontier": [
+        {
+          "code": "F02",
+          "reason": "La autoevaluación de la huella digital puede convertirse en perfilado de terceros si se confunden coincidencias de alias con identidad verificada.",
+          "evidence_url": "https://github.com/antoniaci/blackbird/blob/471ef970b4cd45378de1270c1b2b06687aa158b7/README.md"
+        }
+      ],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/soxoj/maigret",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/soxoj/maigret/blob/1ff304cdf72528c6805d27448aced586d79c9a89/README.md",
+          "blob_sha": "f05e41adea02d01befbb0e95c0ae0ed31b50487c",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Alcance predeterminado y carácter recursivo de las búsquedas. Revisión documental sin ejecución."
+        },
+        {
+          "url": "https://github.com/soxoj/maigret/blob/1ff304cdf72528c6805d27448aced586d79c9a89/sites.md",
+          "blob_sha": "ec2913d1372cbb22d3936552cd33a8fef4639001",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Estadísticas del 11 de diciembre de 2026. Recuento de las entradas de la lista y de las marcadas como deshabilitadas. La fuerza de la señal procede del resumen de los autores."
+        },
+        {
+          "url": "https://github.com/soxoj/maigret/blob/1ff304cdf72528c6805d27448aced586d79c9a89/LICENSE",
+          "blob_sha": "df0f2e5834bee985136efef18c6b2e038ba35e1a",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Texto de licencia del repositorio. No se evaluaron las condiciones de servicios externos."
+        }
+      ],
+      "capabilities": [
+        "Correlación de nombres públicos de usuario y referencias entre perfiles."
+      ],
+      "use_cases": [
+        "Comprobar la huella pública de cuentas propias y detectar posibles confusiones por homonimia."
+      ],
+      "limitations": [
+        "El inventario del 11 de diciembre de 2026 contiene 18,117 sitios. De ellos, 17,138 figuran como habilitados y 979 como deshabilitados. La disponibilidad real queda sin comprobar.",
+        "El proyecto clasifica 8,725 de 17,138 comprobaciones habilitadas como de señal débil (50.91 %). La tasa de falsos positivos se desconoce.",
+        "La búsqueda recursiva puede arrastrar una atribución equivocada. Un mismo alias puede corresponder a distintas personas."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": "El proyecto distingue su inventario completo de los 500 sitios que considera de forma predeterminada.",
+      "maturity": null,
+      "application_risk": "El cruce de perfiles ayuda a revisar cuentas propias, pero puede generar asociaciones erróneas y afectar la privacidad de terceros.",
+      "frontier": [
+        {
+          "code": "F02",
+          "reason": "El cruce de perfiles ayuda a revisar cuentas propias, pero puede generar asociaciones erróneas y afectar la privacidad de terceros.",
+          "evidence_url": "https://github.com/soxoj/maigret/blob/1ff304cdf72528c6805d27448aced586d79c9a89/README.md"
+        }
+      ],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/smicallef/spiderfoot",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/smicallef/spiderfoot/blob/0f815a203afebf05c98b605dba5cf0475a0ee5fd/README.md",
+          "blob_sha": "1f140137f77ce9efce1c910b05ab374115e4d63f",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Descripción de los módulos, intercambio de eventos, visualizaciones y dependencias externas. Revisión documental sin ejecución."
+        },
+        {
+          "url": "https://github.com/smicallef/spiderfoot/blob/0f815a203afebf05c98b605dba5cf0475a0ee5fd/LICENSE",
+          "blob_sha": "ad52ebd4ca0052044341e270f6d418a97ffc2f2d",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Texto de licencia del repositorio. No se evaluaron las condiciones de servicios externos."
+        }
+      ],
+      "capabilities": [
+        "Correlación de observaciones de diferentes fuentes y visualización de relaciones."
+      ],
+      "use_cases": [
+        "Consolidar evidencias para revisar la exposición pública de activos propios."
+      ],
+      "limitations": [
+        "El número de módulos disponibles no indica cuántos se ejecutan a la vez ni cuántos aportan evidencia.",
+        "Algunos módulos realizan consultas activas. Limitar su alcance a activos autorizados y verificar cada asociación con la fuente original."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": "El proyecto ofrece más de 200 módulos. Algunos requieren servicios externos o claves.",
+      "maturity": null,
+      "application_risk": "El inventario defensivo puede incluir activos de terceros por error cuando se infiere propiedad a partir de una relación técnica.",
+      "frontier": [
+        {
+          "code": "F02",
+          "reason": "El inventario defensivo puede incluir activos de terceros por error cuando se infiere propiedad a partir de una relación técnica.",
+          "evidence_url": "https://github.com/smicallef/spiderfoot/blob/0f815a203afebf05c98b605dba5cf0475a0ee5fd/README.md"
+        }
+      ],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/laramies/theHarvester",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/laramies/theHarvester/blob/9013218eb50caf9e7b42d156440d8ccaf55edac0/README.md",
+          "blob_sha": "39046cb892cc1cb82705ec3d6d6108d78c54a7f9",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Tabla de fuentes, cobertura declarada, resultados parciales y tratamiento de las consultas por proveedores. Revisión documental sin ejecución."
+        },
+        {
+          "url": "https://github.com/laramies/theHarvester/blob/9013218eb50caf9e7b42d156440d8ccaf55edac0/LICENSE",
+          "blob_sha": "17cb286430a4d8094e473d06bd7f50f40438ddba",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Texto de licencia del repositorio. No se evaluaron las condiciones de servicios externos."
+        }
+      ],
+      "capabilities": [
+        "Recopilación de referencias públicas y registro de su procedencia."
+      ],
+      "use_cases": [
+        "Contrastar la presencia pública de una organización con su propio inventario y detectar datos desactualizados."
+      ],
+      "limitations": [
+        "La tabla de la versión revisada enumera 69 fuentes. Google, Bing y LinkedIn no figuran con esos nombres en la tabla. No se evaluó su posible presencia indirecta.",
+        "Las fuentes pueden devolver resultados parciales o ninguno. Una mención pública no acredita una relación laboral actual."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": "Los requisitos de acceso dependen de cada proveedor. Incluso los proveedores de consultas pasivas pueden recibir los datos consultados.",
+      "maturity": null,
+      "application_risk": "Una revisión corporativa autorizada puede recopilar información personal innecesaria. Acotar el informe a los datos pertinentes.",
+      "frontier": [
+        {
+          "code": "F02",
+          "reason": "Una revisión corporativa autorizada puede recopilar información personal innecesaria. Acotar el informe a los datos pertinentes.",
+          "evidence_url": "https://github.com/laramies/theHarvester/blob/9013218eb50caf9e7b42d156440d8ccaf55edac0/README.md"
+        }
+      ],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/achillean/shodan-python",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/achillean/shodan-python/blob/87a0688d1e5b7e4bb13ae4f5fd7cb937a671cba8/README.rst",
+          "blob_sha": "14f67174646ccf5bbf68ea0eec5313d7805dcc83",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Diferencia entre la biblioteca de Python, la interfaz de línea de comandos y el servicio de datos. Revisión documental sin ejecución."
+        },
+        {
+          "url": "https://github.com/achillean/shodan-python/blob/87a0688d1e5b7e4bb13ae4f5fd7cb937a671cba8/LICENSE",
+          "blob_sha": "0af97af349732f85c68d89c6efab06d2ae6014bb",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Texto de licencia del repositorio. No se evaluaron las condiciones de servicios externos."
+        }
+      ],
+      "capabilities": [
+        "Acceso desde Python y desde la línea de comandos a datos del servicio Shodan."
+      ],
+      "use_cases": [
+        "Contrastar registros de activos propios con las observaciones disponibles en Shodan."
+      ],
+      "limitations": [
+        "La biblioteca es el cliente. Shodan mantiene el índice de dispositivos.",
+        "Una observación histórica puede estar desactualizada. Por sí sola no demuestra una vulnerabilidad, la titularidad del activo ni su estado presente."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": "La biblioteca y el servicio tienen condiciones de acceso distintas. La documentación contempla una clave de API.",
+      "maturity": null,
+      "application_risk": "La comparación con un inventario autorizado puede llevar a conclusiones erróneas si se atribuyen a la organización activos de terceros sin comprobar su titularidad.",
+      "frontier": [
+        {
+          "code": "F02",
+          "reason": "La comparación con un inventario autorizado puede llevar a conclusiones erróneas si se atribuyen a la organización activos de terceros sin comprobar su titularidad.",
+          "evidence_url": "https://github.com/achillean/shodan-python/blob/87a0688d1e5b7e4bb13ae4f5fd7cb937a671cba8/README.rst"
+        }
+      ],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/msitarzewski/agency-agents",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/README.md",
+          "blob_sha": "9b27f402cfbfb2cab7a9dca337a6f8c1e1af6106",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Cifra declarada y recuento de enlaces Markdown únicos entre las secciones The Agency Roster y Real-World Use Cases."
+        },
+        {
+          "url": "https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/LICENSE",
+          "blob_sha": "523078c01624b9b1b1c551e75054b9d3a9f953ab",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Licencia del proyecto en la revisión citada. No se evaluaron las condiciones de proveedores externos."
+        }
+      ],
+      "capabilities": [
+        "Perfiles de agentes en Markdown con responsabilidades, entregables y criterios por especialidad."
+      ],
+      "use_cases": [
+        "Definir qué debe entregar un especialista en ventas y qué debe verificar quien revisa su trabajo."
+      ],
+      "limitations": [
+        "El proyecto anuncia más de 230 perfiles. En su directorio del README se contaron 283 enlaces Markdown distintos en 18 carpetas. Queda pendiente verificar individualmente cada destino.",
+        "Un perfil describe un rol. La ejecución en paralelo, los permisos y la coordinación dependen del agente anfitrión."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": "Biblioteca de instrucciones para un entorno de agentes compatible.",
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/wshobson/agents",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/wshobson/agents/blob/36715e2bc3094d584612ec4cf91d290bfb526ac8/README.md",
+          "blob_sha": "6a8c47639e7ec67683db54059627af0738cf6cd9",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Cifras de agentes, habilidades y comandos locales según el autor. Modalidad de instalación individual."
+        },
+        {
+          "url": "https://github.com/wshobson/agents/blob/36715e2bc3094d584612ec4cf91d290bfb526ac8/.claude-plugin/marketplace.json",
+          "blob_sha": "1340a47071a3e341a28d0be6461b133270a5bb77",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Recuento del manifiesto por origen de cada entrada."
+        },
+        {
+          "url": "https://github.com/wshobson/agents/blob/36715e2bc3094d584612ec4cf91d290bfb526ac8/LICENSE",
+          "blob_sha": "326f0a55c96e672fedf9d807ca043c00df05ba0e",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Licencia del proyecto en la revisión citada. No se evaluaron las condiciones de proveedores externos."
+        }
+      ],
+      "capabilities": [
+        "Catálogo modular de 94 complementos, con 92 entradas locales y 2 externas según el manifiesto."
+      ],
+      "use_cases": [
+        "Seleccionar una habilidad de revisión o pruebas para un proyecto concreto y evaluar su efecto con el mismo caso de prueba."
+      ],
+      "limitations": [
+        "El README atribuye al código local 199 agentes, 186 habilidades y 103 comandos. Las cifras de componentes proceden del autor. Se verificó por separado el número de entradas del manifiesto.",
+        "La instalación de una habilidad por separado puede omitir agentes, comandos y otras funciones del complemento."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": "El proyecto describe adaptaciones para Claude Code y otros entornos. Permite seleccionar componentes.",
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": [
+        {
+          "target_id": "https://github.com/vercel-labs/skills",
+          "kind": "documented_integration",
+          "reason": "El proyecto documenta la instalación de una habilidad individual mediante Skills CLI.",
+          "evidence_url": "https://github.com/wshobson/agents/blob/36715e2bc3094d584612ec4cf91d290bfb526ac8/README.md"
+        }
+      ]
+    },
+    {
+      "resource_id": "https://github.com/anthropics/knowledge-work-plugins",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/anthropics/knowledge-work-plugins/blob/ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25/README.md",
+          "blob_sha": "5c69913c6dab9967ad0ab52226c323d359aa6f35",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Áreas funcionales, clientes y conectores."
+        },
+        {
+          "url": "https://github.com/anthropics/knowledge-work-plugins/blob/ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25/.claude-plugin/marketplace.json",
+          "blob_sha": "7a4be94a0fd855834f3e98481f8fc9557dc677bd",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Inventario de complementos propios y externos."
+        },
+        {
+          "url": "https://github.com/anthropics/knowledge-work-plugins/blob/ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25/sales/README.md",
+          "blob_sha": "2dfe28ad0d9f5cd98b14b21ccb44763d6e652f28",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Tabla de habilidades de ventas, trabajo con archivos y permisos."
+        },
+        {
+          "url": "https://github.com/anthropics/knowledge-work-plugins/blob/ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25/LICENSE",
+          "blob_sha": "f53c679acba79cbb292961fd9fb9e87ca20eab22",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Licencia del proyecto en la revisión citada. No se evaluaron las condiciones de proveedores externos."
+        }
+      ],
+      "capabilities": [
+        "Complementos por función empresarial para Claude Cowork y Claude Code. La tabla de ventas incluye 36 habilidades."
+      ],
+      "use_cases": [
+        "Detectar oportunidades estancadas en una exportación de ventas anonimizada y preparar la siguiente conversación comercial."
+      ],
+      "limitations": [
+        "El catálogo de Anthropic también contiene contribuciones externas. La autoría de cada entrada debe revisarse por separado.",
+        "Las recomendaciones dependen de la actualidad de los datos. Revisar borradores, fechas y cambios propuestos al CRM antes de aplicarlos."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": "Permite trabajar con archivos aportados por el usuario. Las acciones en otros sistemas dependen de los conectores y permisos.",
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/anthropics/claude-quickstarts",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/anthropics/claude-quickstarts/blob/e8af19b80b483eb805b54e1559a3498a32006535/README.md",
+          "blob_sha": "1dd7c26785152cb8098b08ad9fce2426ee84350b",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Ejemplos para soporte, finanzas, Slack y Sentry. Requisito de acceso a la API."
+        },
+        {
+          "url": "https://github.com/anthropics/claude-quickstarts/blob/e8af19b80b483eb805b54e1559a3498a32006535/LICENSE",
+          "blob_sha": "e0d914d8c81feba1a081620902f8c4877ad6313d",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Licencia del proyecto en la revisión citada. No se evaluaron las condiciones de proveedores externos."
+        }
+      ],
+      "capabilities": [
+        "Proyectos de ejemplo para soporte, análisis financiero, integración con Slack y gestión de incidencias mediante Sentry."
+      ],
+      "use_cases": [
+        "Evaluar un prototipo de atención al cliente con consultas ficticias y respuestas de referencia."
+      ],
+      "limitations": [
+        "El acceso al código no incluye consumo ilimitado de modelos o servicios.",
+        "Cada ejemplo requiere configuración y pruebas propias antes de usarlo con datos reales."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": "La guía general pide una clave de la API de Claude. Algunos ejemplos requieren servicios adicionales.",
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/addyosmani/agent-skills",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/addyosmani/agent-skills/blob/57d90c8b288b6d87787e6451f24af6e095ef4488/README.md",
+          "blob_sha": "0cf437f9e6a40e764b01bd1a9716ffa2a1dc07ed",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Habilidades del ciclo de ingeniería, metahabilidad y relación con Skills CLI."
+        },
+        {
+          "url": "https://github.com/addyosmani/agent-skills/blob/57d90c8b288b6d87787e6451f24af6e095ef4488/LICENSE",
+          "blob_sha": "d67778ada6b9cda6227e9130da182c13e73c8b2e",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Licencia del proyecto en la revisión citada. No se evaluaron las condiciones de proveedores externos."
+        }
+      ],
+      "capabilities": [
+        "26 habilidades de ingeniería de software. El conjunto incluye 25 para el ciclo de desarrollo y una para orientar su uso."
+      ],
+      "use_cases": [
+        "Definir criterios de aceptación, incorporar pruebas y revisar un cambio antes de su despliegue."
+      ],
+      "limitations": [
+        "El total incluye la metahabilidad using-agent-skills. Tener el flujo descrito no garantiza que el agente haya ejecutado las pruebas."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": "Flujos en Markdown para agentes compatibles, con varias opciones de instalación.",
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": [
+        {
+          "target_id": "https://github.com/vercel-labs/skills",
+          "kind": "documented_integration",
+          "reason": "El README enlaza Skills CLI de Vercel y la documenta como vía de instalación de la colección.",
+          "evidence_url": "https://github.com/addyosmani/agent-skills/blob/57d90c8b288b6d87787e6451f24af6e095ef4488/README.md"
+        }
+      ]
+    },
+    {
+      "resource_id": "https://github.com/yt-dlp/yt-dlp",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/yt-dlp/yt-dlp/blob/232f3b1321b3b92f493940593e25cb40efa48f82/README.md",
+          "blob_sha": "76c37f50d900c9e498e258c21f5c9283a6c5aa53",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Función de la herramienta, dependencias de posproducción y diferencias de licencias por distribución."
+        },
+        {
+          "url": "https://github.com/yt-dlp/yt-dlp/blob/232f3b1321b3b92f493940593e25cb40efa48f82/LICENSE",
+          "blob_sha": "68a49daad8ff7e35068f2b7a97d643aab440eaec",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Licencia del proyecto en la revisión citada. No se evaluaron las condiciones de proveedores externos."
+        }
+      ],
+      "capabilities": [
+        "Obtención de archivos audiovisuales y metadatos en plataformas compatibles."
+      ],
+      "use_cases": [
+        "Conservar el original autorizado de una entrevista antes de editarla."
+      ],
+      "limitations": [
+        "El soporte puede variar con cada sitio. Verificar permisos y condiciones de uso del material.",
+        "El catálogo ya incluye una interfaz de terceros. Este recurso corresponde al proyecto que procesa las descargas."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": "Algunas operaciones de combinación y posproducción requieren FFmpeg y ffprobe.",
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/zhouxiaoka/autoclip",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/zhouxiaoka/autoclip/blob/45eea05a804e602d0da72098438de5039577762a/README.md",
+          "blob_sha": "2b1ffb702d6807cdde094441f6385a7153381644",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Edición vertical, recorte, modelos locales, servicios externos y transferencia de archivos."
+        },
+        {
+          "url": "https://github.com/zhouxiaoka/autoclip/blob/45eea05a804e602d0da72098438de5039577762a/pyproject.toml",
+          "blob_sha": "a92343cb5ab2a2870d64d836cec2bceaee3aa7bb",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Dependencia directa de yt-dlp en el manifiesto del paquete."
+        },
+        {
+          "url": "https://github.com/zhouxiaoka/autoclip/blob/45eea05a804e602d0da72098438de5039577762a/docs/MCP.en.md",
+          "blob_sha": "52bb23876116a1bc694b40d50132840ad3fe6621",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Clientes MCP y modalidades de uso de AutoClip."
+        },
+        {
+          "url": "https://github.com/zhouxiaoka/autoclip/blob/45eea05a804e602d0da72098438de5039577762a/LICENSE",
+          "blob_sha": "6d07ecf60f56a8198218da1ebcc5d292016d635b",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Licencia del proyecto en la revisión citada. No se evaluaron las condiciones de proveedores externos."
+        }
+      ],
+      "capabilities": [
+        "Selección de fragmentos, reencuadre vertical, subtítulos y renderizado local."
+      ],
+      "use_cases": [
+        "Preparar varios cortes de una entrevista propia y revisar que cada fragmento conserve el sentido original."
+      ],
+      "limitations": [
+        "El análisis remoto puede enviar transcripciones, audio o fotogramas al proveedor. El alcance cambia según la función elegida.",
+        "La selección de momentos destacados es una estimación que requiere revisión editorial."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": "Puede trabajar con procesamiento local o con modelos en la nube sujetos a las tarifas del proveedor.",
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": [
+        {
+          "target_id": "https://github.com/yt-dlp/yt-dlp",
+          "kind": "documented_integration",
+          "reason": "El manifiesto de AutoClip declara yt-dlp como dependencia de su paquete Python.",
+          "evidence_url": "https://github.com/zhouxiaoka/autoclip/blob/45eea05a804e602d0da72098438de5039577762a/pyproject.toml"
+        },
+        {
+          "target_id": "https://github.com/ollama/ollama",
+          "kind": "documented_integration",
+          "reason": "El README describe Ollama como opción para ejecutar un modelo local en AutoClip.",
+          "evidence_url": "https://github.com/zhouxiaoka/autoclip/blob/45eea05a804e602d0da72098438de5039577762a/README.md"
+        },
+        {
+          "target_id": "https://github.com/vercel-labs/skills",
+          "kind": "documented_integration",
+          "reason": "La guía de AutoClip ofrece Skills CLI como vía para instalar su habilidad.",
+          "evidence_url": "https://github.com/zhouxiaoka/autoclip/blob/45eea05a804e602d0da72098438de5039577762a/README.md"
+        }
+      ]
+    },
+    {
+      "resource_id": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/09ccf1c00bcbe3fa8d4d89fd1313c6cca69bc0e9/README.md",
+          "blob_sha": "5860e9ae5dc6c25549e64b470ef70d6e34f28f79",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Inspección de Chrome y advertencias sobre exposición de datos del navegador."
+        },
+        {
+          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/09ccf1c00bcbe3fa8d4d89fd1313c6cca69bc0e9/docs/client-configurations.md",
+          "blob_sha": "85b299fb523566aaf6e9520d3b24fcb071d3231f",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Guía de compatibilidad por cliente."
+        },
+        {
+          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/09ccf1c00bcbe3fa8d4d89fd1313c6cca69bc0e9/LICENSE",
+          "blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Licencia del proyecto en la revisión citada. No se evaluaron las condiciones de proveedores externos."
+        }
+      ],
+      "capabilities": [
+        "Automatización, inspección de páginas y medición del rendimiento en Chrome."
+      ],
+      "use_cases": [
+        "Reproducir un error de interfaz y registrar sus pasos en un entorno de pruebas con datos ficticios."
+      ],
+      "limitations": [
+        "El cliente puede leer y modificar contenido de la sesión del navegador. Se recomienda separar el perfil de pruebas de las cuentas personales.",
+        "Las funciones de rendimiento pueden transmitir direcciones de páginas a servicios externos."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": "Requiere un cliente compatible y una instancia de Chrome admitida por el proyecto.",
+      "maturity": null,
+      "application_risk": "El acceso al navegador permite revisar una aplicación propia y también puede exponer información de sesiones abiertas.",
+      "frontier": [
+        {
+          "code": "F02",
+          "reason": "El acceso al navegador permite revisar una aplicación propia y también puede exponer información de sesiones abiertas.",
+          "evidence_url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/09ccf1c00bcbe3fa8d4d89fd1313c6cca69bc0e9/README.md"
+        }
+      ],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/trycua/cua",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/trycua/cua/blob/4c39ae238c804ebc5bbca50c5c24c48ab2716226/libs/cua-driver/README.md",
+          "blob_sha": "ee0237d23a4e8ba4a82229be88dcd6ef90d5b0ba",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Documentación específica de Cua Driver. Secciones sobre escritorio real, licencias y Muse Code."
+        },
+        {
+          "url": "https://github.com/trycua/cua/blob/4c39ae238c804ebc5bbca50c5c24c48ab2716226/LICENSE.md",
+          "blob_sha": "b8b198ce3ebaa22c9f59588a80f9f1875d85b34a",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Licencia del proyecto en la revisión citada. No se evaluaron las condiciones de proveedores externos."
+        }
+      ],
+      "capabilities": [
+        "Control de aplicaciones de escritorio mediante un controlador local que expone herramientas MCP."
+      ],
+      "use_cases": [
+        "Comprobar si se puede completar un formulario de demostración en una aplicación de escritorio sin interrumpir otra tarea."
+      ],
+      "limitations": [
+        "El controlador independiente actúa sobre el escritorio real. Usar una cuenta de prueba y permisos limitados.",
+        "La existencia de una versión para Windows no acredita por sí sola la combinación específica con Muse Code en Windows."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": "Cua Driver admite macOS, Windows y Linux. La sección dedicada a Muse Code explica su uso local en macOS y Linux.",
+      "maturity": null,
+      "application_risk": "La automatización de tareas permite ahorrar trabajo repetitivo y puede modificar datos del escritorio real si el agente actúa fuera del alcance previsto.",
+      "frontier": [
+        {
+          "code": "F02",
+          "reason": "La automatización de tareas permite ahorrar trabajo repetitivo y puede modificar datos del escritorio real si el agente actúa fuera del alcance previsto.",
+          "evidence_url": "https://github.com/trycua/cua/blob/4c39ae238c804ebc5bbca50c5c24c48ab2716226/libs/cua-driver/README.md"
+        }
+      ],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/Rick-newbit/memory-curator",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/Rick-newbit/memory-curator/blob/067267236d187e28af2c4a29425a14fa2b967624/README.md",
+          "blob_sha": "6588bcccd3a29d8bca7c0e3be7d7355bf94304cd",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Organización de recuerdos, revisión humana y limitaciones de la programación periódica."
+        },
+        {
+          "url": "https://github.com/Rick-newbit/memory-curator/blob/067267236d187e28af2c4a29425a14fa2b967624/SKILL.md",
+          "blob_sha": "72159eb12ead6071cccb022182c9b26dbdf74ac5",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Límites del trabajo con archivos en Muse y revisión del inventario."
+        },
+        {
+          "url": "https://github.com/Rick-newbit/memory-curator/blob/067267236d187e28af2c4a29425a14fa2b967624/references/%E5%A4%B1%E6%95%88%E5%88%A4%E6%96%AD%E9%80%BB%E8%BE%91.md",
+          "blob_sha": "21a94d48d92428140c38a28e69ce96a1cedebcdb",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Criterios de caducidad, conflictos, recuperación y eliminación confirmada."
+        },
+        {
+          "url": "https://github.com/Rick-newbit/memory-curator/blob/067267236d187e28af2c4a29425a14fa2b967624/LICENSE",
+          "blob_sha": "5a8be1f7ec47558d862318fa5d5268bfe0d32452",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Licencia del proyecto en la revisión citada. No se evaluaron las condiciones de proveedores externos."
+        }
+      ],
+      "capabilities": [
+        "Organización de registros de memoria, clasificación de cambios y revisión humana previa a la eliminación definitiva."
+      ],
+      "use_cases": [
+        "Conservar la fecha, la evidencia y el historial de decisiones cuando un dato cambia o se contradice."
+      ],
+      "limitations": [
+        "El procedimiento prevé observación y papelera. Algunos errores, duplicados o valores sustituidos pasan directamente a la papelera. La eliminación definitiva requiere confirmación.",
+        "Es un conjunto de instrucciones. La fecha más reciente puede ser menos fiable que una fuente anterior. Conviene preservar la evidencia y pedir aclaración en conflictos importantes."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": "El agente debe poder leer y escribir los archivos autorizados. La revisión periódica depende del agente o del programador de la plataforma.",
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/LuoJiangYong/muse-video-skill",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/LuoJiangYong/muse-video-skill/blob/5eca3a098a2bd25d989cdd3ffe614380c724b999/README.md",
+          "blob_sha": "8a1d87ebb74168ee3b3ebc3b9a7bd5422e934a87",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Seis roles, biblioteca de casos y entregables para motores de video."
+        },
+        {
+          "url": "https://github.com/LuoJiangYong/muse-video-skill/blob/5eca3a098a2bd25d989cdd3ffe614380c724b999/SKILL.md",
+          "blob_sha": "c9d7507f79fde8f076583c5eca543b5e3739be85",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Límites de la planificación, preparación de escenas y dependencia de motores externos."
+        },
+        {
+          "url": "https://github.com/LuoJiangYong/muse-video-skill/blob/5eca3a098a2bd25d989cdd3ffe614380c724b999/LICENSE",
+          "blob_sha": "41fe62ff450b51e2619f25b636b46f7ac95cbb47",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Licencia del proyecto en la revisión citada. No se evaluaron las condiciones de proveedores externos."
+        }
+      ],
+      "capabilities": [
+        "Planificación audiovisual mediante seis roles creativos y una biblioteca de 38 casos según el autor."
+      ],
+      "use_cases": [
+        "Transformar un encargo autorizado en un guion breve, una lista de tomas y un storyboard revisable."
+      ],
+      "limitations": [
+        "El producto principal es el plan de producción y las instrucciones para otras herramientas. La entrega del video final depende del motor elegido.",
+        "El nombre del proyecto no acredita una integración oficial con una plataforma específica."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": "La generación de imágenes o video puede requerir herramientas, modelos y créditos externos.",
       "maturity": null,
       "application_risk": null,
       "frontier": [],
