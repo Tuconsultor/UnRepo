@@ -8,6 +8,27 @@ const REPORT = "artifacts/browser-smoke";
 const MIN_RESOURCES = Number(process.env.NEXUS_MIN_RESOURCES || 375);
 const MIN_REPOS = Number(process.env.NEXUS_MIN_REPOS || 267);
 const PREVIEW_MODE = process.env.NEXUS_PREVIEW === "1";
+// Check stable destinations in the candidate and after public byte parity.
+const REVIEWED_PROJECTS = [
+  ["WhatsApp OSINT", "kinghacker0/WhatsApp-OSINT"],
+  ["Blackbird", "antoniaci/blackbird"],
+  ["Maigret", "soxoj/maigret"],
+  ["SpiderFoot", "smicallef/spiderfoot"],
+  ["theHarvester", "laramies/theHarvester"],
+  ["Shodan Python", "achillean/shodan-python"],
+  ["Agency Agents", "msitarzewski/agency-agents"],
+  ["Wshobson Agents", "wshobson/agents"],
+  ["Anthropic Knowledge Work Plugins", "anthropics/knowledge-work-plugins"],
+  ["Claude Quickstarts", "anthropics/claude-quickstarts"],
+  ["Addy Osmani Agent Skills", "addyosmani/agent-skills"],
+  ["find-skills", "vercel-labs/skills"],
+  ["yt-dlp", "yt-dlp/yt-dlp"],
+  ["AutoClip", "zhouxiaoka/autoclip"],
+  ["Chrome DevTools MCP", "ChromeDevTools/chrome-devtools-mcp"],
+  ["Cua Driver", "trycua/cua"],
+  ["memory-curator", "Rick-newbit/memory-curator"],
+  ["Muse Video", "LuoJiangYong/muse-video-skill"]
+].map(([query, repo]) => [query, "https://github.com/" + repo]);
 const PREVIEW_COHORT = [
   ["cantools", "https://github.com/cantools/cantools"],
   ["evcc", "https://github.com/evcc-io/evcc"],
@@ -192,14 +213,18 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
       const expectedOsint = [
         "https://github.com/tyrasd/overpass-turbo",
         "https://github.com/smicallef/spiderfoot",
-        "https://github.com/exiftool/exiftool"
+        "https://github.com/exiftool/exiftool",
+        "https://github.com/kinghacker0/WhatsApp-OSINT",
+        "https://github.com/antoniaci/blackbird",
+        "https://github.com/laramies/theHarvester",
+        "https://github.com/achillean/shodan-python"
       ];
       assert.deepEqual(osintUrls.slice().sort(), expectedOsint.slice().sort(), "OSINT category cards or canonical destinations differ");
       await page.locator("#search").fill("ExifTool");
       assert.equal(await page.locator("#catalog .card").count(), 1, "OSINT search did not narrow the results");
       assert.ok((await page.locator("#catalog").textContent()).includes("ExifTool"));
       await page.locator("#clearFilters").click();
-      console.log("PASS OSINT Lab: visible entrypoint, 3 cards, canonical links and working search/filter");
+      console.log("PASS OSINT Lab: visible entrypoint, " + expectedOsint.length + " cards, canonical links and working search/filter");
 
       // Open Silicon Lab is verified against the proposed PR build, not production.
       assert.equal(await page.locator('#category option[value="silicon"]').count(), 1, "Missing silicon category");
@@ -403,6 +428,19 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
       }
       {
         assert.ok(await page.locator('a[href="./frontier.html"]').count(),"Frontier entrypoint missing");
+        // Also cover the ten new and eight enriched records on narrow screens.
+        for (const width of [1280, 390]) {
+          await page.setViewportSize({width, height: 844});
+          for (const [query, url] of REVIEWED_PROJECTS) {
+            await page.locator("#search").fill(query);
+            const links = await page.locator("#catalog .card a.external").evaluateAll(as => as.map(a => a.href));
+            assert.equal(links.filter(href => href === url).length, 1, "Catalog search: " + query);
+            assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), "Overflow: " + query);
+          }
+        }
+        await page.locator("#search").fill("");
+        await page.setViewportSize({width: 1280, height: 800});
+        console.log("PASS reviewed projects: " + REVIEWED_PROJECTS.length + " canonical results at 1280px and 390px");
         const frontierPage = await browser.newPage({viewport:{width:1280,height:800},locale:"es-MX"});
         const frontierErrors=[];
         frontierPage.on("pageerror",e=>frontierErrors.push(e.message));
@@ -416,6 +454,15 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
           assert.equal(Number(await frontierPage.locator("#reviewed").textContent()),overlay.annotations.length);
           assert.equal(Number(await frontierPage.locator("#pending").textContent()),expected-overlay.annotations.length);
           assert.equal(await frontierPage.locator("#taxonomy > div").count(),8);
+          for (const [query, url] of REVIEWED_PROJECTS) {
+            await frontierPage.locator("#query").fill(query);
+            const links = await frontierPage.locator("#cards a").evaluateAll(as => as.map(a => a.href));
+            assert.ok(links.includes(url), "Missing Frontier resource: " + query);
+            const entry = overlay.annotations.find(a => a.resource_id === url);
+            assert.ok(entry?.sources.length && entry.sources.every(s => links.includes(s.url)), "Missing sources: " + query);
+          }
+          await frontierPage.locator("#query").fill("");
+          console.log("PASS Frontier: documentary sources for all " + REVIEWED_PROJECTS.length + " reviewed projects");
           await frontierPage.locator("#more").click();
           assert.equal(await frontierPage.locator("#cards > article").count(),48);
           await frontierPage.locator("#status").selectOption("documentary_review");
@@ -475,6 +522,19 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
         assert.equal(Number(await ap.locator("#atlas-resources").textContent()),catalog.resource_count);
         assert.equal(Number(await ap.locator("#atlas-docs").textContent()),knowledge.annotations.reduce((n,a)=>n+a.relations.length,0));
         assert.equal(Number(await ap.locator("#atlas-hyp").textContent()),atlas.editorial_edges.length);
+        await ap.locator("#atlas-mode").selectOption("source_documented");
+        for (const [query, url] of REVIEWED_PROJECTS) {
+          const relations = knowledge.annotations.find(a => a.resource_id === url).relations;
+          if (!relations.length) continue;
+          await ap.locator("#atlas-query").fill(query);
+          const title = catalog.resources.find(r => r.id === url).title;
+          await ap.getByRole("button", {name: title, exact: true}).click();
+          const links = await ap.locator("#atlas-links a").evaluateAll(as => as.map(a => a.href));
+          for (const rel of relations) {
+            assert.ok(links.includes(rel.target_id) && links.includes(rel.evidence_url), "Missing Atlas evidence: " + query);
+          }
+        }
+        console.log("PASS Atlas: reviewed relationships, targets and primary evidence");
         await ap.locator("#atlas-query").fill("warcio");
         await ap.locator("#atlas-choices button").filter({hasText:"warcio"}).first().click();
         await ap.locator("#atlas-mode").selectOption("source_documented");
@@ -540,6 +600,13 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
         await op.waitForFunction(()=>!document.querySelector("#oracle-query").disabled);
         const catalog=JSON.parse(fs.readFileSync("data/catalog.json","utf8"));
         assert.ok((await op.locator("#oracle-state").textContent()).includes(String(catalog.resource_count)));
+        for (const [query, url] of REVIEWED_PROJECTS) {
+          await op.locator("#oracle-query").fill(query);
+          await op.locator("#oracle-submit").click();
+          const links = await op.locator("#oracle-results article > a").evaluateAll(as => as.map(a => a.href));
+          assert.ok(links.includes(url), "Missing Oracle result: " + query);
+        }
+        console.log("PASS Oracle: all " + REVIEWED_PROJECTS.length + " reviewed projects retrieved");
         await op.locator("#oracle-query").fill("warcio");
         await op.locator("#oracle-expand").check();
         await op.locator("#oracle-submit").click();
