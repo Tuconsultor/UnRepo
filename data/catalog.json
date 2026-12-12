@@ -2,12 +2,12 @@
   "schema_version": 1,
   "stage": "shadow_snapshot_not_rendered",
   "source": {
-    "branch": "feat/nexus-prometeo-legacy",
-    "commit": "98d8ce192f21c83a1d49942960b6d4dc875f8fa3",
+    "branch": "feat/nexus-osint-agentes-20261212",
+    "commit": "b677a04ad9c48fab4a4b71430202b030770390fd",
     "file": "index.html",
     "data_array": "resourcesData"
   },
-  "resource_count": 415,
+  "resource_count": 425,
   "field_policy": "Unverified or unavailable attributes are null; this export does not replace RESOURCE_METADATA or live GitHub metadata.",
   "resources": [
     {
@@ -12819,6 +12819,384 @@
       "verification_status": "pending_review",
       "legacy_ui": {
         "icon": "fa-book"
+      }
+    },
+    {
+      "id": "https://github.com/kinghacker0/WhatsApp-OSINT",
+      "title": "WhatsApp OSINT — Privacidad y servicios externos",
+      "canonical_url": "https://github.com/kinghacker0/WhatsApp-OSINT",
+      "source_url": "https://github.com/kinghacker0/WhatsApp-OSINT",
+      "source_type": "github_repository",
+      "category": "osint",
+      "tags": [
+        "OSINT / Privacidad"
+      ],
+      "description": "Cliente de una API de terceros para datos asociados a WhatsApp. El autor describe funciones de perfil y cuentas comerciales. El alcance real de la información devuelta sigue sin comprobarse.",
+      "capabilities": [
+        "Consulta de información de perfil y de cuentas comerciales según el autor."
+      ],
+      "use_cases": [
+        "Evaluar qué datos de una cuenta propia podrían quedar expuestos a un proveedor externo."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "inglés (documentación principal)",
+      "access_model": "El proyecto requiere una clave y un plan de RapidAPI. Disponibilidad y costos pendientes de verificar.",
+      "license": null,
+      "repository_status": "not_archived_at_review",
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/kinghacker0/WhatsApp-OSINT/blob/421b7182679a38fe1a71b967910f1d514ad4da2f/README.md"
+      ],
+      "limitations": "El autor anuncia seis funciones. La documentación por sí sola no comprueba acceso a dispositivos vinculados ni a ajustes privados. Falta verificar qué datos recibe, conserva y devuelve el proveedor. No se evaluaron cuentas reales.",
+      "usage_notice": "Una revisión de privacidad de una cuenta propia puede revelar datos personales al intermediario. Conviene evaluar sus condiciones antes de compartir información.",
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-shield-halved"
+      }
+    },
+    {
+      "id": "https://github.com/antoniaci/blackbird",
+      "title": "Blackbird — Huella digital e informes con IA",
+      "canonical_url": "https://github.com/antoniaci/blackbird",
+      "source_url": "https://github.com/antoniaci/blackbird",
+      "source_type": "github_repository",
+      "category": "osint",
+      "tags": [
+        "OSINT / Huella digital"
+      ],
+      "description": "Herramienta para revisar la presencia pública de identificadores propios. Ofrece informes en PDF y CSV y análisis opcional con IA. Las coincidencias requieren contraste independiente.",
+      "capabilities": [
+        "Búsqueda por alias o correo, informes PDF y CSV y análisis opcional con IA."
+      ],
+      "use_cases": [
+        "Revisar menciones de un alias propio y separar las coincidencias confirmadas de los homónimos."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "inglés (documentación principal)",
+      "access_model": "La documentación describe un límite diario para la función de IA.",
+      "license": null,
+      "repository_status": "not_archived_at_review",
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/antoniaci/blackbird/blob/471ef970b4cd45378de1270c1b2b06687aa158b7/README.md"
+      ],
+      "limitations": "Las más de 600 plataformas de WhatsMyName se refieren al alias. La cobertura equivalente para correo queda sin demostrar. Un informe automático puede atribuir a una misma persona cuentas de titulares distintos. La precisión de los perfiles no se evaluó.",
+      "usage_notice": "La autoevaluación de la huella digital puede convertirse en perfilado de terceros si se confunden coincidencias de alias con identidad verificada.",
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-user-shield"
+      }
+    },
+    {
+      "id": "https://github.com/laramies/theHarvester",
+      "title": "theHarvester — Exposición pública de organizaciones",
+      "canonical_url": "https://github.com/laramies/theHarvester",
+      "source_url": "https://github.com/laramies/theHarvester",
+      "source_type": "github_repository",
+      "category": "osint",
+      "tags": [
+        "OSINT / Exposición corporativa"
+      ],
+      "description": "Reúne referencias públicas asociadas a una organización y conserva la procedencia de los hallazgos. Permite contrastar los datos publicados con un inventario autorizado.",
+      "capabilities": [
+        "Recopilación de referencias públicas y registro de su procedencia."
+      ],
+      "use_cases": [
+        "Contrastar la presencia pública de una organización con su propio inventario y detectar datos desactualizados."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "inglés (documentación principal)",
+      "access_model": "Los requisitos de acceso dependen de cada proveedor. Incluso los proveedores de consultas pasivas pueden recibir los datos consultados.",
+      "license": "GPL-2.0 (según GitHub y el archivo LICENSE)",
+      "repository_status": "not_archived_at_review",
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/laramies/theHarvester/blob/9013218eb50caf9e7b42d156440d8ccaf55edac0/README.md",
+        "https://github.com/laramies/theHarvester/blob/9013218eb50caf9e7b42d156440d8ccaf55edac0/LICENSE"
+      ],
+      "limitations": "La tabla de la versión revisada enumera 69 fuentes. Google, Bing y LinkedIn no figuran con esos nombres en la tabla. No se evaluó su posible presencia indirecta. Las fuentes pueden devolver resultados parciales o ninguno. Una mención pública no acredita una relación laboral actual.",
+      "usage_notice": "Una revisión corporativa autorizada puede recopilar información personal innecesaria. Acotar el informe a los datos pertinentes.",
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-globe"
+      }
+    },
+    {
+      "id": "https://github.com/achillean/shodan-python",
+      "title": "Shodan Python — Cliente oficial de la API",
+      "canonical_url": "https://github.com/achillean/shodan-python",
+      "source_url": "https://github.com/achillean/shodan-python",
+      "source_type": "github_repository",
+      "category": "osint",
+      "tags": [
+        "OSINT / Inventario de activos"
+      ],
+      "description": "Biblioteca y cliente de línea de comandos para acceder a información de Shodan. Permite comparar observaciones externas con el inventario de activos de una organización.",
+      "capabilities": [
+        "Acceso desde Python y desde la línea de comandos a datos del servicio Shodan."
+      ],
+      "use_cases": [
+        "Contrastar registros de activos propios con las observaciones disponibles en Shodan."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "inglés (documentación principal)",
+      "access_model": "La biblioteca y el servicio tienen condiciones de acceso distintas. La documentación contempla una clave de API.",
+      "license": "Licencia permisiva con cláusula sobre el uso de nombres en publicidad. Ver texto de LICENSE.",
+      "repository_status": "not_archived_at_review",
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/achillean/shodan-python/blob/87a0688d1e5b7e4bb13ae4f5fd7cb937a671cba8/README.rst",
+        "https://github.com/achillean/shodan-python/blob/87a0688d1e5b7e4bb13ae4f5fd7cb937a671cba8/LICENSE"
+      ],
+      "limitations": "La biblioteca es el cliente. Shodan mantiene el índice de dispositivos. Una observación histórica puede estar desactualizada. Por sí sola no demuestra una vulnerabilidad, la titularidad del activo ni su estado presente.",
+      "usage_notice": "La comparación con un inventario autorizado puede llevar a conclusiones erróneas si se atribuyen a la organización activos de terceros sin comprobar su titularidad.",
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-network-wired"
+      }
+    },
+    {
+      "id": "https://github.com/yt-dlp/yt-dlp",
+      "title": "yt-dlp — Descarga de audio y video",
+      "canonical_url": "https://github.com/yt-dlp/yt-dlp",
+      "source_url": "https://github.com/yt-dlp/yt-dlp",
+      "source_type": "github_repository",
+      "category": "media",
+      "tags": [
+        "Audio y video / Descarga"
+      ],
+      "description": "Herramienta de línea de comandos para guardar audio y video de fuentes compatibles. Se puede integrar en procesos de edición de contenido propio o autorizado.",
+      "capabilities": [
+        "Obtención de archivos audiovisuales y metadatos en plataformas compatibles."
+      ],
+      "use_cases": [
+        "Conservar el original autorizado de una entrevista antes de editarla."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "inglés (documentación revisada)",
+      "access_model": "Algunas operaciones de combinación y posproducción requieren FFmpeg y ffprobe.",
+      "license": "Unlicense para el código fuente. Las distribuciones empaquetadas pueden incluir otras licencias.",
+      "repository_status": "not_archived_at_review",
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/yt-dlp/yt-dlp/blob/232f3b1321b3b92f493940593e25cb40efa48f82/README.md",
+        "https://github.com/yt-dlp/yt-dlp/blob/232f3b1321b3b92f493940593e25cb40efa48f82/LICENSE"
+      ],
+      "limitations": "El soporte puede variar con cada sitio. Verificar permisos y condiciones de uso del material. El catálogo ya incluye una interfaz de terceros. Este recurso corresponde al proyecto que procesa las descargas.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-download"
+      }
+    },
+    {
+      "id": "https://github.com/zhouxiaoka/autoclip",
+      "title": "AutoClip — Edición de clips verticales",
+      "canonical_url": "https://github.com/zhouxiaoka/autoclip",
+      "source_url": "https://github.com/zhouxiaoka/autoclip",
+      "source_type": "github_repository",
+      "category": "editing",
+      "tags": [
+        "Edición / Clips verticales"
+      ],
+      "description": "Aplicación de escritorio y servidor MCP para seleccionar fragmentos de videos largos, reencuadrarlos y generar subtítulos. Admite modelos locales y proveedores externos.",
+      "capabilities": [
+        "Selección de fragmentos, reencuadre vertical, subtítulos y renderizado local."
+      ],
+      "use_cases": [
+        "Preparar varios cortes de una entrevista propia y revisar que cada fragmento conserve el sentido original."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "inglés (documentación revisada)",
+      "access_model": "Puede trabajar con procesamiento local o con modelos en la nube sujetos a las tarifas del proveedor.",
+      "license": "MIT",
+      "repository_status": "not_archived_at_review",
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/zhouxiaoka/autoclip/blob/45eea05a804e602d0da72098438de5039577762a/README.md",
+        "https://github.com/zhouxiaoka/autoclip/blob/45eea05a804e602d0da72098438de5039577762a/pyproject.toml",
+        "https://github.com/zhouxiaoka/autoclip/blob/45eea05a804e602d0da72098438de5039577762a/docs/MCP.en.md",
+        "https://github.com/zhouxiaoka/autoclip/blob/45eea05a804e602d0da72098438de5039577762a/LICENSE"
+      ],
+      "limitations": "El análisis remoto puede enviar transcripciones, audio o fotogramas al proveedor. El alcance cambia según la función elegida. La selección de momentos destacados es una estimación que requiere revisión editorial.",
+      "usage_notice": null,
+      "related_resource_ids": [
+        "https://github.com/yt-dlp/yt-dlp",
+        "https://github.com/ollama/ollama",
+        "https://github.com/vercel-labs/skills"
+      ],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-scissors"
+      }
+    },
+    {
+      "id": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "title": "Chrome DevTools MCP — Inspección del navegador",
+      "canonical_url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "source_url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "source_type": "github_repository",
+      "category": "dev",
+      "tags": [
+        "MCP / Pruebas web"
+      ],
+      "description": "Servidor MCP del proyecto Chrome DevTools para inspeccionar páginas, depurar problemas y medir rendimiento mediante un cliente compatible.",
+      "capabilities": [
+        "Automatización, inspección de páginas y medición del rendimiento en Chrome."
+      ],
+      "use_cases": [
+        "Reproducir un error de interfaz y registrar sus pasos en un entorno de pruebas con datos ficticios."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "inglés (documentación revisada)",
+      "access_model": "Requiere un cliente compatible y una instancia de Chrome admitida por el proyecto.",
+      "license": "Apache-2.0",
+      "repository_status": "not_archived_at_review",
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/09ccf1c00bcbe3fa8d4d89fd1313c6cca69bc0e9/README.md",
+        "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/09ccf1c00bcbe3fa8d4d89fd1313c6cca69bc0e9/docs/client-configurations.md",
+        "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/09ccf1c00bcbe3fa8d4d89fd1313c6cca69bc0e9/LICENSE"
+      ],
+      "limitations": "El cliente puede leer y modificar contenido de la sesión del navegador. Se recomienda separar el perfil de pruebas de las cuentas personales. Las funciones de rendimiento pueden transmitir direcciones de páginas a servicios externos.",
+      "usage_notice": "El acceso al navegador permite revisar una aplicación propia y también puede exponer información de sesiones abiertas.",
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-code"
+      }
+    },
+    {
+      "id": "https://github.com/trycua/cua",
+      "title": "Cua Driver — Automatización del escritorio",
+      "canonical_url": "https://github.com/trycua/cua",
+      "source_url": "https://github.com/trycua/cua",
+      "source_type": "github_repository",
+      "category": "ai",
+      "tags": [
+        "MCP / Escritorio"
+      ],
+      "description": "Componente de Cua que permite a un agente interactuar con aplicaciones de escritorio en segundo plano. El proyecto documenta una vía de conexión con Muse Code.",
+      "capabilities": [
+        "Control de aplicaciones de escritorio mediante un controlador local que expone herramientas MCP."
+      ],
+      "use_cases": [
+        "Comprobar si se puede completar un formulario de demostración en una aplicación de escritorio sin interrumpir otra tarea."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "inglés (documentación revisada)",
+      "access_model": "Cua Driver admite macOS, Windows y Linux. La sección dedicada a Muse Code explica su uso local en macOS y Linux.",
+      "license": "MIT para el controlador base. La extensión opcional de percepción tiene condiciones propias.",
+      "repository_status": "not_archived_at_review",
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/trycua/cua/blob/4c39ae238c804ebc5bbca50c5c24c48ab2716226/libs/cua-driver/README.md",
+        "https://github.com/trycua/cua/blob/4c39ae238c804ebc5bbca50c5c24c48ab2716226/LICENSE.md"
+      ],
+      "limitations": "El controlador independiente actúa sobre el escritorio real. Usar una cuenta de prueba y permisos limitados. La existencia de una versión para Windows no acredita por sí sola la combinación específica con Muse Code en Windows.",
+      "usage_notice": "La automatización de tareas permite ahorrar trabajo repetitivo y puede modificar datos del escritorio real si el agente actúa fuera del alcance previsto.",
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-desktop"
+      }
+    },
+    {
+      "id": "https://github.com/Rick-newbit/memory-curator",
+      "title": "memory-curator — Revisión de memoria a largo plazo",
+      "canonical_url": "https://github.com/Rick-newbit/memory-curator",
+      "source_url": "https://github.com/Rick-newbit/memory-curator",
+      "source_type": "github_repository",
+      "category": "agentskills",
+      "tags": [
+        "Memoria / Continuidad"
+      ],
+      "description": "Procedimiento en lenguaje natural para ordenar recuerdos por fecha y contexto, revisar contradicciones y solicitar confirmación antes del borrado definitivo.",
+      "capabilities": [
+        "Organización de registros de memoria, clasificación de cambios y revisión humana previa a la eliminación definitiva."
+      ],
+      "use_cases": [
+        "Conservar la fecha, la evidencia y el historial de decisiones cuando un dato cambia o se contradice."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "chino y japonés",
+      "access_model": "El agente debe poder leer y escribir los archivos autorizados. La revisión periódica depende del agente o del programador de la plataforma.",
+      "license": "MIT",
+      "repository_status": "not_archived_at_review",
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/Rick-newbit/memory-curator/blob/067267236d187e28af2c4a29425a14fa2b967624/README.md",
+        "https://github.com/Rick-newbit/memory-curator/blob/067267236d187e28af2c4a29425a14fa2b967624/SKILL.md",
+        "https://github.com/Rick-newbit/memory-curator/blob/067267236d187e28af2c4a29425a14fa2b967624/references/%E5%A4%B1%E6%95%88%E5%88%A4%E6%96%AD%E9%80%BB%E8%BE%91.md",
+        "https://github.com/Rick-newbit/memory-curator/blob/067267236d187e28af2c4a29425a14fa2b967624/LICENSE"
+      ],
+      "limitations": "El procedimiento prevé observación y papelera. Algunos errores, duplicados o valores sustituidos pasan directamente a la papelera. La eliminación definitiva requiere confirmación. Es un conjunto de instrucciones. La fecha más reciente puede ser menos fiable que una fuente anterior. Conviene preservar la evidencia y pedir aclaración en conflictos importantes.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-book"
+      }
+    },
+    {
+      "id": "https://github.com/LuoJiangYong/muse-video-skill",
+      "title": "Muse Video — Guion y preproducción audiovisual",
+      "canonical_url": "https://github.com/LuoJiangYong/muse-video-skill",
+      "source_url": "https://github.com/LuoJiangYong/muse-video-skill",
+      "source_type": "github_repository",
+      "category": "media",
+      "tags": [
+        "Video / Preproducción"
+      ],
+      "description": "Habilidad que organiza un concepto de video en guion, planos, referencias de arte e instrucciones para motores de generación audiovisual.",
+      "capabilities": [
+        "Planificación audiovisual mediante seis roles creativos y una biblioteca de 38 casos según el autor."
+      ],
+      "use_cases": [
+        "Transformar un encargo autorizado en un guion breve, una lista de tomas y un storyboard revisable."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "chino con resumen en inglés",
+      "access_model": "La generación de imágenes o video puede requerir herramientas, modelos y créditos externos.",
+      "license": "MIT",
+      "repository_status": "not_archived_at_review",
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/LuoJiangYong/muse-video-skill/blob/5eca3a098a2bd25d989cdd3ffe614380c724b999/README.md",
+        "https://github.com/LuoJiangYong/muse-video-skill/blob/5eca3a098a2bd25d989cdd3ffe614380c724b999/SKILL.md",
+        "https://github.com/LuoJiangYong/muse-video-skill/blob/5eca3a098a2bd25d989cdd3ffe614380c724b999/LICENSE"
+      ],
+      "limitations": "El producto principal es el plan de producción y las instrucciones para otras herramientas. La entrega del video final depende del motor elegido. El nombre del proyecto no acredita una integración oficial con una plataforma específica.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-film"
       }
     }
   ]
