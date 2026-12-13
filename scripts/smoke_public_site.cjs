@@ -27,8 +27,17 @@ const REVIEWED_PROJECTS = [
   ["Chrome DevTools MCP", "ChromeDevTools/chrome-devtools-mcp"],
   ["Cua Driver", "trycua/cua"],
   ["memory-curator", "Rick-newbit/memory-curator"],
-  ["Muse Video", "LuoJiangYong/muse-video-skill"]
-].map(([query, repo]) => [query, "https://github.com/" + repo]);
+  ["Muse Video", "LuoJiangYong/muse-video-skill"],
+  ["MediaMTX", "bluenviron/mediamtx"],
+  ["Awesome Prompt Engineering", "promptslab/Awesome-Prompt-Engineering"],
+  ["Rizin", "https://rizin.re/"]
+].map(([query, repo]) => [query, repo.startsWith("https://") ? repo : "https://github.com/" + repo]);
+const ACCESS_NOTICES = [
+  ["Collapse OS", "https://collapseos.org/why.html", "ensayo completo"],
+  ["ST04-014", "https://www.cisa.gov/tips/st04-014", "URL vigente"],
+  ["Microcorruption", "https://microcorruption.com/", "texto legible"],
+  ["TASVideos", "https://tasvideos.org/ES/WelcomeToTASVideos", "acceso directo"]
+];
 const PREVIEW_COHORT = [
   ["cantools", "https://github.com/cantools/cantools"],
   ["evcc", "https://github.com/evcc-io/evcc"],
@@ -237,7 +246,8 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
         "https://github.com/YosysHQ/yosys",
         "https://github.com/librelane/librelane",
         "https://github.com/The-OpenROAD-Project/OpenROAD",
-        "https://www.tinytapeout.com/"
+        "https://www.tinytapeout.com/",
+        "https://github.com/newaetech/chipwhisperer"
       ];
       assert.deepEqual(siliconUrls.slice().sort(), expectedSilicon.slice().sort(), "Silicon links or cards differ");
       await page.locator("#search").fill("Yosys");
@@ -251,7 +261,7 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
       await siliconGuide.locator(".faq summary").first().click();
       assert.equal(await siliconGuide.locator(".faq details[open]").count(), 1, "Native FAQ interaction failed");
       await siliconGuide.close();
-      console.log("PASS Open Silicon Lab: four cards, sources, filter/search and guide interaction");
+      console.log("PASS Open Silicon Lab: five cards, sources, filter/search and guide interaction");
       // Open Space Lab must be verifiably interactive and have four unique source cards.
       assert.equal(await page.locator('#category option[value="space"]').count(), 1, "Missing space category");
       assert.equal(await page.locator('#spaceLabOpen[href="./space-lab.html"]').count(), 1, "Missing space lab entrypoint");
@@ -428,7 +438,7 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
       }
       {
         assert.ok(await page.locator('a[href="./frontier.html"]').count(),"Frontier entrypoint missing");
-        // Also cover the ten new and eight enriched records on narrow screens.
+        // Exercise canonical links and notices after the production parity check.
         for (const width of [1280, 390]) {
           await page.setViewportSize({width, height: 844});
           for (const [query, url] of REVIEWED_PROJECTS) {
@@ -437,7 +447,24 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
             assert.equal(links.filter(href => href === url).length, 1, "Catalog search: " + query);
             assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), "Overflow: " + query);
           }
+          for (const [query, url, phrase] of ACCESS_NOTICES) {
+            await page.locator("#search").fill(query);
+            const item = page.locator(`#catalog article[data-nx-key="${url}"]`);
+            assert.equal(await item.count(), 1, "Missing or duplicate card: " + query);
+            assert.equal(await item.locator("details[open]").count(), 0);
+            const warning = item.locator(".resource-caution");
+            assert.ok(await warning.isVisible(), "Hidden notice: " + query);
+            assert.ok((await warning.textContent()).includes(phrase), "Missing qualification: " + query);
+            assert.equal(await item.locator("a.external").getAttribute("href"), url);
+            assert.ok(await item.evaluate(el => el.scrollWidth <= el.clientWidth + 2), "Overflow: " + query);
+          }
+          await page.locator("#search").fill("SatNOGS");
+          assert.equal(await page.locator("#catalog article").count(), 1);
+          const manual = page.locator("#catalog a.resource-reference");
+          assert.ok(await manual.isVisible());
+          assert.equal(await manual.getAttribute("href"), "https://wiki.satnogs.org/Operation");
         }
+        console.log("PASS visible access notices and SatNOGS manual at 1280px and 390px");
         await page.locator("#search").fill("");
         await page.setViewportSize({width: 1280, height: 800});
         console.log("PASS reviewed projects: " + REVIEWED_PROJECTS.length + " canonical results at 1280px and 390px");

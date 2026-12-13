@@ -2,12 +2,12 @@
   "schema_version": 1,
   "stage": "shadow_snapshot_not_rendered",
   "source": {
-    "branch": "feat/nexus-osint-agentes-20261212",
-    "commit": "b677a04ad9c48fab4a4b71430202b030770390fd",
+    "branch": "feat/nexus-coleccion-avisos-20261212",
+    "commit": "3a2bd0ee89cbde342456480c325c7e4aaa522042",
     "file": "index.html",
     "data_array": "resourcesData"
   },
-  "resource_count": 425,
+  "resource_count": 470,
   "field_policy": "Unverified or unavailable attributes are null; this export does not replace RESOURCE_METADATA or live GitHub metadata.",
   "resources": [
     {
@@ -11968,7 +11968,8 @@
       "evidence_urls": [
         "https://network.satnogs.org/",
         "https://network.satnogs.org/observations/",
-        "https://docs.satnogs.org/projects/satnogs-network/en/latest/api.html"
+        "https://docs.satnogs.org/projects/satnogs-network/en/latest/api.html",
+        "https://wiki.satnogs.org/Operation"
       ],
       "limitations": "Una observación puede no incluir decodificación útil ni validar una señal; verificar fecha, estación, objeto y calidad. No implica permiso para transmitir.",
       "usage_notice": "Distinguir datos observados, cálculos orbitales y visualizaciones educativas; no utilizar este material como sistema de vuelo o radio aprobado.",
@@ -13197,6 +13198,1658 @@
       "verification_status": "pending_review",
       "legacy_ui": {
         "icon": "fa-film"
+      }
+    },
+    {
+      "id": "https://github.com/firefly-iii/firefly-iii",
+      "title": "Firefly III — Presupuesto personal",
+      "canonical_url": "https://github.com/firefly-iii/firefly-iii",
+      "source_url": "https://github.com/firefly-iii/firefly-iii",
+      "source_type": "github_repository",
+      "category": "finance",
+      "tags": [
+        "Finanzas personales"
+      ],
+      "description": "Gestor autoalojable para registrar ingresos, gastos y presupuestos con categorías y etiquetas.",
+      "capabilities": [
+        "Seguimiento de ingresos y egresos por presupuesto, categoría y etiqueta."
+      ],
+      "use_cases": [
+        "Comparar los gastos de un mes con el presupuesto por categoría."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": "AGPL-3.0",
+      "repository_status": "not_archived_at_review",
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/firefly-iii/firefly-iii/blob/37bd1f624c17b86228906d2facac76040c11af2d/readme.md",
+        "https://github.com/firefly-iii/firefly-iii/blob/37bd1f624c17b86228906d2facac76040c11af2d/COPYING"
+      ],
+      "limitations": "La privacidad depende del alojamiento, los respaldos y los servicios de importación que se elijan.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-chart-pie"
+      }
+    },
+    {
+      "id": "https://github.com/Open-Web-Analytics/Open-Web-Analytics",
+      "title": "Open Web Analytics — Métricas de sitios propios",
+      "canonical_url": "https://github.com/Open-Web-Analytics/Open-Web-Analytics",
+      "source_url": "https://github.com/Open-Web-Analytics/Open-Web-Analytics",
+      "source_type": "github_repository",
+      "category": "marketing",
+      "tags": [
+        "Analítica web"
+      ],
+      "description": "Servidor de analítica y cliente de medición para sitios y aplicaciones bajo control del operador.",
+      "capabilities": [
+        "Medición de visitas con un cliente JavaScript y un servidor administrado por el operador."
+      ],
+      "use_cases": [
+        "Revisar el comportamiento agregado en un sitio administrado por el equipo después de un cambio de diseño."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": "GPL-2.0",
+      "repository_status": "not_archived_at_review",
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/Open-Web-Analytics/Open-Web-Analytics/blob/55b9754c9e2145659281ce360c445bac5cd705f6/README.md",
+        "https://github.com/Open-Web-Analytics/Open-Web-Analytics/blob/55b9754c9e2145659281ce360c445bac5cd705f6/LICENCE"
+      ],
+      "limitations": "El operador sigue siendo responsable de la información recopilada, sus plazos de conservación y los permisos aplicables.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-chart-line"
+      }
+    },
+    {
+      "id": "https://www.keila.io/",
+      "title": "Keila — Boletines y suscripciones",
+      "canonical_url": "https://www.keila.io/",
+      "source_url": "https://www.keila.io/",
+      "source_type": "website",
+      "category": "marketing",
+      "tags": [
+        "Boletines"
+      ],
+      "description": "Plataforma de boletines con formularios de suscripción, campañas de correo y opción de alojamiento propio.",
+      "capabilities": [
+        "Creación de formularios de alta y gestión de campañas de boletines."
+      ],
+      "use_cases": [
+        "Preparar una edición de prueba para una lista de suscriptores que hayan dado su consentimiento."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://www.keila.io/",
+        "https://github.com/pentacent/keila/blob/2d630d1629ff500824edbfd2f1aa18d29d902845/README.md",
+        "https://github.com/pentacent/keila/blob/2d630d1629ff500824edbfd2f1aa18d29d902845/LICENSE.md"
+      ],
+      "limitations": "El envío depende del proveedor de correo, su capacidad y sus tarifas.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-envelope-open-text"
+      }
+    },
+    {
+      "id": "https://github.com/eliasdabbas/advertools",
+      "title": "advertools — Análisis de marketing en Python",
+      "canonical_url": "https://github.com/eliasdabbas/advertools",
+      "source_url": "https://github.com/eliasdabbas/advertools",
+      "source_type": "github_repository",
+      "category": "marketing",
+      "tags": [
+        "SEO y campañas"
+      ],
+      "description": "Biblioteca de Python para organizar palabras clave, analizar URL y revisar campañas de buscadores.",
+      "capabilities": [
+        "Generación de combinaciones de palabras clave y análisis de URL para campañas."
+      ],
+      "use_cases": [
+        "Clasificar términos de una campaña propia y detectar grupos repetidos."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": "MIT",
+      "repository_status": "not_archived_at_review",
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/eliasdabbas/advertools/blob/59dc2be7a98ab3bab2a711efacd5023f8ecffa14/README.rst",
+        "https://github.com/eliasdabbas/advertools/blob/59dc2be7a98ab3bab2a711efacd5023f8ecffa14/LICENSE"
+      ],
+      "limitations": "Las palabras generadas son propuestas. Para estimar la demanda hacen falta datos de búsqueda.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-magnifying-glass-chart"
+      }
+    },
+    {
+      "id": "https://github.com/OpenShot/openshot-qt",
+      "title": "OpenShot Video Editor — Montaje multiplataforma",
+      "canonical_url": "https://github.com/OpenShot/openshot-qt",
+      "source_url": "https://github.com/OpenShot/openshot-qt",
+      "source_type": "github_repository",
+      "category": "editing",
+      "tags": [
+        "Edición de video"
+      ],
+      "description": "Editor de video para Linux, macOS y Windows con línea de tiempo, animación y efectos.",
+      "capabilities": [
+        "Montaje de clips y animación mediante fotogramas clave."
+      ],
+      "use_cases": [
+        "Montar una demostración con clips propios, textos y transiciones."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": "GPL-3.0",
+      "repository_status": "not_archived_at_review",
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/OpenShot/openshot-qt/blob/9c047ff78b0f269928a23d492f7808d7b92aaa2c/README.md",
+        "https://github.com/OpenShot/openshot-qt/blob/9c047ff78b0f269928a23d492f7808d7b92aaa2c/COPYING"
+      ],
+      "limitations": "La biblioteca de edición y el componente de audio se mantienen en proyectos distintos de la interfaz.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-film"
+      }
+    },
+    {
+      "id": "https://ardour.org/index.html",
+      "title": "Ardour — Grabación y mezcla multipista",
+      "canonical_url": "https://ardour.org/index.html",
+      "source_url": "https://ardour.org/index.html",
+      "source_type": "website",
+      "category": "sound",
+      "tags": [
+        "Audio y MIDI"
+      ],
+      "description": "Estación de trabajo de audio digital para grabar, editar y mezclar audio y MIDI en Linux, macOS y Windows.",
+      "capabilities": [
+        "Grabación y mezcla de pistas de audio y de eventos MIDI."
+      ],
+      "use_cases": [
+        "Preparar una mezcla con pistas separadas de voz y música."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://ardour.org/index.html"
+      ],
+      "limitations": "Conviene revisar el costo de la distribución elegida y la compatibilidad de interfaces y complementos.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-wave-square"
+      }
+    },
+    {
+      "id": "https://github.com/bluenviron/mediamtx",
+      "title": "MediaMTX — Servidor de audio y video",
+      "canonical_url": "https://github.com/bluenviron/mediamtx",
+      "source_url": "https://github.com/bluenviron/mediamtx",
+      "source_type": "github_repository",
+      "category": "delivery",
+      "tags": [
+        "Transmisión en vivo"
+      ],
+      "description": "Servidor y proxy multimedia para distribuir, grabar y reproducir transmisiones de audio y video en varios protocolos.",
+      "capabilities": [
+        "Publicación, lectura y grabación de señales en vivo con clientes como OBS Studio."
+      ],
+      "use_cases": [
+        "Diseñar la distribución de una señal propia producida con OBS Studio."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": "MIT",
+      "repository_status": "not_archived_at_review",
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/bluenviron/mediamtx/blob/46e0d808753bab753b06e3f49eb2fa211cc6eb6f/README.md",
+        "https://github.com/bluenviron/mediamtx/blob/46e0d808753bab753b06e3f49eb2fa211cc6eb6f/LICENSE"
+      ],
+      "limitations": "La compatibilidad final depende del formato, la red y el reproductor. No se midió la latencia.",
+      "usage_notice": null,
+      "related_resource_ids": [
+        "https://github.com/obsproject/obs-studio"
+      ],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-video"
+      }
+    },
+    {
+      "id": "https://github.com/h2oai/h2o-llmstudio",
+      "title": "H2O LLM Studio — Ajuste fino de LLM",
+      "canonical_url": "https://github.com/h2oai/h2o-llmstudio",
+      "source_url": "https://github.com/h2oai/h2o-llmstudio",
+      "source_type": "github_repository",
+      "category": "training",
+      "tags": [
+        "Ajuste de modelos"
+      ],
+      "description": "Interfaz gráfica y entorno de entrenamiento para ajustar modelos de lenguaje con conjuntos de datos seleccionados.",
+      "capabilities": [
+        "Configuración de experimentos de ajuste fino para LLM mediante una interfaz gráfica."
+      ],
+      "use_cases": [
+        "Planear una comparación entre un modelo base y su versión ajustada con ejemplos propios."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": "Apache-2.0",
+      "repository_status": "not_archived_at_review",
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/h2oai/h2o-llmstudio/blob/90148e74b455afe5dd315e7b45c4d032940ebb01/README.md",
+        "https://github.com/h2oai/h2o-llmstudio/blob/90148e74b455afe5dd315e7b45c4d032940ebb01/LICENSE"
+      ],
+      "limitations": "La interfaz gráfica simplifica la configuración. El cómputo y los permisos sobre datos y modelos siguen siendo requisitos.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-brain"
+      }
+    },
+    {
+      "id": "https://github.com/promptslab/Awesome-Prompt-Engineering",
+      "title": "Awesome Prompt Engineering — Lecturas y evaluación",
+      "canonical_url": "https://github.com/promptslab/Awesome-Prompt-Engineering",
+      "source_url": "https://github.com/promptslab/Awesome-Prompt-Engineering",
+      "source_type": "github_repository",
+      "category": "knowledge",
+      "tags": [
+        "Prompts"
+      ],
+      "description": "Directorio de técnicas, cursos, publicaciones y herramientas para diseñar y evaluar prompts para asistentes de IA.",
+      "capabilities": [
+        "Selección de lecturas y herramientas para evaluar instrucciones, incluida Promptfoo."
+      ],
+      "use_cases": [
+        "Elegir material introductorio y una herramienta para comparar varias redacciones de la misma tarea."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": "Apache-2.0",
+      "repository_status": "not_archived_at_review",
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/promptslab/Awesome-Prompt-Engineering/blob/2bfd75bb2807c4dff1a38d05ccbeef01c27d883f/README.md",
+        "https://github.com/promptslab/Awesome-Prompt-Engineering/blob/2bfd75bb2807c4dff1a38d05ccbeef01c27d883f/LICENSE"
+      ],
+      "limitations": "La licencia del repositorio cubre su propio contenido. Cada enlace externo requiere revisión.",
+      "usage_notice": null,
+      "related_resource_ids": [
+        "https://github.com/promptfoo/promptfoo"
+      ],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-book-bookmark"
+      }
+    },
+    {
+      "id": "https://github.com/EvolvingLMMs-Lab/lmms-eval",
+      "title": "LMMs-Eval — Evaluación multimodal",
+      "canonical_url": "https://github.com/EvolvingLMMs-Lab/lmms-eval",
+      "source_url": "https://github.com/EvolvingLMMs-Lab/lmms-eval",
+      "source_type": "github_repository",
+      "category": "evals",
+      "tags": [
+        "Evaluación multimodal"
+      ],
+      "description": "Marco de evaluación para comparar modelos en tareas que combinan texto, imagen, video o audio.",
+      "capabilities": [
+        "Comparación de resultados entre modelos y tareas multimodales."
+      ],
+      "use_cases": [
+        "Documentar un conjunto fijo de tareas, datos y métricas para comparar dos modelos."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": "MIT (estructura central)",
+      "repository_status": "not_archived_at_review",
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/EvolvingLMMs-Lab/lmms-eval/blob/ff7e87b7d6de9a96bcaf280c13c2e865a8c51417/README.md",
+        "https://github.com/EvolvingLMMs-Lab/lmms-eval/blob/ff7e87b7d6de9a96bcaf280c13c2e865a8c51417/LICENSE"
+      ],
+      "limitations": "Los resultados dependen del protocolo y de las versiones. La licencia MIT indicada corresponde al código central.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-vial-circle-check",
+        "evalType": "testing"
+      }
+    },
+    {
+      "id": "https://www.kolibrios.org/en",
+      "title": "KolibriOS — Sistema operativo compacto para x86",
+      "canonical_url": "https://www.kolibrios.org/en",
+      "source_url": "https://www.kolibrios.org/en",
+      "source_type": "website",
+      "category": "dev",
+      "tags": [
+        "Sistemas ligeros"
+      ],
+      "description": "Sistema operativo con entorno gráfico y aplicaciones para PC x86. El proyecto indica un procesador i586 y 12 MB de RAM como requisitos.",
+      "capabilities": [
+        "Entorno gráfico para equipos x86 con aplicaciones integradas y recursos limitados."
+      ],
+      "use_cases": [
+        "Estudiar qué funciones conserva un sistema de escritorio con recursos limitados."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://www.kolibrios.org/en"
+      ],
+      "limitations": "Los requisitos proceden del proyecto. No se comprobó la compatibilidad con equipos actuales.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-desktop"
+      }
+    },
+    {
+      "id": "https://gaultier.github.io/blog/x11_x64.html",
+      "title": "Learn x86-64 Assembly — Una interfaz gráfica con X11",
+      "canonical_url": "https://gaultier.github.io/blog/x11_x64.html",
+      "source_url": "https://gaultier.github.io/blog/x11_x64.html",
+      "source_type": "website",
+      "category": "learn",
+      "tags": [
+        "Ensamblador y X11"
+      ],
+      "description": "Artículo que explica cómo se comunican una aplicación escrita en ensamblador x86-64 y un servidor gráfico X11.",
+      "capabilities": [
+        "Estudio de mensajes y eventos del protocolo X11 desde ensamblador."
+      ],
+      "use_cases": [
+        "Seguir el recorrido de un evento desde el sistema de ventanas hasta la aplicación."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://gaultier.github.io/blog/x11_x64.html"
+      ],
+      "limitations": "El ejemplo depende de la plataforma y del proceso de compilación. El tamaño del binario puede variar.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-window-maximize"
+      }
+    },
+    {
+      "id": "https://1000os.seiya.me/en",
+      "title": "Operating System in 1,000 Lines — Un núcleo en C",
+      "canonical_url": "https://1000os.seiya.me/en",
+      "source_url": "https://1000os.seiya.me/en",
+      "source_type": "website",
+      "category": "learn",
+      "tags": [
+        "Sistemas operativos"
+      ],
+      "description": "Libro práctico que introduce en RISC-V los cambios de contexto, la paginación, el modo usuario y los archivos.",
+      "capabilities": [
+        "Introducción a núcleos didácticos con paginación y cambios de contexto."
+      ],
+      "use_cases": [
+        "Trazar el recorrido de un programa entre el modo usuario y el núcleo."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://1000os.seiya.me/en",
+        "https://github.com/nuta/operating-system-in-1000-lines/blob/012bace864215c89d98e5b93616173c47e55221f/README.md",
+        "https://github.com/nuta/operating-system-in-1000-lines/blob/012bace864215c89d98e5b93616173c47e55221f/LICENCE.md",
+        "https://github.com/nuta/operating-system-in-1000-lines/blob/012bace864215c89d98e5b93616173c47e55221f/website/en/index.md"
+      ],
+      "limitations": "Presupone conocimientos de C y de un entorno similar a Unix. La cifra de líneas es orientativa.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-computer"
+      }
+    },
+    {
+      "id": "https://wiki.xxiivv.com/site/uxn.html",
+      "title": "Uxn y Varvara — Máquina virtual y dispositivos",
+      "canonical_url": "https://wiki.xxiivv.com/site/uxn.html",
+      "source_url": "https://wiki.xxiivv.com/site/uxn.html",
+      "source_type": "website",
+      "category": "dev",
+      "tags": [
+        "Máquinas virtuales"
+      ],
+      "description": "Uxn es una máquina virtual programable en Uxntal. Varvara define los dispositivos con los que interactúan sus programas.",
+      "capabilities": [
+        "Separación del conjunto de instrucciones de Uxn y los dispositivos de Varvara."
+      ],
+      "use_cases": [
+        "Distinguir qué parte de una aplicación depende de la máquina virtual y cuál de sus dispositivos."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://wiki.xxiivv.com/site/uxn.html",
+        "https://wiki.xxiivv.com/site/varvara.html"
+      ],
+      "limitations": "La portabilidad depende de que el entorno implemente los dispositivos necesarios. La longevidad futura es incierta.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-microchip"
+      }
+    },
+    {
+      "id": "https://collapseos.org/why.html",
+      "title": "Collapse OS — Forth y preservación informática",
+      "canonical_url": "https://collapseos.org/why.html",
+      "source_url": "https://collapseos.org/why.html",
+      "source_type": "website",
+      "category": "dev",
+      "tags": [
+        "Computación resiliente"
+      ],
+      "description": "Proyecto de sistema operativo en Forth para equipos recuperados. El ensayo sobre su motivación solo pudo consultarse a través del índice de búsqueda.",
+      "capabilities": null,
+      "use_cases": [
+        "Comparar propuestas de conservación del software para equipos con recursos limitados."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": null,
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://collapseos.org/"
+      ],
+      "limitations": "La motivación del autor describe un escenario hipotético. No se evaluó el sistema en hardware real.",
+      "usage_notice": "El 12 de diciembre de 2026 no se pudo abrir el ensayo completo. La disponibilidad del enlace sigue sin confirmar.",
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-desktop"
+      }
+    },
+    {
+      "id": "https://www.jmeiners.com/lc3-vm/",
+      "title": "Write Your Own Virtual Machine — LC-3 en C",
+      "canonical_url": "https://www.jmeiners.com/lc3-vm/",
+      "source_url": "https://www.jmeiners.com/lc3-vm/",
+      "source_type": "website",
+      "category": "learn",
+      "tags": [
+        "Arquitectura de computadores"
+      ],
+      "description": "Tutorial sobre una máquina virtual para la arquitectura educativa LC-3 implementada en unas 250 líneas de C.",
+      "capabilities": [
+        "Representación de registros e instrucciones de LC-3 con una implementación de referencia."
+      ],
+      "use_cases": [
+        "Relacionar las instrucciones de una CPU didáctica con el estado de sus registros y su memoria."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://www.jmeiners.com/lc3-vm/",
+        "https://github.com/justinmeiners/lc3-vm/blob/7cd5e621fa2598effbd0ece2506a783454381d13/README.md"
+      ],
+      "limitations": "Requiere nociones de C y aritmética binaria. La extensión corresponde al ejemplo del tutorial.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-microchip"
+      }
+    },
+    {
+      "id": "https://github.com/spencertipping/jit-tutorial",
+      "title": "How to Write a JIT Compiler — Generación dinámica de código",
+      "canonical_url": "https://github.com/spencertipping/jit-tutorial",
+      "source_url": "https://github.com/spencertipping/jit-tutorial",
+      "source_type": "github_repository",
+      "category": "dev",
+      "tags": [
+        "Compilación JIT"
+      ],
+      "description": "Ensayo técnico sobre el modelo de compilación en tiempo de ejecución y sus costos en x86-64.",
+      "capabilities": [
+        "Análisis de las decisiones de diseño de un compilador dinámico."
+      ],
+      "use_cases": [
+        "Comparar conceptualmente la interpretación y la compilación dinámica de un lenguaje."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": null,
+      "repository_status": "not_archived_at_review",
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/spencertipping/jit-tutorial/blob/553b452c53e52281ffa453a84db74fd60dca842d/README.md"
+      ],
+      "limitations": "El propio autor advierte que la generación dinámica puede complicar un proyecto sin mejorar su rendimiento.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-code"
+      }
+    },
+    {
+      "id": "https://rizin.re/",
+      "title": "Rizin — Inspección de binarios",
+      "canonical_url": "https://rizin.re/",
+      "source_url": "https://rizin.re/",
+      "source_type": "website",
+      "category": "security",
+      "tags": [
+        "Análisis de software"
+      ],
+      "description": "Marco de análisis de software que surgió de radare2 y ofrece funciones de inspección de archivos y análisis forense.",
+      "capabilities": [
+        "Inspección de formatos binarios y análisis forense de software autorizado."
+      ],
+      "use_cases": [
+        "Documentar la estructura de un binario propio para una tarea de mantenimiento o interoperabilidad."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://rizin.re/",
+        "https://github.com/rizinorg/rizin/blob/8a4ea36b4f6909f65090bf8c4f32611c69c0f532/README.md",
+        "https://github.com/rizinorg/rizin/blob/8a4ea36b4f6909f65090bf8c4f32611c69c0f532/COPYING"
+      ],
+      "limitations": "El alcance de la revisión se limita a la documentación del proyecto y al análisis autorizado.",
+      "usage_notice": null,
+      "related_resource_ids": [
+        "https://github.com/radareorg/radare2"
+      ],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-microscope"
+      }
+    },
+    {
+      "id": "https://mlochbaum.github.io/BQN/",
+      "title": "BQN — Programación por arreglos",
+      "canonical_url": "https://mlochbaum.github.io/BQN/",
+      "source_url": "https://mlochbaum.github.io/BQN/",
+      "source_type": "website",
+      "category": "dev",
+      "tags": [
+        "Lenguajes por arreglos"
+      ],
+      "description": "Lenguaje de la familia de APL para expresar transformaciones de arreglos y operaciones sobre datos multidimensionales.",
+      "capabilities": [
+        "Composición de operaciones sobre vectores y arreglos multidimensionales."
+      ],
+      "use_cases": [
+        "Comparar una transformación tabular en BQN con su equivalente expresado mediante ciclos."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://mlochbaum.github.io/BQN/",
+        "https://github.com/mlochbaum/BQN/blob/9bcc2c5427ae1ae3a42e863348d52a9b57cda3b1/README.md",
+        "https://github.com/mlochbaum/BQN/blob/9bcc2c5427ae1ae3a42e863348d52a9b57cda3b1/LICENSE"
+      ],
+      "limitations": "La notación requiere aprendizaje. La brevedad de una expresión por sí sola dice poco sobre rendimiento o legibilidad.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-table-cells-large"
+      }
+    },
+    {
+      "id": "https://www.forth.com/starting-forth/",
+      "title": "Starting FORTH — Introducción a Forth",
+      "canonical_url": "https://www.forth.com/starting-forth/",
+      "source_url": "https://www.forth.com/starting-forth/",
+      "source_type": "website",
+      "category": "learn",
+      "tags": [
+        "Lenguajes de pila"
+      ],
+      "description": "Libro de Leo Brodie sobre el lenguaje Forth, su pila de datos y la composición de operaciones mediante palabras.",
+      "capabilities": [
+        "Aprendizaje de operaciones de pila y definición de palabras en Forth."
+      ],
+      "use_cases": [
+        "Reconstruir el estado de una pila durante una secuencia de operaciones aritméticas."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://www.forth.com/starting-forth/"
+      ],
+      "limitations": "La primera edición descargable y la edición web actualizada pueden diferir en sus ejemplos.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-book-open"
+      }
+    },
+    {
+      "id": "https://stellartux.github.io/websynth/guide.html",
+      "title": "A Guide to Bytebeat — Sonido algorítmico",
+      "canonical_url": "https://stellartux.github.io/websynth/guide.html",
+      "source_url": "https://stellartux.github.io/websynth/guide.html",
+      "source_type": "website",
+      "category": "sound",
+      "tags": [
+        "Síntesis digital"
+      ],
+      "description": "Guía que relaciona las muestras digitales de audio con expresiones matemáticas que dependen del tiempo.",
+      "capabilities": [
+        "Representación de muestras de audio digital mediante expresiones aritméticas."
+      ],
+      "use_cases": [
+        "Explorar cómo una fórmula breve produce un patrón rítmico en audio digital."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://stellartux.github.io/websynth/guide.html",
+        "https://github.com/stellartux/websynth/blob/e16f6cebe3d95521bde1cda76ba7a060c24ecc11/guide.html"
+      ],
+      "limitations": "La interpretación de los valores y la frecuencia de muestreo influyen en el resultado.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-wave-square"
+      }
+    },
+    {
+      "id": "https://greatscottgadgets.com/sdr/",
+      "title": "Software Defined Radio with HackRF — Great Scott Gadgets",
+      "canonical_url": "https://greatscottgadgets.com/sdr/",
+      "source_url": "https://greatscottgadgets.com/sdr/",
+      "source_type": "website",
+      "category": "learn",
+      "tags": [
+        "Radio definida por software"
+      ],
+      "description": "Curso de radio definida por software con fundamentos de procesamiento digital de señales y GNU Radio.",
+      "capabilities": [
+        "Estudio de los fundamentos de señales digitales y radio con GNU Radio."
+      ],
+      "use_cases": [
+        "Estudiar muestras y espectros mediante las explicaciones del curso y señales sintéticas."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://greatscottgadgets.com/sdr/"
+      ],
+      "limitations": "Los ejercicios con señales de radio reales requieren equipo compatible y permisos adecuados.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-radio"
+      }
+    },
+    {
+      "id": "https://nob.cs.ucdavis.edu/classes/ecs155-2005-04/handouts/iloveyou.pdf",
+      "title": "ILOVEYOU — Análisis de Matt Bishop, UC Davis",
+      "canonical_url": "https://nob.cs.ucdavis.edu/classes/ecs155-2005-04/handouts/iloveyou.pdf",
+      "source_url": "https://nob.cs.ucdavis.edu/classes/ecs155-2005-04/handouts/iloveyou.pdf",
+      "source_type": "website",
+      "category": "security",
+      "tags": [
+        "Historia de incidentes"
+      ],
+      "description": "Estudio académico del 9 de mayo de 2000 sobre el incidente ILOVEYOU, su contexto, prevención y contención.",
+      "capabilities": [
+        "Estudio histórico de las condiciones que facilitaron el incidente y de las medidas de contención."
+      ],
+      "use_cases": [
+        "Distinguir los supuestos tecnológicos de la época de las lecciones de respuesta a incidentes que siguen siendo útiles."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://nob.cs.ucdavis.edu/classes/ecs155-2005-04/handouts/iloveyou.pdf"
+      ],
+      "limitations": "El documento es una fuente histórica. Las medidas de protección actuales requieren documentación vigente.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-file-pdf"
+      }
+    },
+    {
+      "id": "https://www.bcs.org/articles-opinion-and-research/getting-bitten-by-the-love-bug",
+      "title": "Getting Bitten by the Love Bug — BCS",
+      "canonical_url": "https://www.bcs.org/articles-opinion-and-research/getting-bitten-by-the-love-bug",
+      "source_url": "https://www.bcs.org/articles-opinion-and-research/getting-bitten-by-the-love-bug",
+      "source_type": "website",
+      "category": "security",
+      "tags": [
+        "Factores humanos"
+      ],
+      "description": "Retrospectiva sobre el papel de las expectativas de los destinatarios y la presentación de los archivos adjuntos en el incidente ILOVEYOU.",
+      "capabilities": [
+        "Análisis de la confianza del usuario y la presentación de adjuntos en el correo."
+      ],
+      "use_cases": [
+        "Preparar una discusión sobre cómo el diseño de una interfaz influye en las decisiones del usuario."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://www.bcs.org/articles-opinion-and-research/getting-bitten-by-the-love-bug"
+      ],
+      "limitations": "La retrospectiva aporta una interpretación histórica que conviene contrastar con el análisis técnico de UC Davis.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-user-shield"
+      }
+    },
+    {
+      "id": "https://www.first.org/global/sigs/malware/ma-framework/",
+      "title": "Malware Analysis Framework v2.0 — FIRST",
+      "canonical_url": "https://www.first.org/global/sigs/malware/ma-framework/",
+      "source_url": "https://www.first.org/global/sigs/malware/ma-framework/",
+      "source_type": "website",
+      "category": "security",
+      "tags": [
+        "Gestión de incidentes"
+      ],
+      "description": "Marco de FIRST para organizar las actividades de análisis de software malicioso en equipos de respuesta a incidentes.",
+      "capabilities": [
+        "Organización del análisis defensivo en equipos de respuesta a incidentes."
+      ],
+      "use_cases": [
+        "Revisar quién recibe los reportes, qué decisiones se documentan y qué resultados necesita cada área."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://www.first.org/global/sigs/malware/ma-framework/"
+      ],
+      "limitations": "Cada organización debe adaptar las responsabilidades a su capacidad y sus procedimientos.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-list-check"
+      }
+    },
+    {
+      "id": "https://github.com/mandiant/flare-learning-hub",
+      "title": "FLARE Learning Hub — Mandiant",
+      "canonical_url": "https://github.com/mandiant/flare-learning-hub",
+      "source_url": "https://github.com/mandiant/flare-learning-hub",
+      "source_type": "github_repository",
+      "category": "security",
+      "tags": [
+        "Formación defensiva"
+      ],
+      "description": "Colección de módulos educativos sobre análisis defensivo de software y fundamentos de ingeniería inversa.",
+      "capabilities": [
+        "Formación modular para comprender informes de análisis de software malicioso."
+      ],
+      "use_cases": [
+        "Planificar un itinerario de lectura para personal de respuesta a incidentes."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": "Apache-2.0",
+      "repository_status": "not_archived_at_review",
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/mandiant/flare-learning-hub/blob/ebd4e3a7dd71c0082db2748aba13e300447cd2e0/README.md",
+        "https://github.com/mandiant/flare-learning-hub/blob/ebd4e3a7dd71c0082db2748aba13e300447cd2e0/LICENSE"
+      ],
+      "limitations": "Hay ejercicios con materiales que requieren un laboratorio controlado y autorización. Solo se revisó la documentación.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-graduation-cap"
+      }
+    },
+    {
+      "id": "https://ccdcoe.org/uploads/2020/07/Malware-Reverse-Engineering-Handbook-final.pdf",
+      "title": "Malware Reverse Engineering Handbook — CCDCOE",
+      "canonical_url": "https://ccdcoe.org/uploads/2020/07/Malware-Reverse-Engineering-Handbook-final.pdf",
+      "source_url": "https://ccdcoe.org/uploads/2020/07/Malware-Reverse-Engineering-Handbook-final.pdf",
+      "source_type": "website",
+      "category": "security",
+      "tags": [
+        "Referencia de ciberdefensa"
+      ],
+      "description": "Manual de 2020 sobre el papel del análisis especializado de software malicioso en ciberdefensa.",
+      "capabilities": [
+        "Consulta de fundamentos de investigación forense en ciberdefensa."
+      ],
+      "use_cases": [
+        "Identificar qué preguntas puede resolver un equipo especializado y cuándo derivar un incidente."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://ccdcoe.org/uploads/2020/07/Malware-Reverse-Engineering-Handbook-final.pdf"
+      ],
+      "limitations": "La antigüedad del manual exige contrastar herramientas y procedimientos con documentación actual.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-file-pdf"
+      }
+    },
+    {
+      "id": "https://automatetheboringstuff.com/",
+      "title": "Automate the Boring Stuff with Python — Al Sweigart",
+      "canonical_url": "https://automatetheboringstuff.com/",
+      "source_url": "https://automatetheboringstuff.com/",
+      "source_type": "website",
+      "category": "learn",
+      "tags": [
+        "Automatización con Python"
+      ],
+      "description": "Libro de programación para principiantes con ejemplos que automatizan el manejo de documentos y hojas de cálculo.",
+      "capabilities": [
+        "Aprendizaje de automatización de reportes y hojas de cálculo con ejemplos prácticos."
+      ],
+      "use_cases": [
+        "Planear la consolidación de varios reportes de ventas con datos ficticios."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://automatetheboringstuff.com/"
+      ],
+      "limitations": "La tercera edición se puede leer en línea. Algunos ejemplos dependen de bibliotecas o servicios externos.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-book-open"
+      }
+    },
+    {
+      "id": "https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/01-getting-started",
+      "title": "PowerShell 101 — Primeros pasos en Microsoft Learn",
+      "canonical_url": "https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/01-getting-started",
+      "source_url": "https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/01-getting-started",
+      "source_type": "website",
+      "category": "learn",
+      "tags": [
+        "PowerShell"
+      ],
+      "description": "Capítulo introductorio de Microsoft sobre el entorno de PowerShell y los primeros pasos en Windows.",
+      "capabilities": [
+        "Identificación de la consola y del entorno inicial de administración en Windows."
+      ],
+      "use_cases": [
+        "Reconocer el entorno disponible antes de estudiar automatización administrativa."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/01-getting-started",
+        "https://github.com/MicrosoftDocs/PowerShell-Docs/blob/7807d45376c932941f7b10b2ca7199785458463d/reference/docs-conceptual/learn/ps101/01-getting-started.md"
+      ],
+      "limitations": "El enlace apunta al capítulo inicial. Los ejemplos dependen de la versión y los permisos del entorno.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-terminal"
+      }
+    },
+    {
+      "id": "https://theory.stanford.edu/~blynn/lambda/quine.html",
+      "title": "Quines — Autorreferencia y cálculo lambda",
+      "canonical_url": "https://theory.stanford.edu/~blynn/lambda/quine.html",
+      "source_url": "https://theory.stanford.edu/~blynn/lambda/quine.html",
+      "source_type": "website",
+      "category": "learn",
+      "tags": [
+        "Teoría de la computación"
+      ],
+      "description": "Texto de Ben Lynn sobre programas que producen su propia representación y el problema matemático de la autorreferencia.",
+      "capabilities": [
+        "Tratamiento matemático de la autorreferencia en programas."
+      ],
+      "use_cases": [
+        "Separar el concepto de autorreferencia de los mecanismos de distribución de software."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://theory.stanford.edu/~blynn/lambda/quine.html",
+        "https://github.com/blynn/lambda/blob/a11b0ec935861845becaabd4b57a48a12a6e79d3/quine.lhs"
+      ],
+      "limitations": "La propiedad estudiada se refiere a la salida del programa. No implica propagación entre sistemas.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-code"
+      }
+    },
+    {
+      "id": "https://ocw.tsukuba.ac.jp/en/course/systeminformation/introduction-to-artificial-life/part-1-what-is-artificial-life/",
+      "title": "Introduction to Artificial Life — Universidad de Tsukuba",
+      "canonical_url": "https://ocw.tsukuba.ac.jp/en/course/systeminformation/introduction-to-artificial-life/part-1-what-is-artificial-life/",
+      "source_url": "https://ocw.tsukuba.ac.jp/en/course/systeminformation/introduction-to-artificial-life/part-1-what-is-artificial-life/",
+      "source_type": "website",
+      "category": "learn",
+      "tags": [
+        "Vida artificial"
+      ],
+      "description": "Primera sesión de un curso abierto sobre modelos de vida artificial, autómatas celulares y comportamiento colectivo.",
+      "capabilities": [
+        "Introducción a modelos de agentes, autómatas celulares y fenómenos emergentes."
+      ],
+      "use_cases": [
+        "Explorar cómo reglas locales sencillas generan patrones colectivos."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://ocw.tsukuba.ac.jp/en/course/systeminformation/introduction-to-artificial-life/part-1-what-is-artificial-life/"
+      ],
+      "limitations": "El enlace conduce a la primera sesión. La página presenta modelos didácticos y ejemplos en Python.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-flask"
+      }
+    },
+    {
+      "id": "https://www.cisa.gov/tips/st04-014",
+      "title": "CISA — Ingeniería social y phishing · ST04-014",
+      "canonical_url": "https://www.cisa.gov/tips/st04-014",
+      "source_url": "https://www.cisa.gov/tips/st04-014",
+      "source_type": "website",
+      "category": "security",
+      "tags": [
+        "Prevención del fraude"
+      ],
+      "description": "Referencia histórica de CISA sobre suplantación de identidad. La agencia cita el aviso ST04-014 en una publicación posterior.",
+      "capabilities": null,
+      "use_cases": [
+        "Rastrear la evolución de las recomendaciones institucionales sobre prevención del fraude."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": null,
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://www.cisa.gov/sites/default/files/publications/protecting_your_networks_from_ransomware.pdf#page=4"
+      ],
+      "limitations": "El documento enlazado como respaldo contiene una cita histórica. No acredita por sí solo la vigencia del aviso.",
+      "usage_notice": "No se pudo confirmar la URL vigente del aviso. Antes de aplicar sus recomendaciones, consulta la orientación actual de CISA.",
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-user-shield"
+      }
+    },
+    {
+      "id": "https://www.ncsc.gov.uk/guidance/phishing",
+      "title": "NCSC — Defensa organizacional frente al phishing",
+      "canonical_url": "https://www.ncsc.gov.uk/guidance/phishing",
+      "source_url": "https://www.ncsc.gov.uk/guidance/phishing",
+      "source_type": "website",
+      "category": "security",
+      "tags": [
+        "Prevención del phishing"
+      ],
+      "description": "Guía británica que combina medidas preventivas, apoyo al personal, reducción del impacto y respuesta a incidentes.",
+      "capabilities": [
+        "Planificación de medidas complementarias de prevención, detección y respuesta."
+      ],
+      "use_cases": [
+        "Revisar si el plan de una organización incluye un canal para reportar mensajes sospechosos y recibir apoyo."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://www.ncsc.gov.uk/guidance/phishing"
+      ],
+      "limitations": "Es una guía de gestión de riesgos del Reino Unido. La aplicación depende del entorno de la organización.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-shield-halved"
+      }
+    },
+    {
+      "id": "https://www.cyber.gov.au/publication/malicious-email-mitigation-strategies",
+      "title": "ACSC — Prevención de correo malicioso",
+      "canonical_url": "https://www.cyber.gov.au/publication/malicious-email-mitigation-strategies",
+      "source_url": "https://www.cyber.gov.au/publication/malicious-email-mitigation-strategies",
+      "source_type": "website",
+      "category": "security",
+      "tags": [
+        "Seguridad del correo"
+      ],
+      "description": "Guía australiana sobre reducción del riesgo asociado con archivos adjuntos, contenido activo y mensajes maliciosos.",
+      "capabilities": [
+        "Revisión de los riesgos de adjuntos y contenido activo en el correo institucional."
+      ],
+      "use_cases": [
+        "Ordenar una revisión interna de las políticas de correo, excepciones y atención de incidentes."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://www.cyber.gov.au/publication/malicious-email-mitigation-strategies"
+      ],
+      "limitations": "La publicación indica el 24 de marzo de 2023. Conviene contrastarla con la plataforma de correo en uso.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-inbox"
+      }
+    },
+    {
+      "id": "https://pwn.college/dojos",
+      "title": "pwn.college — Formación en seguridad informática",
+      "canonical_url": "https://pwn.college/dojos",
+      "source_url": "https://pwn.college/dojos",
+      "source_type": "website",
+      "category": "security",
+      "tags": [
+        "Laboratorios educativos"
+      ],
+      "description": "Plataforma educativa con itinerarios de seguridad informática y ejercicios en entornos de aprendizaje designados.",
+      "capabilities": [
+        "Organización de materias de informática y ciberseguridad por rutas de aprendizaje."
+      ],
+      "use_cases": [
+        "Ubicar los fundamentos del programa y relacionarlos con la ruta de ingeniería inversa de UnRepo."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://pwn.college/dojos",
+        "https://tuconsultor.github.io/UnRepo/rea-roadmap.html"
+      ],
+      "limitations": "La guía REA ya remite a la plataforma. La propuesta crea una sola entrada para su catálogo de cursos.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-graduation-cap"
+      }
+    },
+    {
+      "id": "https://www.fuzzingbook.org/",
+      "title": "The Fuzzing Book — Generación automática de pruebas",
+      "canonical_url": "https://www.fuzzingbook.org/",
+      "source_url": "https://www.fuzzingbook.org/",
+      "source_type": "website",
+      "category": "dev",
+      "tags": [
+        "Pruebas de software"
+      ],
+      "description": "Libro sobre métodos para generar pruebas de software, acompañado de capítulos y cuadernos interactivos.",
+      "capabilities": [
+        "Generación sistemática de casos de prueba para evaluar calidad de software."
+      ],
+      "use_cases": [
+        "Diseñar una práctica de control de calidad para un programa didáctico propio."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://www.fuzzingbook.org/",
+        "https://github.com/uds-se/fuzzingbook/blob/ba366ece058f1841e1b8d0fb52a42113ece4668a/README.md",
+        "https://github.com/uds-se/fuzzingbook/blob/ba366ece058f1841e1b8d0fb52a42113ece4668a/LICENSE.md"
+      ],
+      "limitations": "El alcance de las pruebas queda limitado al comportamiento observado. Superarlas no demuestra la ausencia de defectos.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-vial"
+      }
+    },
+    {
+      "id": "https://microcorruption.com/",
+      "title": "Microcorruption — Seguridad de sistemas embebidos",
+      "canonical_url": "https://microcorruption.com/",
+      "source_url": "https://microcorruption.com/",
+      "source_type": "website",
+      "category": "security",
+      "tags": [
+        "Formación en seguridad"
+      ],
+      "description": "Entorno educativo de seguridad embebida documentado por NCC Group. El acceso actual a los ejercicios queda por comprobar.",
+      "capabilities": null,
+      "use_cases": [
+        "Consultar la historia de un proyecto educativo de seguridad de sistemas embebidos."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": null,
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://www.nccgroup.com/research/check-out-our-new-microcorruption-challenges/"
+      ],
+      "limitations": "La reseña de NCC Group describe el proyecto. La revisión se limitó a la información pública.",
+      "usage_notice": "La portada no mostró texto legible al revisarla. No se comprobó que la plataforma o sus ejercicios estén disponibles.",
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-microchip"
+      }
+    },
+    {
+      "id": "https://github.com/newaetech/chipwhisperer",
+      "title": "ChipWhisperer — Investigación de hardware",
+      "canonical_url": "https://github.com/newaetech/chipwhisperer",
+      "source_url": "https://github.com/newaetech/chipwhisperer",
+      "source_type": "github_repository",
+      "category": "silicon",
+      "tags": [
+        "Seguridad de hardware"
+      ],
+      "description": "Proyecto de NewAE para estudiar la seguridad física de implementaciones criptográficas en dispositivos de laboratorio.",
+      "capabilities": [
+        "Estudio de propiedades físicas de implementaciones criptográficas bajo condiciones de laboratorio."
+      ],
+      "use_cases": [
+        "Distinguir la seguridad matemática de un algoritmo de las propiedades de su implementación física."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": "Apache-2.0 (con excepciones por archivo)",
+      "repository_status": "not_archived_at_review",
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/newaetech/chipwhisperer/blob/c53b787b7f611d49679085e7def64acebbc54f0e/README.md",
+        "https://github.com/newaetech/chipwhisperer/blob/c53b787b7f611d49679085e7def64acebbc54f0e/LICENSE.txt"
+      ],
+      "limitations": "Las prácticas experimentales requieren instrumentación y dispositivos de laboratorio autorizados. Algunos archivos tienen condiciones de licencia específicas.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-microchip"
+      }
+    },
+    {
+      "id": "https://cryptopals.com/",
+      "title": "The Cryptopals Crypto Challenges — Criptografía aplicada",
+      "canonical_url": "https://cryptopals.com/",
+      "source_url": "https://cryptopals.com/",
+      "source_type": "website",
+      "category": "learn",
+      "tags": [
+        "Criptografía aplicada"
+      ],
+      "description": "Ocho series de ejercicios educativos sobre conceptos criptográficos, desde fundamentos hasta álgebra abstracta.",
+      "capabilities": [
+        "Organización de ejercicios de criptografía aplicada por familias de problemas."
+      ],
+      "use_cases": [
+        "Organizar un plan de estudio teórico de primitivas y errores de diseño en ejemplos didácticos."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://cryptopals.com/"
+      ],
+      "limitations": "Los retos se circunscriben al material educativo. Una solución de ejercicio no acredita seguridad para producción.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-key"
+      }
+    },
+    {
+      "id": "https://hoseinhadipour.com/course-cryptanalysis/",
+      "title": "A Course in Cryptanalysis — Hosein Hadipour",
+      "canonical_url": "https://hoseinhadipour.com/course-cryptanalysis/",
+      "source_url": "https://hoseinhadipour.com/course-cryptanalysis/",
+      "source_type": "website",
+      "category": "learn",
+      "tags": [
+        "Criptografía"
+      ],
+      "description": "Curso de criptoanálisis que examina los fundamentos del diseño de primitivas simétricas y asimétricas.",
+      "capabilities": [
+        "Estudio teórico del diseño de cifrados simétricos y asimétricos."
+      ],
+      "use_cases": [
+        "Relacionar los supuestos matemáticos de un diseño con las propiedades que se esperan de él."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://hoseinhadipour.com/course-cryptanalysis/",
+        "https://github.com/hadipourh/course-cryptanalysis/blob/906d4e22f1e5cca786f22f45e3cd06f7c4915d34/README.md"
+      ],
+      "limitations": "El temario es académico. La selección de métodos para aplicaciones reales exige una evaluación independiente.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-book-open"
+      }
+    },
+    {
+      "id": "https://github.com/rui314/chibicc",
+      "title": "chibicc — Compilador de C por etapas",
+      "canonical_url": "https://github.com/rui314/chibicc",
+      "source_url": "https://github.com/rui314/chibicc",
+      "source_type": "github_repository",
+      "category": "dev",
+      "tags": [
+        "Compiladores"
+      ],
+      "description": "Compilador didáctico que introduce gradualmente características de C y generación de código x86-64.",
+      "capabilities": [
+        "Estudio incremental de las etapas de traducción de programas en C."
+      ],
+      "use_cases": [
+        "Seguir cómo cambia la representación de una expresión a lo largo del compilador."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": "MIT",
+      "repository_status": "not_archived_at_review",
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://github.com/rui314/chibicc/blob/90d1f7f199cc55b13c7fdb5839d1409806633fdb/README.md",
+        "https://github.com/rui314/chibicc/blob/90d1f7f199cc55b13c7fdb5839d1409806633fdb/LICENSE"
+      ],
+      "limitations": "El proyecto privilegia la legibilidad y la progresión pedagógica. El rendimiento de producción queda fuera de la propuesta.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-code-branch"
+      }
+    },
+    {
+      "id": "https://64k-scene.github.io/resources.html",
+      "title": "64k Scene — Arte digital en 64 KiB",
+      "canonical_url": "https://64k-scene.github.io/resources.html",
+      "source_url": "https://64k-scene.github.io/resources.html",
+      "source_type": "website",
+      "category": "media",
+      "tags": [
+        "Demoscene"
+      ],
+      "description": "Selección de recursos sobre compresión, música, texturas y generación de escenas audiovisuales bajo un límite de tamaño.",
+      "capabilities": [
+        "Selección de lecturas sobre síntesis gráfica y musical para obras de tamaño limitado."
+      ],
+      "use_cases": [
+        "Estudiar cómo se reparte el presupuesto de espacio entre imagen y sonido en una obra audiovisual."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://64k-scene.github.io/resources.html",
+        "https://github.com/64k-scene/64k-scene.github.io/blob/f0acf4738ec0e6c1322ecbb2ee6e5400efac7cfc/resources.html"
+      ],
+      "limitations": "El directorio reúne materiales de terceros con requisitos y licencias independientes.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-palette"
+      }
+    },
+    {
+      "id": "https://toool.us/education/",
+      "title": "TOOOL — Educación y ética en seguridad física",
+      "canonical_url": "https://toool.us/education/",
+      "source_url": "https://toool.us/education/",
+      "source_type": "website",
+      "category": "learn",
+      "tags": [
+        "Seguridad física"
+      ],
+      "description": "Recursos educativos de la organización estadounidense sobre cerrajería deportiva, formación y práctica responsable.",
+      "capabilities": [
+        "Formación sobre la práctica responsable y autorizada de cerrajería deportiva."
+      ],
+      "use_cases": [
+        "Examinar las reglas éticas de un taller educativo y el papel del consentimiento."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://toool.us/education/"
+      ],
+      "limitations": "El contexto de la organización es estadounidense. Cualquier práctica requiere permiso y material de entrenamiento adecuado.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-book-open"
+      }
+    },
+    {
+      "id": "https://tasvideos.org/ES/WelcomeToTASVideos",
+      "title": "TASVideos — Partidas asistidas por herramientas",
+      "canonical_url": "https://tasvideos.org/ES/WelcomeToTASVideos",
+      "source_url": "https://tasvideos.org/ES/WelcomeToTASVideos",
+      "source_type": "website",
+      "category": "games",
+      "tags": [
+        "Videojuegos y emulación"
+      ],
+      "description": "Introducción en español a las partidas reproducibles mediante secuencias de entradas y emulación. La ruta original en inglés quedó sin confirmar.",
+      "capabilities": [
+        "Descripción del uso de secuencias de entradas para documentar partidas asistidas."
+      ],
+      "use_cases": [
+        "Comparar la reproducción de una secuencia de entradas con una grabación convencional en video."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "español",
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://tasvideos.org/ES/WelcomeToTASVideos",
+        "https://tasvideos.org/WelcomeToTASVideos"
+      ],
+      "limitations": "Las reproducciones pueden depender del juego, la versión del emulador y la configuración.",
+      "usage_notice": "Se enlaza la versión en español. Se pudo consultar el texto indexado, pero el acceso directo fue irregular durante la revisión.",
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-gamepad"
+      }
+    },
+    {
+      "id": "https://softwarefoundations.cis.upenn.edu/",
+      "title": "Software Foundations — Verificación formal con Rocq",
+      "canonical_url": "https://softwarefoundations.cis.upenn.edu/",
+      "source_url": "https://softwarefoundations.cis.upenn.edu/",
+      "source_type": "website",
+      "category": "learn",
+      "tags": [
+        "Verificación formal"
+      ],
+      "description": "Serie de libros con pruebas comprobadas por el asistente Rocq sobre lógica, lenguajes de programación y software fiable.",
+      "capabilities": [
+        "Comprobación de propiedades formales con el asistente de pruebas Rocq."
+      ],
+      "use_cases": [
+        "Relacionar una especificación sencilla con la propiedad que demuestra una prueba formal."
+      ],
+      "prerequisites": null,
+      "technical_level": null,
+      "language": "documentación en inglés",
+      "access_model": null,
+      "license": null,
+      "repository_status": null,
+      "first_seen_at": null,
+      "last_verified_at": null,
+      "evidence_urls": [
+        "https://softwarefoundations.cis.upenn.edu/"
+      ],
+      "limitations": "Cada prueba cubre una propiedad bajo hipótesis precisas. El resto del comportamiento del sistema queda fuera de esa garantía.",
+      "usage_notice": null,
+      "related_resource_ids": [],
+      "verification_status": "pending_review",
+      "legacy_ui": {
+        "icon": "fa-book-open"
       }
     }
   ]
