@@ -947,10 +947,18 @@
           "reviewed_on": "2026-12-06",
           "kind": "primary_documentation",
           "scope": "README del proyecto consultado; capacidades declaradas por su autor, sin ejecución."
+        },
+        {
+          "url": "https://github.com/ArchiveBox/ArchiveBox/blob/9d37a2e2966a4b6e93a7028da9b936c62d1b967c/README.md",
+          "blob_sha": "9b2acbdcb72cf228f5a8148bddcf8c315b6cde2a",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Captura de sitios y conservación de archivos en formatos como HTML, PDF, PNG y WARC."
         }
       ],
       "capabilities": [
-        "Archivado web autoalojado"
+        "Archivado web autoalojado",
+        "Captura de sitios web y conservación local de archivos HTML, PDF, PNG y WARC."
       ],
       "use_cases": [
         "Conservar publicaciones y referencias públicas autorizadas"
@@ -3127,6 +3135,859 @@
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "La generación de imágenes o video puede requerir herramientas, modelos y créditos externos.",
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/firefly-iii/firefly-iii",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/firefly-iii/firefly-iii/blob/37bd1f624c17b86228906d2facac76040c11af2d/readme.md",
+          "blob_sha": "2cc76d511ff9d0f170e5d8b7371cf7640d12e8f3",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Gestor autoalojable para registrar ingresos, gastos y presupuestos con categorías y etiquetas."
+        },
+        {
+          "url": "https://github.com/firefly-iii/firefly-iii/blob/37bd1f624c17b86228906d2facac76040c11af2d/COPYING",
+          "blob_sha": "be3f7b28e564e7dd05eaf59d64adba1a4065ac0e",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Condiciones del repositorio citado y alcance de la licencia sobre sus propios archivos."
+        }
+      ],
+      "capabilities": [
+        "Seguimiento de ingresos y egresos por presupuesto, categoría y etiqueta."
+      ],
+      "use_cases": [
+        "Comparar los gastos de un mes con el presupuesto por categoría."
+      ],
+      "limitations": [
+        "La privacidad depende del alojamiento, los respaldos y los servicios de importación que se elijan."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/Open-Web-Analytics/Open-Web-Analytics",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/Open-Web-Analytics/Open-Web-Analytics/blob/55b9754c9e2145659281ce360c445bac5cd705f6/README.md",
+          "blob_sha": "680df36e6134537ef81d3c8f833d3fac37a2bf7a",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Servidor de analítica y cliente de medición para sitios y aplicaciones bajo control del operador."
+        },
+        {
+          "url": "https://github.com/Open-Web-Analytics/Open-Web-Analytics/blob/55b9754c9e2145659281ce360c445bac5cd705f6/LICENCE",
+          "blob_sha": "25e216a7063f10f19bf5b77b3a351f5bbd62e268",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Condiciones del repositorio citado y alcance de la licencia sobre sus propios archivos."
+        }
+      ],
+      "capabilities": [
+        "Medición de visitas con un cliente JavaScript y un servidor administrado por el operador."
+      ],
+      "use_cases": [
+        "Revisar el comportamiento agregado en un sitio administrado por el equipo después de un cambio de diseño."
+      ],
+      "limitations": [
+        "El operador sigue siendo responsable de la información recopilada, sus plazos de conservación y los permisos aplicables."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://www.keila.io/",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/pentacent/keila/blob/2d630d1629ff500824edbfd2f1aa18d29d902845/README.md",
+          "blob_sha": "e5674e371b9b5dd4772c1a2ef12fbb5cb8b3937f",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Plataforma de boletines con formularios de suscripción, campañas de correo y opción de alojamiento propio."
+        },
+        {
+          "url": "https://github.com/pentacent/keila/blob/2d630d1629ff500824edbfd2f1aa18d29d902845/LICENSE.md",
+          "blob_sha": "bfcc3db2330bd241f723c753766dcf0f252dbd18",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Condiciones del repositorio citado y alcance de la licencia sobre sus propios archivos."
+        }
+      ],
+      "capabilities": [
+        "Creación de formularios de alta y gestión de campañas de boletines."
+      ],
+      "use_cases": [
+        "Preparar una edición de prueba para una lista de suscriptores que hayan dado su consentimiento."
+      ],
+      "limitations": [
+        "El envío depende del proveedor de correo, su capacidad y sus tarifas."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/eliasdabbas/advertools",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/eliasdabbas/advertools/blob/59dc2be7a98ab3bab2a711efacd5023f8ecffa14/README.rst",
+          "blob_sha": "ce3721469193b73aab77cca0d29dc9c85e9f5b85",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Biblioteca de Python para organizar palabras clave, analizar URL y revisar campañas de buscadores."
+        },
+        {
+          "url": "https://github.com/eliasdabbas/advertools/blob/59dc2be7a98ab3bab2a711efacd5023f8ecffa14/LICENSE",
+          "blob_sha": "462776ab9f2f9a722553fe4c76f4de5683f9e04c",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Condiciones del repositorio citado y alcance de la licencia sobre sus propios archivos."
+        }
+      ],
+      "capabilities": [
+        "Generación de combinaciones de palabras clave y análisis de URL para campañas."
+      ],
+      "use_cases": [
+        "Clasificar términos de una campaña propia y detectar grupos repetidos."
+      ],
+      "limitations": [
+        "Las palabras generadas son propuestas. Para estimar la demanda hacen falta datos de búsqueda."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/OpenShot/openshot-qt",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/OpenShot/openshot-qt/blob/9c047ff78b0f269928a23d492f7808d7b92aaa2c/README.md",
+          "blob_sha": "fca293dc5155858d9198526c52cea4efef44af7c",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Editor de video para Linux, macOS y Windows con línea de tiempo, animación y efectos."
+        },
+        {
+          "url": "https://github.com/OpenShot/openshot-qt/blob/9c047ff78b0f269928a23d492f7808d7b92aaa2c/COPYING",
+          "blob_sha": "6fb900284ecb27b6b7c2ce88479513282ee0b4bc",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Condiciones del repositorio citado y alcance de la licencia sobre sus propios archivos."
+        }
+      ],
+      "capabilities": [
+        "Montaje de clips y animación mediante fotogramas clave."
+      ],
+      "use_cases": [
+        "Montar una demostración con clips propios, textos y transiciones."
+      ],
+      "limitations": [
+        "La biblioteca de edición y el componente de audio se mantienen en proyectos distintos de la interfaz."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/bluenviron/mediamtx",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/bluenviron/mediamtx/blob/46e0d808753bab753b06e3f49eb2fa211cc6eb6f/README.md",
+          "blob_sha": "9cd454c028021db9e406fecf9f1d7bb416dfcd00",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Servidor y proxy multimedia para distribuir, grabar y reproducir transmisiones de audio y video en varios protocolos. La documentación de MediaMTX incluye OBS Studio entre los clientes de publicación y lectura de señales multimedia."
+        },
+        {
+          "url": "https://github.com/bluenviron/mediamtx/blob/46e0d808753bab753b06e3f49eb2fa211cc6eb6f/LICENSE",
+          "blob_sha": "50bbbd83dda24db053ea0ce1d292a90c290c69ee",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Condiciones del repositorio citado y alcance de la licencia sobre sus propios archivos. La documentación de MediaMTX incluye OBS Studio entre los clientes de publicación y lectura de señales multimedia."
+        }
+      ],
+      "capabilities": [
+        "Publicación, lectura y grabación de señales en vivo con clientes como OBS Studio."
+      ],
+      "use_cases": [
+        "Diseñar la distribución de una señal propia producida con OBS Studio."
+      ],
+      "limitations": [
+        "La compatibilidad final depende del formato, la red y el reproductor. No se midió la latencia."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": [
+        {
+          "target_id": "https://github.com/obsproject/obs-studio",
+          "kind": "documented_integration",
+          "reason": "La documentación de MediaMTX incluye OBS Studio entre los clientes de publicación y lectura de señales multimedia.",
+          "evidence_url": "https://github.com/bluenviron/mediamtx/blob/46e0d808753bab753b06e3f49eb2fa211cc6eb6f/README.md"
+        }
+      ]
+    },
+    {
+      "resource_id": "https://github.com/h2oai/h2o-llmstudio",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/h2oai/h2o-llmstudio/blob/90148e74b455afe5dd315e7b45c4d032940ebb01/README.md",
+          "blob_sha": "ec54477f542bc7e1119877307c1810eebd89ce22",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Interfaz gráfica y entorno de entrenamiento para ajustar modelos de lenguaje con conjuntos de datos seleccionados."
+        },
+        {
+          "url": "https://github.com/h2oai/h2o-llmstudio/blob/90148e74b455afe5dd315e7b45c4d032940ebb01/LICENSE",
+          "blob_sha": "eea17ea9b810275cbd4c3f3bb0edb52d72149f0b",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Condiciones del repositorio citado y alcance de la licencia sobre sus propios archivos."
+        }
+      ],
+      "capabilities": [
+        "Configuración de experimentos de ajuste fino para LLM mediante una interfaz gráfica."
+      ],
+      "use_cases": [
+        "Planear una comparación entre un modelo base y su versión ajustada con ejemplos propios."
+      ],
+      "limitations": [
+        "La interfaz gráfica simplifica la configuración. El cómputo y los permisos sobre datos y modelos siguen siendo requisitos."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/promptslab/Awesome-Prompt-Engineering",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/promptslab/Awesome-Prompt-Engineering/blob/2bfd75bb2807c4dff1a38d05ccbeef01c27d883f/README.md",
+          "blob_sha": "13ba057f2cde04c3e03fc23cc78e762591919ec8",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Directorio de técnicas, cursos, publicaciones y herramientas para diseñar y evaluar prompts para asistentes de IA. El directorio identifica Promptfoo como herramienta para comparar y evaluar instrucciones de modelos de lenguaje."
+        },
+        {
+          "url": "https://github.com/promptslab/Awesome-Prompt-Engineering/blob/2bfd75bb2807c4dff1a38d05ccbeef01c27d883f/LICENSE",
+          "blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Condiciones del repositorio citado y alcance de la licencia sobre sus propios archivos. El directorio identifica Promptfoo como herramienta para comparar y evaluar instrucciones de modelos de lenguaje."
+        }
+      ],
+      "capabilities": [
+        "Selección de lecturas y herramientas para evaluar instrucciones, incluida Promptfoo."
+      ],
+      "use_cases": [
+        "Elegir material introductorio y una herramienta para comparar varias redacciones de la misma tarea."
+      ],
+      "limitations": [
+        "La licencia del repositorio cubre su propio contenido. Cada enlace externo requiere revisión."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": [
+        {
+          "target_id": "https://github.com/promptfoo/promptfoo",
+          "kind": "complementary",
+          "reason": "El directorio identifica Promptfoo como herramienta para comparar y evaluar instrucciones de modelos de lenguaje.",
+          "evidence_url": "https://github.com/promptslab/Awesome-Prompt-Engineering/blob/2bfd75bb2807c4dff1a38d05ccbeef01c27d883f/README.md"
+        }
+      ]
+    },
+    {
+      "resource_id": "https://github.com/EvolvingLMMs-Lab/lmms-eval",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/EvolvingLMMs-Lab/lmms-eval/blob/ff7e87b7d6de9a96bcaf280c13c2e865a8c51417/README.md",
+          "blob_sha": "26328d4643aa033c84db7c8ae208206775c559bd",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Marco de evaluación para comparar modelos en tareas que combinan texto, imagen, video o audio."
+        },
+        {
+          "url": "https://github.com/EvolvingLMMs-Lab/lmms-eval/blob/ff7e87b7d6de9a96bcaf280c13c2e865a8c51417/LICENSE",
+          "blob_sha": "5b1927d25c54a0d5419cdfd8ca1fff1aaab61a97",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Condiciones del repositorio citado y alcance de la licencia sobre sus propios archivos."
+        }
+      ],
+      "capabilities": [
+        "Comparación de resultados entre modelos y tareas multimodales."
+      ],
+      "use_cases": [
+        "Documentar un conjunto fijo de tareas, datos y métricas para comparar dos modelos."
+      ],
+      "limitations": [
+        "Los resultados dependen del protocolo y de las versiones. La licencia MIT indicada corresponde al código central."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://1000os.seiya.me/en",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/nuta/operating-system-in-1000-lines/blob/012bace864215c89d98e5b93616173c47e55221f/README.md",
+          "blob_sha": "537a6006bd1fb04d36affbfb595a3c9b57252332",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Libro e implementación de referencia de un sistema operativo didáctico."
+        },
+        {
+          "url": "https://github.com/nuta/operating-system-in-1000-lines/blob/012bace864215c89d98e5b93616173c47e55221f/LICENCE.md",
+          "blob_sha": "823e769e3ce5149f4127990d4e62e0ef63be73f2",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Condiciones del repositorio citado y alcance de la licencia sobre sus propios archivos."
+        },
+        {
+          "url": "https://github.com/nuta/operating-system-in-1000-lines/blob/012bace864215c89d98e5b93616173c47e55221f/website/en/index.md",
+          "blob_sha": "4aba707cf9783270d148691e0cf8ae0527a483ef",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Libro práctico que introduce en RISC-V los cambios de contexto, la paginación, el modo usuario y los archivos."
+        }
+      ],
+      "capabilities": [
+        "Introducción a núcleos didácticos con paginación y cambios de contexto."
+      ],
+      "use_cases": [
+        "Trazar el recorrido de un programa entre el modo usuario y el núcleo."
+      ],
+      "limitations": [
+        "Presupone conocimientos de C y de un entorno similar a Unix. La cifra de líneas es orientativa."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://www.jmeiners.com/lc3-vm/",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/justinmeiners/lc3-vm/blob/7cd5e621fa2598effbd0ece2506a783454381d13/README.md",
+          "blob_sha": "38157463a7279d93348009c9dab0b73a589cfd4b",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Identidad del tutorial LC-3, código asociado y distinción de licencias entre texto y código."
+        }
+      ],
+      "capabilities": [
+        "Representación de registros e instrucciones de LC-3 con una implementación de referencia."
+      ],
+      "use_cases": [
+        "Relacionar las instrucciones de una CPU didáctica con el estado de sus registros y su memoria."
+      ],
+      "limitations": [
+        "Requiere nociones de C y aritmética binaria. La extensión corresponde al ejemplo del tutorial."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/spencertipping/jit-tutorial",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/spencertipping/jit-tutorial/blob/553b452c53e52281ffa453a84db74fd60dca842d/README.md",
+          "blob_sha": "367f025b76dc7ee31e68049efb1a3d0f6f67b5d3",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Ensayo técnico sobre el modelo de compilación en tiempo de ejecución y sus costos en x86-64."
+        }
+      ],
+      "capabilities": [
+        "Análisis de las decisiones de diseño de un compilador dinámico."
+      ],
+      "use_cases": [
+        "Comparar conceptualmente la interpretación y la compilación dinámica de un lenguaje."
+      ],
+      "limitations": [
+        "El propio autor advierte que la generación dinámica puede complicar un proyecto sin mejorar su rendimiento."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://rizin.re/",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/rizinorg/rizin/blob/8a4ea36b4f6909f65090bf8c4f32611c69c0f532/README.md",
+          "blob_sha": "f6f8f34340e9bde0a139d39c3edad8c418874819",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Marco de análisis de software que surgió de radare2 y ofrece funciones de inspección de archivos y análisis forense. Rizin nació como una bifurcación de radare2. La relación describe su origen y ambos proyectos conservan identidad propia."
+        },
+        {
+          "url": "https://github.com/rizinorg/rizin/blob/8a4ea36b4f6909f65090bf8c4f32611c69c0f532/COPYING",
+          "blob_sha": "94a9ed024d3859793618152ea559a168bbcbb5e2",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Condiciones del repositorio citado y alcance de la licencia sobre sus propios archivos. Rizin nació como una bifurcación de radare2. La relación describe su origen y ambos proyectos conservan identidad propia."
+        }
+      ],
+      "capabilities": [
+        "Inspección de formatos binarios y análisis forense de software autorizado."
+      ],
+      "use_cases": [
+        "Documentar la estructura de un binario propio para una tarea de mantenimiento o interoperabilidad."
+      ],
+      "limitations": [
+        "El alcance de la revisión se limita a la documentación del proyecto y al análisis autorizado."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": [
+        {
+          "target_id": "https://github.com/radareorg/radare2",
+          "kind": "historical_successor",
+          "reason": "Rizin nació como una bifurcación de radare2. La relación describe su origen y ambos proyectos conservan identidad propia.",
+          "evidence_url": "https://github.com/rizinorg/rizin/blob/8a4ea36b4f6909f65090bf8c4f32611c69c0f532/README.md"
+        }
+      ]
+    },
+    {
+      "resource_id": "https://mlochbaum.github.io/BQN/",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/mlochbaum/BQN/blob/9bcc2c5427ae1ae3a42e863348d52a9b57cda3b1/README.md",
+          "blob_sha": "c886c17dc90e3da5ae781e5b62523507e89facfb",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Lenguaje de la familia de APL para expresar transformaciones de arreglos y operaciones sobre datos multidimensionales."
+        },
+        {
+          "url": "https://github.com/mlochbaum/BQN/blob/9bcc2c5427ae1ae3a42e863348d52a9b57cda3b1/LICENSE",
+          "blob_sha": "5c08ebf536f539b73586b51f866dfca8165af513",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Condiciones del repositorio citado y alcance de la licencia sobre sus propios archivos."
+        }
+      ],
+      "capabilities": [
+        "Composición de operaciones sobre vectores y arreglos multidimensionales."
+      ],
+      "use_cases": [
+        "Comparar una transformación tabular en BQN con su equivalente expresado mediante ciclos."
+      ],
+      "limitations": [
+        "La notación requiere aprendizaje. La brevedad de una expresión por sí sola dice poco sobre rendimiento o legibilidad."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://stellartux.github.io/websynth/guide.html",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/stellartux/websynth/blob/e16f6cebe3d95521bde1cda76ba7a060c24ecc11/guide.html",
+          "blob_sha": "85032004b7c3e511ebd9ce3364a3e76fef5ed639",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Guía que relaciona las muestras digitales de audio con expresiones matemáticas que dependen del tiempo."
+        }
+      ],
+      "capabilities": [
+        "Representación de muestras de audio digital mediante expresiones aritméticas."
+      ],
+      "use_cases": [
+        "Explorar cómo una fórmula breve produce un patrón rítmico en audio digital."
+      ],
+      "limitations": [
+        "La interpretación de los valores y la frecuencia de muestreo influyen en el resultado."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/mandiant/flare-learning-hub",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/mandiant/flare-learning-hub/blob/ebd4e3a7dd71c0082db2748aba13e300447cd2e0/README.md",
+          "blob_sha": "4bbe89bbe68cecbd222cdf891d979283ed91b999",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Colección de módulos educativos sobre análisis defensivo de software y fundamentos de ingeniería inversa."
+        },
+        {
+          "url": "https://github.com/mandiant/flare-learning-hub/blob/ebd4e3a7dd71c0082db2748aba13e300447cd2e0/LICENSE",
+          "blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Condiciones del repositorio citado y alcance de la licencia sobre sus propios archivos."
+        }
+      ],
+      "capabilities": [
+        "Formación modular para comprender informes de análisis de software malicioso."
+      ],
+      "use_cases": [
+        "Planificar un itinerario de lectura para personal de respuesta a incidentes."
+      ],
+      "limitations": [
+        "Hay ejercicios con materiales que requieren un laboratorio controlado y autorización. Solo se revisó la documentación."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/01-getting-started",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/MicrosoftDocs/PowerShell-Docs/blob/7807d45376c932941f7b10b2ca7199785458463d/reference/docs-conceptual/learn/ps101/01-getting-started.md",
+          "blob_sha": "b628c5f711c8db419874e876394a72a3aa807ae6",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Capítulo introductorio de Microsoft sobre el entorno de PowerShell y los primeros pasos en Windows."
+        }
+      ],
+      "capabilities": [
+        "Identificación de la consola y del entorno inicial de administración en Windows."
+      ],
+      "use_cases": [
+        "Reconocer el entorno disponible antes de estudiar automatización administrativa."
+      ],
+      "limitations": [
+        "El enlace apunta al capítulo inicial. Los ejemplos dependen de la versión y los permisos del entorno."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://theory.stanford.edu/~blynn/lambda/quine.html",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/blynn/lambda/blob/a11b0ec935861845becaabd4b57a48a12a6e79d3/quine.lhs",
+          "blob_sha": "c004c40dbc4c3b4341b646ca9ec5ec17269811c9",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Texto de Ben Lynn sobre programas que producen su propia representación y el problema matemático de la autorreferencia."
+        }
+      ],
+      "capabilities": [
+        "Tratamiento matemático de la autorreferencia en programas."
+      ],
+      "use_cases": [
+        "Separar el concepto de autorreferencia de los mecanismos de distribución de software."
+      ],
+      "limitations": [
+        "La propiedad estudiada se refiere a la salida del programa. No implica propagación entre sistemas."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://www.fuzzingbook.org/",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/uds-se/fuzzingbook/blob/ba366ece058f1841e1b8d0fb52a42113ece4668a/README.md",
+          "blob_sha": "b3b88ee44379b90c37a684a934c0c45c87249bb0",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Libro sobre métodos para generar pruebas de software, acompañado de capítulos y cuadernos interactivos."
+        },
+        {
+          "url": "https://github.com/uds-se/fuzzingbook/blob/ba366ece058f1841e1b8d0fb52a42113ece4668a/LICENSE.md",
+          "blob_sha": "e0c29cabd6ab98ed3c975249f3cc34651e4c88bd",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Condiciones del repositorio citado y alcance de la licencia sobre sus propios archivos."
+        }
+      ],
+      "capabilities": [
+        "Generación sistemática de casos de prueba para evaluar calidad de software."
+      ],
+      "use_cases": [
+        "Diseñar una práctica de control de calidad para un programa didáctico propio."
+      ],
+      "limitations": [
+        "El alcance de las pruebas queda limitado al comportamiento observado. Superarlas no demuestra la ausencia de defectos."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/newaetech/chipwhisperer",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/newaetech/chipwhisperer/blob/c53b787b7f611d49679085e7def64acebbc54f0e/README.md",
+          "blob_sha": "d1d8fea4a73ee98385c928163dd82f035e69f1a4",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Proyecto de NewAE para estudiar la seguridad física de implementaciones criptográficas en dispositivos de laboratorio."
+        },
+        {
+          "url": "https://github.com/newaetech/chipwhisperer/blob/c53b787b7f611d49679085e7def64acebbc54f0e/LICENSE.txt",
+          "blob_sha": "a91f2ab323f25d0e28c982e68954941f3fe190f8",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Condiciones del repositorio citado y alcance de la licencia sobre sus propios archivos."
+        }
+      ],
+      "capabilities": [
+        "Estudio de propiedades físicas de implementaciones criptográficas bajo condiciones de laboratorio."
+      ],
+      "use_cases": [
+        "Distinguir la seguridad matemática de un algoritmo de las propiedades de su implementación física."
+      ],
+      "limitations": [
+        "Las prácticas experimentales requieren instrumentación y dispositivos de laboratorio autorizados. Algunos archivos tienen condiciones de licencia específicas."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://hoseinhadipour.com/course-cryptanalysis/",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/hadipourh/course-cryptanalysis/blob/906d4e22f1e5cca786f22f45e3cd06f7c4915d34/README.md",
+          "blob_sha": "b46357a4d31b1fb97a05295a9904ec242545eb3d",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Curso de criptoanálisis que examina los fundamentos del diseño de primitivas simétricas y asimétricas."
+        }
+      ],
+      "capabilities": [
+        "Estudio teórico del diseño de cifrados simétricos y asimétricos."
+      ],
+      "use_cases": [
+        "Relacionar los supuestos matemáticos de un diseño con las propiedades que se esperan de él."
+      ],
+      "limitations": [
+        "El temario es académico. La selección de métodos para aplicaciones reales exige una evaluación independiente."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://github.com/rui314/chibicc",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/rui314/chibicc/blob/90d1f7f199cc55b13c7fdb5839d1409806633fdb/README.md",
+          "blob_sha": "289a630fe8a507243f6eaaccdc8bd0ac32fbfae5",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Compilador didáctico que introduce gradualmente características de C y generación de código x86-64."
+        },
+        {
+          "url": "https://github.com/rui314/chibicc/blob/90d1f7f199cc55b13c7fdb5839d1409806633fdb/LICENSE",
+          "blob_sha": "2d1fd9405682ca24fc75d8efc529e963727161e9",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Condiciones del repositorio citado y alcance de la licencia sobre sus propios archivos."
+        }
+      ],
+      "capabilities": [
+        "Estudio incremental de las etapas de traducción de programas en C."
+      ],
+      "use_cases": [
+        "Seguir cómo cambia la representación de una expresión a lo largo del compilador."
+      ],
+      "limitations": [
+        "El proyecto privilegia la legibilidad y la progresión pedagógica. El rendimiento de producción queda fuera de la propuesta."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
+      "maturity": null,
+      "application_risk": null,
+      "frontier": [],
+      "relations": []
+    },
+    {
+      "resource_id": "https://64k-scene.github.io/resources.html",
+      "review_status": "documentary_review",
+      "existence": "source_observed",
+      "claims_status": "author_documented_not_reproduced",
+      "sources": [
+        {
+          "url": "https://github.com/64k-scene/64k-scene.github.io/blob/f0acf4738ec0e6c1322ecbb2ee6e5400efac7cfc/resources.html",
+          "blob_sha": "9b4aea30143e04622e6ea84665c260508acb5bbf",
+          "reviewed_on": "2026-12-12",
+          "kind": "primary_documentation",
+          "scope": "Selección de recursos sobre compresión, música, texturas y generación de escenas audiovisuales bajo un límite de tamaño."
+        }
+      ],
+      "capabilities": [
+        "Selección de lecturas sobre síntesis gráfica y musical para obras de tamaño limitado."
+      ],
+      "use_cases": [
+        "Estudiar cómo se reparte el presupuesto de espacio entre imagen y sonido en una obra audiovisual."
+      ],
+      "limitations": [
+        "El directorio reúne materiales de terceros con requisitos y licencias independientes."
+      ],
+      "legal_context": [],
+      "social_acceptance": null,
+      "access_context": null,
       "maturity": null,
       "application_risk": null,
       "frontier": [],
