@@ -122,7 +122,10 @@
             "const": "source_observed"
           },
           "claims_status": {
-            "const": "author_documented_not_reproduced"
+            "enum": [
+              "author_documented_not_reproduced",
+              "indirect_reference_only"
+            ]
           },
           "sources": {
             "type": "array",
@@ -144,7 +147,10 @@
                   "pattern": "^https://"
                 },
                 "blob_sha": {
-                  "type": "string",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
                   "pattern": "^[0-9a-f]{40}$"
                 },
                 "reviewed_on": {
@@ -152,7 +158,11 @@
                   "format": "date"
                 },
                 "kind": {
-                  "const": "primary_documentation"
+                  "enum": [
+                    "primary_documentation",
+                    "publisher_page",
+                    "indexed_publication"
+                  ]
                 },
                 "scope": {
                   "type": "string",

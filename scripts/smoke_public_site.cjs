@@ -105,7 +105,7 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
       assert.equal(shadow.resource_count, shadow.resources.length, "Versioned count mismatch");
       assert.equal(discovery.resources, shadow.resources.length, "Stage 1 modified the complete catalog");
       const actualInventory = await page.evaluate(() => resources.map(r => ({title:r.title, url:r.url, desc:r.desc, category:r.category, tag:r.tag})));
-      assert.deepEqual(actualInventory, shadow.resources.map(r => ({title:r.title,url:r.source_url,desc:r.description,category:r.category,tag:r.tags[0]})), "Browser catalog differs from versioned inventory");
+      assert.deepEqual(actualInventory, shadow.resources.map(r => ({title:r.title,url:r.id,desc:r.description,category:r.category,tag:r.tags[0]})), "Browser catalog differs from versioned inventory");
       assert.equal(discovery.guideCount, 5, "Guide and laboratory links were lost");
       assert.ok(discovery.searchTop < discovery.guideTop && discovery.guideTop < discovery.resultsTop,
         "Discovery-first visual ordering failed");
@@ -120,7 +120,10 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
           const val = (selector) => rendered.querySelector(selector)?.textContent || "";
           if (val("h3") !== item.title) failures.push(item.url + ": title");
           if (val(".resource-desc") !== (item.desc || "Recurso disponible en su sitio original.")) failures.push(item.url + ": description");
-          if (rendered.querySelector("a.external")?.getAttribute("href") !== item.url) failures.push(item.url + ": destination");
+          if (rendered.querySelector("a.external")?.getAttribute("href") !== (meta.destination || item.url)) failures.push(item.url + ": destination");
+          if (meta.estimated || !meta.example || !val(".doc-example").includes(meta.example)) failures.push(item.url + ": example");
+          if (!val(".doc-state").includes(meta.reviewed || "pendiente")) failures.push(item.url + ": review");
+          if (meta.document && rendered.querySelector(".doc-evidence")?.getAttribute("href") !== meta.document) failures.push(item.url + ": evidence");
           if (val(".resource-caution") !== "Precaución: " + meta.caution) failures.push(item.url + ": caution");
           if (!val(".card-type") || !val(".card-details-toggle").includes("precauciones")) failures.push(item.url + ": discoverability");
           if (rendered.querySelectorAll(".resource-facts-primary .fact").length !== 2) failures.push(item.url + ": primary facts");
@@ -134,6 +137,16 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
       assert.equal(integrity.total, shadow.resources.length, "Stage 2 catalog count changed");
       assert.deepEqual(integrity.failures, [], "Stage 2 card invariants failed: " + integrity.failuresCount);
       assert.equal(integrity.failuresCount, 0, "Stage 2 contains altered resource content");
+      for (const [query, count] of [["SatNOGS", 1], ["__ARGOS_NO_MATCH__", 0]]) {
+        await page.locator("#search").fill(query);
+        await page.waitForFunction(n => document.querySelectorAll("#catalog article").length === n, count);
+        const more = page.locator("#loadMore");
+        assert.ok(await more.isHidden() && await more.isDisabled(), "Pagination must end for " + query);
+        assert.ok(!(await more.textContent()).includes("-"), "Negative remaining count");
+      }
+      await page.locator("#search").fill("");
+      await page.waitForFunction(() => document.querySelectorAll("#catalog article").length >= 24);
+      assert.ok(await page.locator("#loadMore").isVisible());
       assert.ok(await page.locator("#catalog .card .card-details").count() >= 24, "Cards lack semantic disclosure");
       await page.locator("#catalog .card .card-details summary").first().click();
       assert.equal(await page.locator("#catalog .card .card-details").first().evaluate(el => el.open), true,
@@ -506,6 +519,14 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
           await frontierPage.locator("#query").fill("__NEXUS_FRONTIER_NO_MATCH__");
           assert.equal(await frontierPage.locator("#cards > article").count(),0);
           await frontierPage.locator("#reset").click();
+          if(PREVIEW_MODE){
+            for(const kind of ["primary_documentation","publisher_page","indexed_publication"]){
+              await frontierPage.locator("#evidence").selectOption(kind);
+              const count=overlay.annotations.filter(x=>x.sources[0]?.kind===kind).length;
+              assert.ok((await frontierPage.locator("#state").textContent()).startsWith(count+" "));
+            }
+            await frontierPage.locator("#reset").click();
+          }
           await frontierPage.locator("#status").selectOption("pending_review");
           assert.ok((await frontierPage.locator("#state").textContent()).includes(String(expected-overlay.annotations.length)));
           for(const width of [320,390,768,1440]){

@@ -6,6 +6,18 @@ const read=p=>JSON.parse(fs.readFileSync(p,"utf8"));
 const c=read("data/catalog.json"),k=read("data/knowledge-v2.json"),a=read("data/atlas.json"),e=read("data/oraculo-eval-v1.json");
 const engine=build(c,k,a),ids=new Set(c.resources.map(r=>r.id)),ann=new Map(k.annotations.map(r=>[r.resource_id,r]));
 assert.equal(engine.indexed_count,c.resource_count);assert.equal(e.cases.length,50);assert.equal(new Set(e.cases.map(t=>t.id)).size,50);
+for(const r of c.resources){
+ const top=engine.search(r.title,{limit:1}).candidates[0];
+ assert.equal(top?.resource_id,r.id,"Exact title lost: "+r.title);
+ assert.equal(top?.source_url,r.source_url);
+ assert.equal(top.use_cases[0],r.use_cases[0]);
+}
+for(const kind of ["primary_documentation","publisher_page","indexed_publication"]){
+ const invalid=structuredClone(k),ref=invalid.annotations.find(x=>x.sources[0]?.kind===kind).sources[0];
+ ref.blob_sha=ref.blob_sha===null?"0".repeat(40):null;
+ assert.throws(()=>build(c,invalid,a));
+}
+console.log("PASS: exact title, example and destination for "+c.resource_count+" entries; invalid evidence rejected");
 const groups={},latency=[],results=[];
 for(const t of e.cases){
  assert.ok(t.relevant_ids.every(id=>ids.has(id)));assert.equal(t.expect_abstain,t.relevant_ids.length===0);

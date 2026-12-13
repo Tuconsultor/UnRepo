@@ -6,6 +6,7 @@ This is an integrity check, not a claim that external resources work.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import pathlib
 import re
@@ -35,7 +36,7 @@ def fail(message: str) -> None:
 
 def canonical(url: str) -> str:
     parsed = urlsplit(url)
-    if parsed.scheme not in ("http", "https") or not parsed.hostname or parsed.username:
+    if parsed.scheme not in ("http", "https") or not parsed.hostname or parsed.username is not None or parsed.password is not None:
         fail(f"Invalid catalog URL: {url!r}")
     host = parsed.hostname.lower()
     if parsed.port:
@@ -85,6 +86,26 @@ def main() -> None:
     if not isinstance(actual, list) or catalog.get("resource_count") != len(actual):
         fail("resource_count is inconsistent with the JSON array")
     expected = read_inline()
+    # Temporary inventory freeze. A change to this fingerprint requires editorial review.
+    fingerprint = hashlib.sha256("\n".join(r["id"] for r in actual).encode()).hexdigest()
+    if len(actual) != 470 or fingerprint != "f93ce8b257b02f19e49c28c4677831e683abb337dbca6c83ce669d728ec5b5cd":
+        fail("Argos: changed ID, order or inventory during the catalog freeze")
+    payload = json.dumps(actual, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
+    if catalog["source"].get("content_sha256") != hashlib.sha256(payload).hexdigest():
+        fail("Catalog resource digest mismatch")
+    if len({r["use_cases"][0] for r in actual}) != len(actual):
+        fail("An illustrative use case is missing or duplicated")
+    html = INDEX.read_text(encoding="utf-8")
+    def unique(pairs):
+        if len(pairs) != len(dict(pairs)):
+            fail("Duplicate key in resource metadata")
+        return dict(pairs)
+    metadata = json.loads(html.partition("const RESOURCE_METADATA=")[2].partition(
+        ";\nconst DEFAULT_METADATA=")[0], object_pairs_hook=unique)
+    if set(metadata) != {r["id"] for r in actual}:
+        fail("Individual metadata must cover the complete inventory")
+    overlay = json.loads((ROOT / "data/knowledge-v2.json").read_text(encoding="utf-8"))
+    reviews = {a["resource_id"]: a for a in overlay["annotations"]}
     if len(expected) != len(actual):
         fail(f"Source/export count mismatch: {len(expected)} != {len(actual)}")
     ids: set[str] = set()
@@ -94,7 +115,7 @@ def main() -> None:
         if not isinstance(new, dict) or set(new) != RESOURCE_REQUIRED:
             fail(f"Record {index} has missing or unexpected schema v1 fields")
         for target, original in (
-            ("id", "url"), ("canonical_url", "url"), ("source_url", "url"),
+            ("id", "url"),
             ("title", "title"), ("description", "desc"), ("category", "category")
         ):
             if new[target] != old[original]:
@@ -105,8 +126,26 @@ def main() -> None:
             "icon": old["icon"], **({"evalType": old["evalType"]} if "evalType" in old else {})
         }:
             fail(f"Record {index} changed its legacy presentation data")
-        if new["verification_status"] != "pending_review":
-            fail(f"Record {index} claims an unverified status transition")
+        meta = metadata[new["id"]]
+        dest = meta.get("destination", new["id"])
+        if not dest.startswith("https://") or new["canonical_url"] != dest or new["source_url"] != dest:
+            fail(f"Record {index} has inconsistent destination")
+        if (meta["level"] not in {"Inicial", "Intermedio", "Avanzado"} or meta.get("estimated")
+                or meta["level"] != new["technical_level"] or not meta["example"].strip()
+                or new["use_cases"][:1] != [meta["example"]] or not meta["caution"].strip()
+                or meta["license"] != new["license"]):
+            fail(f"Record {index} lacks individual context")
+        review = reviews.get(new["id"])
+        if new["verification_status"] != ("documentary_review" if review else "pending_review"):
+            fail(f"Record {index} claims an unsupported review")
+        if review:
+            source = review["sources"][0]
+            if (meta.get("document") != source["url"] or meta.get("reviewed") != source["reviewed_on"]
+                    or meta.get("evidenceKind") != source["kind"] or source["url"] not in new["evidence_urls"]
+                    or review["use_cases"][:1] != [meta["example"]]):
+                fail(f"Record {index} citation or example differs across views")
+        elif meta.get("reviewed") or meta.get("document") or not meta.get("showCaution"):
+            fail(f"Record {index} needs a visible warning without a documentary claim")
         if new["source_type"] != (
             "github_repository" if re.match(r"^https://github\.com/[^/]+/[^/]+", old["url"], re.I)
             else "website"
@@ -135,7 +174,7 @@ def main() -> None:
     from validate_knowledge import validate as validate_knowledge
     knowledge = validate_knowledge(ROOT)
     print(f"PASS: knowledge v2 preserves {knowledge['resource_count']} resources; "
-          f"{knowledge['documentary_review_count']} documentary pilots and "
+          f"{knowledge['documentary_review_count']} documentary reviews and "
           f"{knowledge['pending_review_count']} pending review")
     from validate_atlas import build as build_atlas
     graph = build_atlas(ROOT)

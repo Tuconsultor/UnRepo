@@ -69,8 +69,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/refresh_metadata.py
-      - name: Stage candidates from reverse-engineering directory
-        run: python scripts/refresh_discovery.py || echo 'Discovery source unavailable; retaining last shortlist'
+      # Argos: preserve the discovery queue while only existing records are reviewed.
       - name: Commit updated cache
         run: |
           if git diff --quiet -- data/github-metadata.json data/discovery-candidates.json; then
