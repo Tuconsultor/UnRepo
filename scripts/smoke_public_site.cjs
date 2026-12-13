@@ -615,7 +615,7 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
         await broken.waitForFunction(()=>document.querySelector("#hf-state").textContent.includes("No se pudo"));
         // A fieldset disables its descendants. Verify both the fieldset and the real controls.
         assert.equal(await broken.locator("#hf-controls").evaluate(el=>el.disabled),true);
-        for(const id of ["hf-example","hf-load-example","hf-import","hf-problem","hf-search","hf-generate","hf-json","hf-md"]){
+        for(const id of ["hf-example","hf-load-example","hf-import","hf-objective","hf-search","hf-generate","hf-json","hf-md"]){
           assert.ok(await broken.locator("#"+id).isDisabled(),"Control active without data: "+id);
         }
         assert.equal(await broken.locator("#hf-controls :is(input,button,textarea,select):enabled").count(),0);
