@@ -608,8 +608,18 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
         assert.deepEqual(errors,[]);assert.deepEqual(external,[],"Hefesto sent an external request");
         await hp.screenshot({path:REPORT+"/hefesto.png"});
       }finally{await hp.close()}
-      const broken=await browser.newPage();await broken.route("**/data/hefesto-examples.json",route=>route.abort());await broken.goto(BASE+"hefesto.html",{waitUntil:"domcontentloaded"});
-      await broken.waitForFunction(()=>document.querySelector("#hf-state").textContent.includes("No se pudo"));assert.ok(await broken.locator("#hf-controls").isDisabled());await broken.close();
+      const broken=await browser.newPage();
+      try {
+        await broken.route("**/data/hefesto-examples.json",route=>route.abort());
+        await broken.goto(BASE+"hefesto.html",{waitUntil:"domcontentloaded"});
+        await broken.waitForFunction(()=>document.querySelector("#hf-state").textContent.includes("No se pudo"));
+        // A fieldset disables its descendants. Verify both the fieldset and the real controls.
+        assert.equal(await broken.locator("#hf-controls").evaluate(el=>el.disabled),true);
+        for(const id of ["hf-example","hf-load-example","hf-import","hf-problem","hf-search","hf-generate","hf-json","hf-md"]){
+          assert.ok(await broken.locator("#"+id).isDisabled(),"Control active without data: "+id);
+        }
+        assert.equal(await broken.locator("#hf-controls :is(input,button,textarea,select):enabled").count(),0);
+      } finally {await broken.close()}
       console.log("PASS Hefesto H1: examples, contracts, dossier import, provenance, JSON/Markdown, four viewports, no external requests and load failure");
     }
 
