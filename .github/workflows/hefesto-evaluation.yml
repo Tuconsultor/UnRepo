@@ -1,0 +1,35 @@
+name: Nexus Hefesto H1 evaluation
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'hefesto.html'
+      - 'assets/js/hefesto-*.js'
+      - 'assets/js/oraculo-engine.js'
+      - 'data/catalog.json'
+      - 'data/knowledge-v2.json'
+      - 'data/atlas.json'
+      - 'data/hefesto-examples.json'
+      - 'scripts/evaluate_hefesto.cjs'
+      - '.github/workflows/hefesto-evaluation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Evaluate H1 design contracts and provenance
+        run: node scripts/evaluate_hefesto.cjs
+      - name: Retain evaluation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexus-hefesto-evaluation
+          path: artifacts/hefesto/evaluation.json
+          retention-days: 30

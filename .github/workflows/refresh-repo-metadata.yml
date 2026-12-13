@@ -14,6 +14,11 @@ on:
       - 'frontier.html'
       - 'atlas.html'
       - 'oraculo.html'
+      - 'hefesto.html'
+      - 'assets/js/hefesto-engine.js'
+      - 'assets/js/hefesto-explorer.js'
+      - 'data/hefesto-examples.json'
+      - 'scripts/evaluate_hefesto.cjs'
       - 'assets/js/oraculo-engine.js'
       - 'assets/js/oraculo-explorer.js'
       - 'data/oraculo-eval-v1.json'
@@ -65,6 +70,8 @@ jobs:
           node --check assets/js/atlas-explorer.js
           node --check assets/js/oraculo-explorer.js
           node scripts/evaluate_oraculo.cjs
+          node --check assets/js/hefesto-explorer.js
+          node scripts/evaluate_hefesto.cjs
       - name: Refresh cache from GitHub API
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -97,6 +104,10 @@ jobs:
           cp frontier.html /tmp/unrepo-nexus-gh-pages/frontier.html
           cp atlas.html /tmp/unrepo-nexus-gh-pages/atlas.html
           cp oraculo.html /tmp/unrepo-nexus-gh-pages/oraculo.html
+          cp hefesto.html /tmp/unrepo-nexus-gh-pages/hefesto.html
+          cp assets/js/hefesto-engine.js /tmp/unrepo-nexus-gh-pages/assets/js/hefesto-engine.js
+          cp assets/js/hefesto-explorer.js /tmp/unrepo-nexus-gh-pages/assets/js/hefesto-explorer.js
+          cp data/hefesto-examples.json /tmp/unrepo-nexus-gh-pages/data/hefesto-examples.json
           cp assets/js/oraculo-engine.js /tmp/unrepo-nexus-gh-pages/assets/js/oraculo-engine.js
           cp assets/js/oraculo-explorer.js /tmp/unrepo-nexus-gh-pages/assets/js/oraculo-explorer.js
           cp data/oraculo-eval-v1.json /tmp/unrepo-nexus-gh-pages/data/oraculo-eval-v1.json
@@ -116,7 +127,7 @@ jobs:
           cd /tmp/unrepo-nexus-gh-pages
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html rea-roadmap.html intelligence.html resiliencia-agentes.html soporte-remoto-windows.html silicon-lab.html space-lab.html assets/social/unrepo-icon-2026.png assets/css/nexus-stage3.css data/github-metadata.json data/discovery-candidates.json frontier.html assets/js/frontier-explorer.js EPISTEMIC-INDEPENDENCE.md data/catalog.json data/catalog.schema.json data/knowledge-v2.json data/knowledge-v2.schema.json atlas.html assets/js/atlas-explorer.js data/atlas.json data/atlas.schema.json oraculo.html assets/js/oraculo-engine.js assets/js/oraculo-explorer.js data/oraculo-eval-v1.json
+          git add index.html rea-roadmap.html intelligence.html resiliencia-agentes.html soporte-remoto-windows.html silicon-lab.html space-lab.html assets/social/unrepo-icon-2026.png assets/css/nexus-stage3.css data/github-metadata.json data/discovery-candidates.json frontier.html assets/js/frontier-explorer.js EPISTEMIC-INDEPENDENCE.md data/catalog.json data/catalog.schema.json data/knowledge-v2.json data/knowledge-v2.schema.json atlas.html assets/js/atlas-explorer.js data/atlas.json data/atlas.schema.json oraculo.html assets/js/oraculo-engine.js assets/js/oraculo-explorer.js data/oraculo-eval-v1.json hefesto.html assets/js/hefesto-engine.js assets/js/hefesto-explorer.js data/hefesto-examples.json
           if git diff --cached --quiet; then
             echo "No website changes to publish"
           else
@@ -145,6 +156,7 @@ jobs:
           NEXUS_EXPECT_FRONTIER: '1'
           NEXUS_EXPECT_ATLAS: '1'
           NEXUS_EXPECT_ORACULO: '1'
+          NEXUS_EXPECT_HEFESTO: '1'
         run: node scripts/smoke_public_site.cjs
       - name: Retain public validation evidence
         if: always()
