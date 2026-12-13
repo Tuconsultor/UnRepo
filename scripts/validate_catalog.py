@@ -133,8 +133,12 @@ def main() -> None:
         if (meta["level"] not in {"Inicial", "Intermedio", "Avanzado"} or meta.get("estimated")
                 or meta["level"] != new["technical_level"] or not meta["example"].strip()
                 or new["use_cases"][:1] != [meta["example"]] or not meta["caution"].strip()
-                or meta["license"] != new["license"]):
-            fail(f"Record {index} lacks individual context")
+                or meta["license"] != new["license"] or meta["caution"] != new["usage_notice"]):
+            fail(f"Record {index} has inconsistent presentation data")
+        license_url = meta.get("licenseURL")
+        if license_url and (not canonical(license_url).startswith("https://") or
+                            license_url not in new["evidence_urls"]):
+            fail(f"Record {index} has inconsistent license evidence")
         review = reviews.get(new["id"])
         if new["verification_status"] != ("documentary_review" if review else "pending_review"):
             fail(f"Record {index} claims an unsupported review")

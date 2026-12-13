@@ -5,6 +5,9 @@ on:
     paths:
       - 'intelligence.html'
       - 'index.html'
+      - 'data/catalog.json'
+      - 'data/knowledge-v2.json'
+      - 'scripts/weekly_catalog_review.py'
       - 'scripts/refresh_metadata.py'
       - 'data/github-metadata.json'
       - 'data/intelligence/**'
@@ -28,6 +31,13 @@ jobs:
         run: python -m py_compile janus-worker/multi_analyze.py janus-worker/test_multi.py janus-worker/weekly_batch.py scripts/refresh_metadata.py
       - name: Run Python offline tests
         run: python -m unittest discover -s janus-worker -p 'test_*.py' -v
+      - name: Produce review of the current inventory without network or provider
+        run: python scripts/weekly_catalog_review.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proposed-inventory-review
+          path: artifacts/catalog-review/
+          if-no-files-found: error
       - name: Validate lab JSON schema
         run: |
           python - <<'PY'

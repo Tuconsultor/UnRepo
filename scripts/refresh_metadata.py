@@ -68,11 +68,17 @@ def fetch(repo):
 def main():
     source = PAGE.read_text(encoding="utf-8")
     names = sorted({f"{owner}/{name}" for _, owner, name in PATTERN.findall(source) if owner and name})
+    # Keep cache keys and favorites stable, query the catalog's current GitHub destination.
+    catalog = json.loads((ROOT / "data/catalog.json").read_text(encoding="utf-8"))
+    destinations = {r["id"]: r["source_url"] for r in catalog["resources"]}
     existing = load_existing()
     result = {}
     success = 0
     for repo in names:
-        item = fetch(repo)
+        current = destinations["https://github.com/" + repo]
+        if not re.fullmatch(r"https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", current):
+            raise ValueError("Invalid repository destination")
+        item = fetch(current.removeprefix("https://github.com/"))
         if item is not None:
             result[repo.lower()] = item
             success += 1

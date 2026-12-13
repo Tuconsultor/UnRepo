@@ -24,7 +24,7 @@
   };
   const statusLabel = x => x.sources[0]?.kind==="indexed_publication"?"Referencia indirecta":x.review_status==="documentary_review"?"Revisión documental":"Pendiente de revisión";
   let rows=[], labels=new Map(), limit=24;
-  const filters = ["query","status","frontier","category","evidence"];
+  const filters = ["query","status","frontier","category","evidence","rights"];
   function list(parent, title, values) {
     if (!values?.length) return;
     parent.append(node("h3",title));
@@ -76,6 +76,7 @@
     const status=$("status").value,frontier=$("frontier").value,category=$("category").value;
     const found=rows.filter(r=>{
       const k=r.knowledge;
+      if($("rights").value==="pending"&&!/por verificar|sin confirmar|no verificad/i.test(r.license))return false;
       if($("evidence").value!=="all"&&k.sources[0]?.kind!==$("evidence").value)return false;
       if(status!=="all"&&k.review_status!==status)return false;
       if(frontier==="none"&&k.frontier.length)return false;

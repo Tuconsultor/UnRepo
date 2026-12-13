@@ -12,7 +12,7 @@ const PUBLIC = (process.env.NEXUS_PUBLIC_URL || "https://tuconsultor.github.io/U
 const LOCAL = (process.env.NEXUS_PREVIEW_URL || "http://127.0.0.1:8765/").replace(/\/?$/, "/");
 const OUT = "artifacts/quality-stage4";
 const ROUTES = ["index.html","rea-roadmap.html","intelligence.html","resiliencia-agentes.html","soporte-remoto-windows.html","silicon-lab.html","space-lab.html"];
-const ASSETS = [...ROUTES, "assets/css/nexus-stage3.css"];
+const ASSETS = [...ROUTES, "assets/css/nexus-stage3.css", "data/intelligence/latest.json"];
 const sha256 = bytes => crypto.createHash("sha256").update(bytes).digest("hex");
 const tags = ["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa"];
 const audited = [];

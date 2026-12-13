@@ -101,6 +101,9 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
         };
       });
       const shadow = JSON.parse(fs.readFileSync("data/catalog.json", "utf8"));
+      const lab = await page.request.get(BASE+"data/intelligence/latest.json");
+      assert.equal(lab.status(),200);
+      assert.deepEqual(await lab.json(),JSON.parse(fs.readFileSync("data/intelligence/latest.json","utf8")));
       assert.ok(Array.isArray(shadow.resources) && shadow.resources.length >= MIN_RESOURCES, "Versioned catalog missing or below baseline");
       assert.equal(shadow.resource_count, shadow.resources.length, "Versioned count mismatch");
       assert.equal(discovery.resources, shadow.resources.length, "Stage 1 modified the complete catalog");
@@ -520,6 +523,10 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
           assert.equal(await frontierPage.locator("#cards > article").count(),0);
           await frontierPage.locator("#reset").click();
           if(PREVIEW_MODE){
+            await frontierPage.locator("#rights").selectOption("pending");
+            const rights=JSON.parse(fs.readFileSync("data/catalog.json","utf8")).resources.filter(r=>/por verificar|sin confirmar|no verificad/i.test(r.license));
+            assert.ok((await frontierPage.locator("#state").textContent()).startsWith(rights.length+" "));
+            await frontierPage.locator("#reset").click();
             for(const kind of ["primary_documentation","publisher_page","indexed_publication"]){
               await frontierPage.locator("#evidence").selectOption(kind);
               const count=overlay.annotations.filter(x=>x.sources[0]?.kind===kind).length;

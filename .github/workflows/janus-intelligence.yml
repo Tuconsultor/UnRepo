@@ -5,7 +5,12 @@ on:
       repository:
         description: 'Public GitHub repository (owner/name)'
         required: true
-        default: 'janus-llm/janus-llm'
+        default: 'webrecorder/warcio'
+      publish:
+        description: 'Publish the unverified sample in Intelligence Lab (main only)'
+        type: boolean
+        default: false
+        required: false
       model:
         description: 'Exact model ID supported by provider'
         required: true
@@ -34,8 +39,11 @@ jobs:
         run: |
           test -n "$NEXUS_API_KEY" || { echo "::error::Missing NEXUS_LLM_API_KEY secret"; exit 1; }
           python - <<'PY'
-          import os,re
+          import os,re,sys
+          sys.path.insert(0, "janus-worker")
+          from weekly_batch import existing_only
           target=os.environ["TARGET_REPO"]
+          existing_only([target])
           if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+",target):
               raise SystemExit("Invalid public GitHub owner/name")
           if not re.fullmatch(r"[A-Za-z0-9_.:/-]{1,100}",os.environ["NEXUS_MODEL"]):
@@ -66,7 +74,7 @@ jobs:
           retention-days: 7
 
       - name: Publish successful report to Intelligence Lab
-        if: success() && github.ref == 'refs/heads/main'
+        if: success() && inputs.publish && github.ref == 'refs/heads/main'
         shell: bash
         run: |
           set -euo pipefail
