@@ -667,6 +667,82 @@
           "blob_sha": "cb2abfd712622b291c4e3c0b95bf23a05c8642ee"
         }
       ]
+    },
+    {
+      "source_id": "https://github.com/h2oai/h2o-llmstudio",
+      "target_id": "https://github.com/EvolvingLMMs-Lab/lmms-eval",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Comparar un modelo de lenguaje antes y después de ajustarlo exige tareas comunes, formatos compatibles y un protocolo fijo.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/h2oai/h2o-llmstudio",
+          "url": "https://github.com/h2oai/h2o-llmstudio/blob/90148e74b455afe5dd315e7b45c4d032940ebb01/README.md",
+          "blob_sha": "ec54477f542bc7e1119877307c1810eebd89ce22"
+        },
+        {
+          "resource_id": "https://github.com/EvolvingLMMs-Lab/lmms-eval",
+          "url": "https://github.com/EvolvingLMMs-Lab/lmms-eval/blob/ff7e87b7d6de9a96bcaf280c13c2e865a8c51417/README.md",
+          "blob_sha": "26328d4643aa033c84db7c8ae208206775c559bd"
+        }
+      ]
+    },
+    {
+      "source_id": "https://1000os.seiya.me/en",
+      "target_id": "https://www.jmeiners.com/lc3-vm/",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Contrastar el sistema operativo didáctico con el modelo de una máquina virtual permite distinguir las capas de software y hardware. Las arquitecturas de los ejemplos son distintas.",
+      "evidence": [
+        {
+          "resource_id": "https://1000os.seiya.me/en",
+          "url": "https://github.com/nuta/operating-system-in-1000-lines/blob/012bace864215c89d98e5b93616173c47e55221f/website/en/index.md",
+          "blob_sha": "4aba707cf9783270d148691e0cf8ae0527a483ef"
+        },
+        {
+          "resource_id": "https://www.jmeiners.com/lc3-vm/",
+          "url": "https://github.com/justinmeiners/lc3-vm/blob/7cd5e621fa2598effbd0ece2506a783454381d13/README.md",
+          "blob_sha": "38157463a7279d93348009c9dab0b73a589cfd4b"
+        }
+      ]
+    },
+    {
+      "source_id": "https://github.com/spencertipping/jit-tutorial",
+      "target_id": "https://github.com/rui314/chibicc",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Comparar la generación dinámica de código con un compilador de C por etapas ayuda a estudiar cuándo se realiza la traducción.",
+      "evidence": [
+        {
+          "resource_id": "https://github.com/spencertipping/jit-tutorial",
+          "url": "https://github.com/spencertipping/jit-tutorial/blob/553b452c53e52281ffa453a84db74fd60dca842d/README.md",
+          "blob_sha": "367f025b76dc7ee31e68049efb1a3d0f6f67b5d3"
+        },
+        {
+          "resource_id": "https://github.com/rui314/chibicc",
+          "url": "https://github.com/rui314/chibicc/blob/90d1f7f199cc55b13c7fdb5839d1409806633fdb/README.md",
+          "blob_sha": "289a630fe8a507243f6eaaccdc8bd0ac32fbfae5"
+        }
+      ]
+    },
+    {
+      "source_id": "https://stellartux.github.io/websynth/guide.html",
+      "target_id": "https://64k-scene.github.io/resources.html",
+      "kind": "editorial_complementarity",
+      "status": "hypothesis_not_tested",
+      "reason": "Una demostración audiovisual con espacio limitado permite explorar el costo de representar el sonido mediante fórmulas.",
+      "evidence": [
+        {
+          "resource_id": "https://stellartux.github.io/websynth/guide.html",
+          "url": "https://github.com/stellartux/websynth/blob/e16f6cebe3d95521bde1cda76ba7a060c24ecc11/guide.html",
+          "blob_sha": "85032004b7c3e511ebd9ce3364a3e76fef5ed639"
+        },
+        {
+          "resource_id": "https://64k-scene.github.io/resources.html",
+          "url": "https://github.com/64k-scene/64k-scene.github.io/blob/f0acf4738ec0e6c1322ecbb2ee6e5400efac7cfc/resources.html",
+          "blob_sha": "9b4aea30143e04622e6ea84665c260508acb5bbf"
+        }
+      ]
     }
   ]
 }
