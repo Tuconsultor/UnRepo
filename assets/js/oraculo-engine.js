@@ -25,7 +25,7 @@ const synonyms=[
 ];
 const lex=s=>tokens(s).map(stem);
 const flatten=v=>Array.isArray(v)?v.join(" "):String(v??"");
-const safeSource=s=>{try{const u=new URL(s.url);return u.protocol==="https:"&&!u.username&&!u.password&&/^[0-9a-f]{40}$/.test(s.blob_sha)}catch(_){return false}};
+const safeSource=s=>{try{const u=new URL(s.url);return u.protocol==="https:"&&!u.username&&!u.password&&(s.kind==="primary_documentation"?u.hostname==="github.com"&&/^\/[^/]+\/[^/]+\/blob\/[0-9a-f]{40}\//.test(u.pathname)&&/^[0-9a-f]{40}$/.test(s.blob_sha):["publisher_page","indexed_publication"].includes(s.kind)&&s.blob_sha===null)}catch(_){return false}};
 function build(catalog,knowledge,atlas){
  if(catalog.schema_version!==1||knowledge.schema_version!==2||atlas.schema_version!==1||catalog.resource_count!==catalog.resources.length)throw Error("Versiones incompatibles");
  const annotations=new Map(knowledge.annotations.map(a=>[a.resource_id,a]));
@@ -33,10 +33,10 @@ function build(catalog,knowledge,atlas){
  for(const r of catalog.resources){
   if(docs.has(r.id))throw Error("ID duplicado");
   const a=annotations.get(r.id),source=a?.sources||[];
-  if(source.some(s=>!safeSource(s)))throw Error("Fuente documental inválida");
-  const fields={title:r.title,description:r.description,category:r.category,tags:flatten(r.tags),capabilities:flatten(r.capabilities)+" "+flatten(a?.capabilities),use_cases:flatten(r.use_cases)+" "+flatten(a?.use_cases),identifier:r.id.split("/").pop()};
+  if((a&&(!source.length||a.review_status!=="documentary_review"))||source.some(s=>!safeSource(s)))throw Error("Fuente documental inválida");
+  const fields={title:r.title,description:r.description,category:r.category,tags:flatten(r.tags),capabilities:flatten([...new Set([...r.capabilities,...(a?.capabilities||[])])].filter(v=>v!==r.description)),use_cases:flatten([...new Set([...r.use_cases,...(a?.use_cases||[])])]),identifier:r.id.split("/").pop()};
   const terms=new Map(),fieldTerms={};
-  const weights={title:4,identifier:5,description:1.25,category:.5,tags:1,capabilities:3,use_cases:2};
+  const weights={title:4,identifier:5,description:1.25,category:.5,tags:1,capabilities:3,use_cases:1};
   for(const [f,text] of Object.entries(fields)){fieldTerms[f]=new Set(lex(text));for(const t of fieldTerms[f])terms.set(t,(terms.get(t)||0)+weights[f])}
   for(const t of terms.keys())df.set(t,(df.get(t)||0)+1);
   docs.set(r.id,{r,a,fields,terms,fieldTerms,source});
@@ -60,7 +60,7 @@ function build(catalog,knowledge,atlas){
    if(!allow(d)||!base.length)continue;
    const matched=known.filter(t=>d.terms.has(t));if(!matched.length)continue;
    let score=matched.reduce((s,t)=>s+idf(t)*Math.min(d.terms.get(t),9),0);
-   for(const t of expanded)if(d.terms.has(t))score+=.16*idf(t)*Math.min(d.terms.get(t),6);
+   for(const t of expanded)if(d.terms.has(t))score+=0.35*idf(t)*Math.min(d.terms.get(t),6);
    const title=normalize(d.r.title),identifier=normalize(d.fields.identifier);
    if(q===identifier||q===title)score+=80;else if(title.includes(q))score+=24;
    score*=.65+.35*matched.length/Math.max(1,base.length);
@@ -81,13 +81,13 @@ function build(catalog,knowledge,atlas){
   }
   const limit=Math.max(1,Math.min(50,Number(opts.limit)||10));
   const selected=results.slice(0,limit);
-  const candidates=selected.map((x,i)=>({resource_id:x.d.r.id,title:x.d.r.title,category:x.d.r.category,rank:i+1,score:Math.round(x.score*1000)/1000,matched_fields:Object.keys(x.d.fieldTerms).filter(f=>x.matched.some(t=>x.d.fieldTerms[f].has(t))),review_status:x.d.a?"documentary_review":"pending_review",explanation:x.via?"Expansión Atlas: "+x.via.reason:"Coincidencias: "+x.matched.join(", "),via:x.via,capabilities:x.d.a?.capabilities||[],use_cases:x.d.a?.use_cases||[],limitations:x.d.a?.limitations||[],evidence_refs:x.d.source.map(s=>({url:s.url,blob_sha:s.blob_sha,reviewed_on:s.reviewed_on,scope:s.scope})),description:x.d.r.description}));
+  const candidates=selected.map((x,i)=>({resource_id:x.d.r.id,source_url:x.d.r.source_url,notice:x.d.r.usage_notice,level:x.d.r.technical_level,title:x.d.r.title,category:x.d.r.category,rank:i+1,score:Math.round(x.score*1000)/1000,matched_fields:Object.keys(x.d.fieldTerms).filter(f=>x.matched.some(t=>x.d.fieldTerms[f].has(t))),review_status:x.d.a?"documentary_review":"pending_review",explanation:x.via?"Expansión Atlas: "+x.via.reason:"Coincidencias: "+x.matched.join(", "),via:x.via,capabilities:x.d.a?.capabilities||[],use_cases:x.d.a?.use_cases||x.d.r.use_cases||[],limitations:x.d.a?.limitations||[x.d.r.usage_notice],evidence_refs:x.d.source.map(s=>({url:s.url,blob_sha:s.blob_sha,kind:s.kind,reviewed_on:s.reviewed_on,scope:s.scope})),description:x.d.r.description}));
   const selectedIds=new Set(candidates.map(c=>c.resource_id));
   const relationships=edges.filter(e=>selectedIds.has(e.source_id)&&selectedIds.has(e.target_id)&&(!opts.relation||e.status===opts.relation));
   // Retrieval is not claim entailment. Generic words do not establish a claim.
   const supported=selected.some(x=>x.d.a&&x.matched.length>=Math.max(1,Math.ceil(base.length*.6)));
   const abstain=!supported;
-  return {schema_version:1,query,catalog_revision:catalog.source?.commit||null,index_revision:"oracle-lexical-v1",retrieval_method:"weighted_lexical_idf_with_curated_synonyms",applied_filters:{category:opts.category||null,review:opts.review||null,frontier:opts.frontier||null,expand:!!opts.expand,relation:opts.relation||null},indexed_count:N,matched_count:results.length,answer_status:abstain?"insufficient_documentary_match":"documentary_candidates_only",candidates,relationships,unknowns:unknown,limitations:["Recuperación léxica; no comprensión semántica ni verificación de afirmaciones.","La evidencia del autor no prueba funcionamiento, compatibilidad o veracidad de la pregunta.","No se genera una respuesta factual automática."],warnings:abstain?["No hay coincidencia documental suficiente para responder con evidencia. Los candidatos son pistas, no confirmaciones."]:["Las fuentes son documentación registrada; comprobar alcance y vigencia."]};
+  return {schema_version:1,query,catalog_revision:catalog.source?.content_sha256||catalog.source?.commit||null,index_revision:"oracle-lexical-v2",retrieval_method:"weighted_lexical_idf_with_curated_synonyms",applied_filters:{category:opts.category||null,review:opts.review||null,frontier:opts.frontier||null,expand:!!opts.expand,relation:opts.relation||null},indexed_count:N,matched_count:results.length,answer_status:abstain?"insufficient_documentary_match":"documentary_candidates_only",candidates,relationships,unknowns:unknown,limitations:["Recuperación léxica; no comprensión semántica ni verificación de afirmaciones.","La evidencia del autor no prueba funcionamiento, compatibilidad o veracidad de la pregunta.","No se genera una respuesta factual automática."],warnings:abstain?["No hay coincidencia documental suficiente para responder con evidencia. Los candidatos son pistas, no confirmaciones."]:["Las fuentes son documentación registrada; comprobar alcance y vigencia."]};
  }
  return {search,categories,taxonomy,indexed_count:N};
 }

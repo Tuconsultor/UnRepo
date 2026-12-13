@@ -15,11 +15,11 @@ function search(){
  $("oracle-unknown").textContent=r.unknowns.length?"Términos sin coincidencia directa: "+r.unknowns.join(", "):"";
  const cards=r.candidates.map(c=>{
   const card=el("article",undefined,"candidate");
-  card.append(el("p",c.rank+". "+(c.review_status==="documentary_review"?"Revisión documental":"Revisión pendiente"),"status"),el("h3",c.title),el("p",c.description),el("p",c.explanation,"muted"),el("p","Puntuación léxica: "+c.score+" · no es probabilidad de veracidad.","muted"),link(c.resource_id,"Recurso original ↗"));
+  card.append(el("p",c.rank+". "+(c.evidence_refs[0]?.kind==="indexed_publication"?"Referencia indirecta":c.review_status==="documentary_review"?"Revisión documental":"Revisión pendiente"),"status"),el("h3",c.title),el("p",c.description),el("p",c.explanation,"muted"),el("p","Puntuación léxica: "+c.score+" · no es probabilidad de veracidad.","muted"),el("p","Nivel "+c.level,"muted"),el("p",c.notice,"muted"),link(c.source_url,"Recurso original ↗"));
   const details=el("details");details.append(el("summary","Evidencia, capacidades y límites"));
   if(!c.evidence_refs.length)details.append(el("p","Sin fuentes primarias revisadas registradas. No atribuir capacidades verificadas.","notice"));
-  for(const p of c.evidence_refs){details.append(link(p.url,"Documento primario ↗"),el("p","Blob: "+p.blob_sha+" · revisión: "+p.reviewed_on),el("p",p.scope,"muted"))}
-  for(const [label,arr] of [["Capacidades",c.capabilities],["Aplicaciones",c.use_cases],["Limitaciones",c.limitations]])if(arr.length){details.append(el("h4",label));const list=el("ul");for(const v of arr)list.append(el("li",v));details.append(list)}
+  for(const p of c.evidence_refs){details.append(link(p.url,p.blob_sha?"Documento primario ↗":p.kind==="indexed_publication"?"Referencia indirecta ↗":"Página del editor ↗"),el("p",(p.blob_sha?"Blob: "+p.blob_sha+" · ":"")+"Revisión: "+p.reviewed_on),el("p",p.scope,"muted"))}
+  for(const [label,arr] of [["Capacidades",c.capabilities],["Aplicaciones",c.use_cases],["Limitaciones",c.limitations]])if(arr.some(v=>v!==c.description && v!==c.notice)){details.append(el("h4",label));const list=el("ul");for(const v of arr)if(v!==c.description && v!==c.notice)list.append(el("li",v));details.append(list)}
   card.append(details);return card
  });
  $("oracle-results").replaceChildren(...cards);if(!cards.length)$("oracle-results").append(el("p","No se encontraron candidatos con estos filtros."));

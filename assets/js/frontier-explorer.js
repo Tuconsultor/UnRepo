@@ -22,9 +22,9 @@
     if (!response.ok) throw new Error("HTTP "+response.status);
     return response.json();
   };
-  const statusLabel = x => x.review_status==="documentary_review"?"Revisión documental":"Pendiente de revisión";
+  const statusLabel = x => x.sources[0]?.kind==="indexed_publication"?"Referencia indirecta":x.review_status==="documentary_review"?"Revisión documental":"Pendiente de revisión";
   let rows=[], labels=new Map(), limit=24;
-  const filters = ["query","status","frontier","category"];
+  const filters = ["query","status","frontier","category","evidence","rights"];
   function list(parent, title, values) {
     if (!values?.length) return;
     parent.append(node("h3",title));
@@ -37,22 +37,37 @@
     article.append(node("span",statusLabel(k),"badge"+(k.review_status==="pending_review"?" pending":"")));
     for (const f of k.frontier) article.append(node("span",f.code+" · "+labels.get(f.code),"badge"));
     article.append(node("h3",r.title),node("p",r.description),node("p","Categoría: "+r.category+" · "+r.tags.join(", "),"muted"));
+    article.append(node("p","Nivel "+r.technical_level+" · "+(r.license||"Licencia sin confirmar"),"muted"));
+    const uses=k.use_cases.length?k.use_cases:r.use_cases;
+    if(uses?.length)article.append(node("p","Ejemplo · "+uses[0]));
+    if(r.usage_notice)article.append(node("p",r.usage_notice,"muted"));
     const details=node("details");
     details.append(node("summary","Evidencia, contexto y limitaciones"));
-    details.append(node("p",k.review_status==="documentary_review"?"Fuente primaria observada; afirmaciones del autor no reproducidas.":"Anotación documental pendiente. Se conserva la ficha v1 original.","muted"));
-    list(details,"Capacidades",k.capabilities.length?k.capabilities:r.capabilities);
-    list(details,"Casos de uso",k.use_cases.length?k.use_cases:r.use_cases);
-    list(details,"Requisitos",r.prerequisites);
-    if(r.license) details.append(node("p","Licencia registrada en v1: "+r.license));
-    if(r.usage_notice) details.append(node("p","Advertencia original: "+r.usage_notice));
-    if(r.limitations) details.append(node("p","Limitación original: "+r.limitations));
-    list(details,"Limitaciones documentales v2",k.limitations);
+    const shown=new Set([r.description,r.usage_notice,uses?.[0]]);
+    function unique(title,values){
+      const items=(values||[]).filter(x=>x&&!shown.has(x)&&shown.add(x));
+      list(details,title,items);
+    }
+    if(!k.sources.length)details.append(node("p","Falta una fuente suficiente para confirmar la descripción histórica.","muted"));
+    unique("Capacidades",k.capabilities.length?k.capabilities:r.capabilities);
+    unique("Otros usos",uses);
+    unique("Requisitos",r.prerequisites);
+    unique("Limitaciones",[r.limitations,...k.limitations,k.application_risk]);
+    unique("Acceso y mantenimiento",[k.access_context||r.access_model,k.maturity]);
     details.append(node("p","Contexto jurídico: "+(k.legal_context.length?"Consultar fuentes específicas abajo.":"No evaluado.")));
     for(const legal of k.legal_context){details.append(node("p",legal.jurisdiction+" · "+legal.norm+" · "+legal.as_of+" · "+legal.scope),safeLink(legal.source_url,"Fuente jurídica ↗"))}
-    details.append(node("p","Aceptación social: "+(k.social_acceptance??"No evaluada.")),node("p","Madurez: "+(k.maturity??"No evaluada.")),node("p","Acceso: "+(k.access_context??"No evaluado en v2.")),node("p","Riesgo de aplicación: "+(k.application_risk??"No evaluado.")));
+    if(k.social_acceptance)details.append(node("p","Aceptación social · "+k.social_acceptance));
     for(const f of k.frontier){details.append(node("h3",f.code+" · "+labels.get(f.code)),node("p",f.reason),safeLink(f.evidence_url,"Evidencia de la clasificación ↗"))}
-    if(k.sources.length){details.append(node("h3","Fuentes primarias consultadas"));for(const s of k.sources){details.append(safeLink(s.url,"Documento primario ↗"),node("p",s.reviewed_on+" · "+s.scope+" · Blob "+s.blob_sha,"muted"))}}
-    if(r.evidence_urls?.length){details.append(node("h3","Referencias registradas en v1"));for(const u of r.evidence_urls)details.append(safeLink(u,"Referencia original ↗"))}
+    if(k.sources.length){
+      details.append(node("h3","Fuentes consultadas"));
+      for(const s of k.sources){
+        const label=s.blob_sha?"Documento primario ↗":s.kind==="indexed_publication"?"Referencia indirecta ↗":"Página del editor ↗";
+        details.append(safeLink(s.url,label),node("p",s.reviewed_on+" · "+s.scope+(s.blob_sha?" · Blob "+s.blob_sha:""),"muted"));
+      }
+    }
+    for(const u of r.evidence_urls||[]){
+      if(u!==r.source_url&&!k.sources.some(s=>s.url===u))details.append(safeLink(u,"Referencia adicional ↗"));
+    }
     article.append(details,safeLink(r.source_url,"Consultar fuente original ↗"));
     return article;
   }
@@ -61,6 +76,8 @@
     const status=$("status").value,frontier=$("frontier").value,category=$("category").value;
     const found=rows.filter(r=>{
       const k=r.knowledge;
+      if($("rights").value==="pending"&&!/por verificar|sin confirmar|no verificad/i.test(r.license))return false;
+      if($("evidence").value!=="all"&&k.sources[0]?.kind!==$("evidence").value)return false;
       if(status!=="all"&&k.review_status!==status)return false;
       if(frontier==="none"&&k.frontier.length)return false;
       if(!["all","none"].includes(frontier)&&!k.frontier.some(f=>f.code===frontier))return false;
@@ -69,7 +86,7 @@
       return words.every(w=>hay.includes(w));
     });
     $("cards").replaceChildren(...found.slice(0,limit).map(card));
-    $("state").textContent=found.length?found.length+" resultados · mostrando "+Math.min(limit,found.length):"Sin coincidencias. Ajusta la búsqueda o los filtros.";
+    $("state").textContent=found.length?found.length+(found.length===1?" resultado":" resultados")+" · mostrando "+Math.min(limit,found.length):"Sin coincidencias. Ajusta la búsqueda o los filtros.";
     $("more").hidden=found.length<=limit;
     $("more").textContent="Mostrar más ("+Math.max(0,found.length-limit)+" restantes)";
   }

@@ -91,6 +91,9 @@ function renderFile(details,entry,index){
     renderFile(details,entry,index);
   });
   const notice=element("p","notice","⚠️ Interpretación no verificada de una muestra limitada; no constituye auditoría de seguridad.");
+  if(data.generated_at&&Date.now()-Date.parse(data.generated_at)>30*86400000){
+    details.append(element("p","notice","Informe histórico de hace más de 30 días. El estado actual del proyecto requiere otra comprobación."));
+  }
   details.append(notice);
   if(Array.isArray(data.review_notes)&&data.review_notes.length){
     details.append(section("Notas de revisión del informe",list(data.review_notes.slice(0,10))));
