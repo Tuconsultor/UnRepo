@@ -107,7 +107,10 @@ def main():
             fail(f"Nexus missing behavior or route: {text}")
     if "https://tuconsultor.github.io/UnRepo/assets/social/unrepo-icon-2026.png" not in index:
         fail("Social metadata URL does not match published icon asset")
-    if "banxian888.vip" in index.lower():
+    details_path = ROOT / "assets/js/catalog-details.js"
+    subprocess.run(["node", "--check", str(details_path)], check=True)
+    presentation = index + details_path.read_text(encoding="utf-8")
+    if "banxian888.vip" in presentation.lower():
         fail("Unverified high-risk domain is publicly indexed")
     urls = URL_PATTERN.findall(index)
     if len(urls) < 375:
@@ -141,9 +144,9 @@ def main():
     for category in ('sound:"Sonido y posproducción"', 'editing:"Montaje y edición"', 'delivery:"Exportación y emisión"'):
         if category not in index:
             fail(f"Missing audiovisual category: {category}")
-    if "ARCHIVADO / Sin mantenimiento" not in index or "ALFA / Inestable" not in index:
+    if "ARCHIVADO / Sin mantenimiento" not in presentation or "ALFA / Inestable" not in presentation:
         fail("Missing archived/alpha warning labels")
-    if "CC-BY-NC-4.0 (pesos)" not in index or "CC-BY-NC (modelos preentrenados)" not in index:
+    if "CC-BY-NC-4.0 (pesos)" not in presentation or "CC-BY-NC (modelos preentrenados)" not in presentation:
         fail("Missing noncommercial audio-model license warnings")
     if '<footer class="footer">' not in index or "<!--<a" in index:
         fail("Malformed footer reintroduced")

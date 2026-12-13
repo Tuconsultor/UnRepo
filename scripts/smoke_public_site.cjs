@@ -443,14 +443,14 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
       // Require exact public bytes before exercising the deployed feature.
       if (!PREVIEW_MODE) {
         await retry(async () => {
-          for (const rel of ["index.html","frontier.html","assets/js/frontier-explorer.js","EPISTEMIC-INDEPENDENCE.md","data/catalog.json","data/catalog.schema.json","data/knowledge-v2.json","data/knowledge-v2.schema.json"]) {
+          for (const rel of ["index.html","assets/js/catalog-details.js","frontier.html","assets/js/frontier-explorer.js","EPISTEMIC-INDEPENDENCE.md","data/catalog.json","data/catalog.schema.json","data/knowledge-v2.json","data/knowledge-v2.schema.json"]) {
             const response=await page.request.get(BASE+rel+"?frontier="+Date.now(),{timeout:30000});
             assert.equal(response.status(),200,"Missing published file: "+rel);
             assert.ok((await response.body()).equals(fs.readFileSync(rel)),"Public bytes differ: "+rel);
           }
         }, "Frontier production parity", 32, 15000);
         await page.goto(BASE+"?frontier="+Date.now(),{waitUntil:"domcontentloaded"});
-        console.log("PASS Frontier public parity: eight exact files");
+        console.log("PASS Frontier public parity: nine exact files");
       }
       {
         assert.ok(await page.locator('a[href="./frontier.html"]').count(),"Frontier entrypoint missing");
@@ -762,6 +762,20 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
       assert.equal(response.status(), 200, "Broken internal file: " + relative);
     }
     console.log("PASS internal pages and icon");
+    if(PREVIEW_MODE){
+      const limited=await browser.newPage({viewport:{width:390,height:844}});
+      await limited.route("**/assets/js/catalog-details.js**",route=>route.abort());
+      await limited.goto(BASE,{waitUntil:"domcontentloaded"});
+      assert.equal(await limited.locator("#catalog article").count(),24);
+      assert.ok(await limited.locator("#catalog .doc-example a").first().count());
+      assert.ok(!(await limited.locator("#catalog").textContent()).includes("undefined"));
+      await limited.locator("#search").fill("Google One Tools");
+      assert.ok((await limited.locator("#catalog .resource-caution").first().textContent()).includes("deshabilitó"));
+      await limited.locator("#search").fill("Cal.diy");
+      assert.equal(await limited.locator("#catalog a.external").first().getAttribute("href"),"https://github.com/calcom/cal.diy");
+      await limited.close();
+      console.log("PASS: catalog, notices and corrected destinations without deferred details");
+    }
     const noCachePage = await browser.newPage({viewport:{width:1280,height:800}});
     await noCachePage.route("**/data/github-metadata.json**", route => route.abort());
     await noCachePage.goto(BASE, {waitUntil:"domcontentloaded", timeout:30000});

@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - 'assets/js/catalog-details.js'
       - 'data/catalog.json'
       - 'data/catalog.schema.json'
       - 'data/knowledge-v2*.json'

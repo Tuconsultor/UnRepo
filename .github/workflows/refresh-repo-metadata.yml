@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - 'assets/js/catalog-details.js'
       - 'rea-roadmap.html'
       - 'intelligence.html'
       - 'data/intelligence/latest.json'
@@ -88,6 +89,7 @@ jobs:
           git worktree add --detach /tmp/unrepo-nexus-gh-pages FETCH_HEAD
           mkdir -p /tmp/unrepo-nexus-gh-pages/data /tmp/unrepo-nexus-gh-pages/assets/social /tmp/unrepo-nexus-gh-pages/assets/css /tmp/unrepo-nexus-gh-pages/assets/js
           cp index.html /tmp/unrepo-nexus-gh-pages/index.html
+          cp assets/js/catalog-details.js /tmp/unrepo-nexus-gh-pages/assets/js/catalog-details.js
           cp rea-roadmap.html /tmp/unrepo-nexus-gh-pages/rea-roadmap.html
           cp intelligence.html /tmp/unrepo-nexus-gh-pages/intelligence.html
           mkdir -p /tmp/unrepo-nexus-gh-pages/data/intelligence
@@ -118,7 +120,7 @@ jobs:
           cd /tmp/unrepo-nexus-gh-pages
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html rea-roadmap.html intelligence.html data/intelligence/latest.json resiliencia-agentes.html soporte-remoto-windows.html silicon-lab.html space-lab.html assets/social/unrepo-icon-2026.png assets/css/nexus-stage3.css data/github-metadata.json data/discovery-candidates.json frontier.html assets/js/frontier-explorer.js EPISTEMIC-INDEPENDENCE.md data/catalog.json data/catalog.schema.json data/knowledge-v2.json data/knowledge-v2.schema.json atlas.html assets/js/atlas-explorer.js data/atlas.json data/atlas.schema.json oraculo.html assets/js/oraculo-engine.js assets/js/oraculo-explorer.js data/oraculo-eval-v1.json
+          git add index.html assets/js/catalog-details.js rea-roadmap.html intelligence.html data/intelligence/latest.json resiliencia-agentes.html soporte-remoto-windows.html silicon-lab.html space-lab.html assets/social/unrepo-icon-2026.png assets/css/nexus-stage3.css data/github-metadata.json data/discovery-candidates.json frontier.html assets/js/frontier-explorer.js EPISTEMIC-INDEPENDENCE.md data/catalog.json data/catalog.schema.json data/knowledge-v2.json data/knowledge-v2.schema.json atlas.html assets/js/atlas-explorer.js data/atlas.json data/atlas.schema.json oraculo.html assets/js/oraculo-engine.js assets/js/oraculo-explorer.js data/oraculo-eval-v1.json
           if git diff --cached --quiet; then
             echo "No website changes to publish"
           else

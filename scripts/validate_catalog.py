@@ -102,6 +102,21 @@ def main() -> None:
         return dict(pairs)
     metadata = json.loads(html.partition("const RESOURCE_METADATA=")[2].partition(
         ";\nconst DEFAULT_METADATA=")[0], object_pairs_hook=unique)
+    details_path = ROOT / "assets/js/catalog-details.js"
+    payload = details_path.read_text(encoding="utf-8")
+    rev = hashlib.sha256(payload.encode()).hexdigest()[:12]
+    if f'<script defer src="./assets/js/catalog-details.js?v={rev}"></script>' not in html:
+        fail("Catalog details revision in index.html must match the first 12 hex digits of its SHA-256")
+    detail_map = json.loads(payload.removeprefix("const NEXUS_DETAILS=").strip().removesuffix(";"),
+                            object_pairs_hook=unique)
+    if set(detail_map) != set(metadata):
+        fail("Incomplete detailed records")
+    for rid, data in metadata.items():
+        if set(data) & set(detail_map[rid]) or not {"level", "license"}.issubset(data):
+            fail(f"Conflicting details or missing core fields: {rid}")
+        if data.get("showCaution") and not data.get("caution"):
+            fail(f"Critical warnings must load with the initial page: {rid}")
+        data.update(detail_map[rid])
     if set(metadata) != {r["id"] for r in actual}:
         fail("Individual metadata must cover the complete inventory")
     overlay = json.loads((ROOT / "data/knowledge-v2.json").read_text(encoding="utf-8"))
