@@ -96,6 +96,15 @@ def validate(root=ROOT):
         require(len(sources) == len(a["sources"]), f"duplicate source: {rid}")
         require(a["capabilities"] and a["use_cases"] and a["limitations"],
                 f"missing documentary context: {rid}")
+        for src in a["sources"]:
+            if src["kind"] == "primary_documentation":
+                require(re.fullmatch(r"https://github\.com/[^/]+/[^/]+/blob/[0-9a-f]{40}/.+", src["url"])
+                        and src["blob_sha"] is not None, f"missing Git revision or blob: {rid}")
+            else:
+                require(src["kind"] in {"publisher_page", "indexed_publication"}
+                        and src["blob_sha"] is None, f"invalid web citation: {rid}")
+        require((a["claims_status"] == "indirect_reference_only") ==
+                (a["sources"][0]["kind"] == "indexed_publication"), f"wrong evidence scope: {rid}")
         codes = set()
         for tag in a["frontier"]:
             require(tag["code"] not in codes and tag["evidence_url"] in sources,
@@ -110,7 +119,7 @@ def validate(root=ROOT):
                     f"invalid relationship: {rid}")
             require(rel["evidence_url"] in sources, f"unsupported relationship: {rid}")
         annotations[rid] = {k: v for k, v in a.items() if k != "resource_id"}
-    require(len(annotations) >= 15, "Genesis pilot coverage decreased")
+    require(len(annotations) >= 468, "Documentary coverage decreased")
     resolved = [{**r, "knowledge": annotations.get(r["id"], overlay["defaults"])}
                 for r in resources]
     require([{k: v for k, v in r.items() if k != "knowledge"} for r in resolved]
@@ -138,7 +147,7 @@ def main():
             print(json.dumps(result, ensure_ascii=False, indent=2))
         else:
             print(f"PASS: {result['resource_count']} original records preserved")
-            print(f"PASS: {result['documentary_review_count']} documentary pilots; "
+            print(f"PASS: {result['documentary_review_count']} documentary reviews; "
                   f"{result['pending_review_count']} pending review")
             print("PASS: eight Frontier dimensions, schema, provenance and references")
             print("NOTE: no external code executed; documentary evidence is not runtime validation")

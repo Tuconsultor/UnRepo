@@ -5,8 +5,13 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - 'assets/js/catalog-details.js'
       - 'data/catalog.json'
       - 'data/catalog.schema.json'
+      - 'data/knowledge-v2*.json'
+      - 'data/atlas*.json'
+      - 'scripts/validate_knowledge.py'
+      - 'scripts/validate_atlas.py'
       - 'scripts/validate_catalog.py'
       - 'scripts/validate_nexus.py'
       - '.github/workflows/catalog-integrity.yml'

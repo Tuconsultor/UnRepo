@@ -5,8 +5,16 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - 'atlas.html'
+      - 'frontier.html'
+      - 'oraculo.html'
+      - 'data/atlas*.json'
+      - 'data/catalog*.json'
+      - 'data/knowledge-v2*.json'
+      - 'assets/js/*.js'
       - 'rea-roadmap.html'
       - 'intelligence.html'
+      - 'data/intelligence/latest.json'
       - 'resiliencia-agentes.html'
       - 'soporte-remoto-windows.html'
       - 'assets/css/nexus-stage3.css'
@@ -22,8 +30,16 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - 'atlas.html'
+      - 'frontier.html'
+      - 'oraculo.html'
+      - 'data/atlas*.json'
+      - 'data/catalog*.json'
+      - 'data/knowledge-v2*.json'
+      - 'assets/js/*.js'
       - 'rea-roadmap.html'
       - 'intelligence.html'
+      - 'data/intelligence/latest.json'
       - 'resiliencia-agentes.html'
       - 'soporte-remoto-windows.html'
       - 'silicon-lab.html'

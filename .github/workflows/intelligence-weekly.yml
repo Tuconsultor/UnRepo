@@ -1,16 +1,47 @@
 name: Nexus Intelligence Weekly Review
 on:
   workflow_dispatch:
+    inputs:
+      generate_drafts:
+        description: "Also request five optional external AI drafts for existing repositories"
+        required: false
+        type: boolean
+        default: false
   schedule:
     - cron: '20 14 * * 1'
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 concurrency:
   group: nexus-weekly-review
   cancel-in-progress: false
 jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate catalog and identify outstanding reviews
+        run: |
+          python scripts/validate_catalog.py
+          python scripts/weekly_catalog_review.py
+          cat artifacts/catalog-review/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: weekly-existing-inventory
+          path: artifacts/catalog-review/
+          if-no-files-found: error
+          retention-days: 30
   propose:
+    needs: review
+    if: github.event_name == 'workflow_dispatch' && inputs.generate_drafts && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+      pull-requests: write
     runs-on: ubuntu-latest
     timeout-minutes: 35
     env:
@@ -57,4 +88,4 @@ jobs:
           fi
           git commit -m "Propose weekly AI repository reviews"
           git push origin "$branch"
-          gh pr create --base main --head "$branch" --title "Review weekly Nexus Intelligence candidates" --body "Automated AI drafts for human review. **Do not merge without reviewing generated claims.** Up to 5 repositories and up to 3 API calls per repository; no change to the live latest.json. Generated reports are not verified security findings."
+          gh pr create --draft --base main --head "$branch" --title "Review weekly Nexus Intelligence candidates" --body "Automated AI drafts for human review. **Do not merge without reviewing generated claims.** Up to 5 repositories and up to 3 API calls per repository; no change to the live latest.json. Generated reports are not verified security findings."

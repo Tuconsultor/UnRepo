@@ -211,7 +211,8 @@
             "pending_review",
             "verified",
             "stale",
-            "unavailable"
+            "unavailable",
+            "documentary_review"
           ]
         },
         "legacy_ui": {

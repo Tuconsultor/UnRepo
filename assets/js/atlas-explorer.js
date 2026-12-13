@@ -36,7 +36,7 @@
       if(e.status==="source_documented")card.append(node("p","Dirección documental: "+nodes.get(e.source_id).title+" → "+nodes.get(e.target_id).title+" · "+e.kind,"muted"));
       if(e.status==="hypothesis_not_tested")card.append(node("p","Fuentes de capacidades; no prueban la integración.","muted"));
       for(const p of e.evidence){card.append(sourceLink(p.url,"Fuente de "+nodes.get(p.resource_id).title+" ↗"),node("p","Blob: "+p.blob_sha,"muted"))}
-      if(n.kind==="resource")card.append(sourceLink(n.id,"Recurso original ↗"));
+      if(n.kind==="resource")card.append(sourceLink(n.destination,"Recurso original ↗"));
       const b=node("button","Explorar "+n.title,"btn");b.type="button";b.addEventListener("click",()=>choose(n.id,true));card.append(b);return card
     }));
     if(!links.length)$("atlas-links").append(node("p","No hay conexiones de este tipo. Prueba otro filtro.","muted"));
@@ -48,7 +48,7 @@
       if(catalog.schema_version!==1||knowledge.schema_version!==2||atlas.schema_version!==1||atlas.editorial_protocol!=="EIP-001"||catalog.resources.length!==catalog.resource_count)throw Error("Versiones de datos incompatibles");
       const anns=new Map(knowledge.annotations.map(a=>[a.resource_id,a]));
       if(anns.size!==knowledge.annotations.length)throw Error("Anotaciones duplicadas");
-      for(const r of catalog.resources){if(nodes.has(r.id))throw Error("ID duplicado");const a=anns.get(r.id);nodes.set(r.id,{id:r.id,title:r.title,category:r.category,kind:"resource",reviewed:!!a,search:norm([r.title,r.description,r.category,...r.tags,...(a?.capabilities||[])].join(" "))})}
+      for(const r of catalog.resources){if(nodes.has(r.id))throw Error("ID duplicado");const a=anns.get(r.id);nodes.set(r.id,{id:r.id,destination:r.source_url,title:r.title,category:r.category,kind:"resource",reviewed:!!a,search:norm([r.title,r.description,r.category,...r.tags,...(a?.capabilities||[])].join(" "))})}
       for(const id of anns.keys())if(!nodes.has(id))throw Error("Anotación huérfana");
       for(const category of [...new Set(catalog.resources.map(r=>r.category))].sort())nodes.set("category:"+category,{id:"category:"+category,title:category,category,kind:"category",search:norm(category)});
       const add=e=>{if(!nodes.has(e.source_id)||!nodes.has(e.target_id)||e.source_id===e.target_id)throw Error("Relación inválida");edges.push(e);for(const id of [e.source_id,e.target_id]){if(!adj.has(id))adj.set(id,[]);adj.get(id).push(e)}};

@@ -101,11 +101,14 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
         };
       });
       const shadow = JSON.parse(fs.readFileSync("data/catalog.json", "utf8"));
+      const lab = await page.request.get(BASE+"data/intelligence/latest.json");
+      assert.equal(lab.status(),200);
+      assert.deepEqual(await lab.json(),JSON.parse(fs.readFileSync("data/intelligence/latest.json","utf8")));
       assert.ok(Array.isArray(shadow.resources) && shadow.resources.length >= MIN_RESOURCES, "Versioned catalog missing or below baseline");
       assert.equal(shadow.resource_count, shadow.resources.length, "Versioned count mismatch");
       assert.equal(discovery.resources, shadow.resources.length, "Stage 1 modified the complete catalog");
       const actualInventory = await page.evaluate(() => resources.map(r => ({title:r.title, url:r.url, desc:r.desc, category:r.category, tag:r.tag})));
-      assert.deepEqual(actualInventory, shadow.resources.map(r => ({title:r.title,url:r.source_url,desc:r.description,category:r.category,tag:r.tags[0]})), "Browser catalog differs from versioned inventory");
+      assert.deepEqual(actualInventory, shadow.resources.map(r => ({title:r.title,url:r.id,desc:r.description,category:r.category,tag:r.tags[0]})), "Browser catalog differs from versioned inventory");
       assert.equal(discovery.guideCount, 5, "Guide and laboratory links were lost");
       assert.ok(discovery.searchTop < discovery.guideTop && discovery.guideTop < discovery.resultsTop,
         "Discovery-first visual ordering failed");
@@ -120,7 +123,10 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
           const val = (selector) => rendered.querySelector(selector)?.textContent || "";
           if (val("h3") !== item.title) failures.push(item.url + ": title");
           if (val(".resource-desc") !== (item.desc || "Recurso disponible en su sitio original.")) failures.push(item.url + ": description");
-          if (rendered.querySelector("a.external")?.getAttribute("href") !== item.url) failures.push(item.url + ": destination");
+          if (rendered.querySelector("a.external")?.getAttribute("href") !== (meta.destination || item.url)) failures.push(item.url + ": destination");
+          if (meta.estimated || !meta.example || !val(".doc-example").includes(meta.example)) failures.push(item.url + ": example");
+          if (!val(".doc-state").includes(meta.reviewed || "pendiente")) failures.push(item.url + ": review");
+          if (meta.document && rendered.querySelector(".doc-evidence")?.getAttribute("href") !== meta.document) failures.push(item.url + ": evidence");
           if (val(".resource-caution") !== "Precaución: " + meta.caution) failures.push(item.url + ": caution");
           if (!val(".card-type") || !val(".card-details-toggle").includes("precauciones")) failures.push(item.url + ": discoverability");
           if (rendered.querySelectorAll(".resource-facts-primary .fact").length !== 2) failures.push(item.url + ": primary facts");
@@ -134,6 +140,16 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
       assert.equal(integrity.total, shadow.resources.length, "Stage 2 catalog count changed");
       assert.deepEqual(integrity.failures, [], "Stage 2 card invariants failed: " + integrity.failuresCount);
       assert.equal(integrity.failuresCount, 0, "Stage 2 contains altered resource content");
+      for (const [query, count] of [["SatNOGS", 1], ["__ARGOS_NO_MATCH__", 0]]) {
+        await page.locator("#search").fill(query);
+        await page.waitForFunction(n => document.querySelectorAll("#catalog article").length === n, count);
+        const more = page.locator("#loadMore");
+        assert.ok(await more.isHidden() && await more.isDisabled(), "Pagination must end for " + query);
+        assert.ok(!(await more.textContent()).includes("-"), "Negative remaining count");
+      }
+      await page.locator("#search").fill("");
+      await page.waitForFunction(() => document.querySelectorAll("#catalog article").length >= 24);
+      assert.ok(await page.locator("#loadMore").isVisible());
       assert.ok(await page.locator("#catalog .card .card-details").count() >= 24, "Cards lack semantic disclosure");
       await page.locator("#catalog .card .card-details summary").first().click();
       assert.equal(await page.locator("#catalog .card .card-details").first().evaluate(el => el.open), true,
@@ -427,14 +443,14 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
       // Require exact public bytes before exercising the deployed feature.
       if (!PREVIEW_MODE) {
         await retry(async () => {
-          for (const rel of ["index.html","frontier.html","assets/js/frontier-explorer.js","EPISTEMIC-INDEPENDENCE.md","data/catalog.json","data/catalog.schema.json","data/knowledge-v2.json","data/knowledge-v2.schema.json"]) {
+          for (const rel of ["index.html","assets/js/catalog-details.js","frontier.html","assets/js/frontier-explorer.js","EPISTEMIC-INDEPENDENCE.md","data/catalog.json","data/catalog.schema.json","data/knowledge-v2.json","data/knowledge-v2.schema.json"]) {
             const response=await page.request.get(BASE+rel+"?frontier="+Date.now(),{timeout:30000});
             assert.equal(response.status(),200,"Missing published file: "+rel);
             assert.ok((await response.body()).equals(fs.readFileSync(rel)),"Public bytes differ: "+rel);
           }
         }, "Frontier production parity", 32, 15000);
         await page.goto(BASE+"?frontier="+Date.now(),{waitUntil:"domcontentloaded"});
-        console.log("PASS Frontier public parity: eight exact files");
+        console.log("PASS Frontier public parity: nine exact files");
       }
       {
         assert.ok(await page.locator('a[href="./frontier.html"]').count(),"Frontier entrypoint missing");
@@ -506,6 +522,18 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
           await frontierPage.locator("#query").fill("__NEXUS_FRONTIER_NO_MATCH__");
           assert.equal(await frontierPage.locator("#cards > article").count(),0);
           await frontierPage.locator("#reset").click();
+          if(PREVIEW_MODE){
+            await frontierPage.locator("#rights").selectOption("pending");
+            const rights=JSON.parse(fs.readFileSync("data/catalog.json","utf8")).resources.filter(r=>/por verificar|sin confirmar|no verificad/i.test(r.license));
+            assert.ok((await frontierPage.locator("#state").textContent()).startsWith(rights.length+" "));
+            await frontierPage.locator("#reset").click();
+            for(const kind of ["primary_documentation","publisher_page","indexed_publication"]){
+              await frontierPage.locator("#evidence").selectOption(kind);
+              const count=overlay.annotations.filter(x=>x.sources[0]?.kind===kind).length;
+              assert.ok((await frontierPage.locator("#state").textContent()).startsWith(count+" "));
+            }
+            await frontierPage.locator("#reset").click();
+          }
           await frontierPage.locator("#status").selectOption("pending_review");
           assert.ok((await frontierPage.locator("#state").textContent()).includes(String(expected-overlay.annotations.length)));
           for(const width of [320,390,768,1440]){
@@ -734,6 +762,20 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
       assert.equal(response.status(), 200, "Broken internal file: " + relative);
     }
     console.log("PASS internal pages and icon");
+    if(PREVIEW_MODE){
+      const limited=await browser.newPage({viewport:{width:390,height:844}});
+      await limited.route("**/assets/js/catalog-details.js**",route=>route.abort());
+      await limited.goto(BASE,{waitUntil:"domcontentloaded"});
+      assert.equal(await limited.locator("#catalog article").count(),24);
+      assert.ok(await limited.locator("#catalog .doc-example a").first().count());
+      assert.ok(!(await limited.locator("#catalog").textContent()).includes("undefined"));
+      await limited.locator("#search").fill("Google One Tools");
+      assert.ok((await limited.locator("#catalog .resource-caution").first().textContent()).includes("deshabilitó"));
+      await limited.locator("#search").fill("Cal.diy");
+      assert.equal(await limited.locator("#catalog a.external").first().getAttribute("href"),"https://github.com/calcom/cal.diy");
+      await limited.close();
+      console.log("PASS: catalog, notices and corrected destinations without deferred details");
+    }
     const noCachePage = await browser.newPage({viewport:{width:1280,height:800}});
     await noCachePage.route("**/data/github-metadata.json**", route => route.abort());
     await noCachePage.goto(BASE, {waitUntil:"domcontentloaded", timeout:30000});
