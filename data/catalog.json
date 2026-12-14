@@ -6,7 +6,7 @@
     "commit": "dd1fa23b3f558a36b5ab6b0ba680a7089214b9a3",
     "file": "index.html",
     "data_array": "resourcesData",
-    "content_sha256": "4bd727e2a48b25191e31637670dc8eef04bfcab89d4aaf9f847177364720760d"
+    "content_sha256": "3e9588c3eae77a199fb1e810378008fd2004d8f93d4e5bc689fb890133a9a7e7"
   },
   "resource_count": 470,
   "field_policy": "El commit identifica el inventario de partida. El ID estable conserva favoritos. source_url es el destino vigente de la ficha. La revisión documental registra el alcance de las fuentes, sin acreditar ejecución.",
@@ -8598,8 +8598,8 @@
       "evidence_urls": [
         "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/"
       ],
-      "limitations": "Contrasta los requisitos, la fecha y la edición con el tema que vas a estudiar.",
-      "usage_notice": "Contrasta los requisitos, la fecha y la edición con el tema que vas a estudiar.",
+      "limitations": "Antes de delegar una decisión sensible, define quién revisa el resultado y qué sucede si el agente se equivoca. Las funciones disponibles varían según la versión.",
+      "usage_notice": "Antes de delegar una decisión sensible, define quién revisa el resultado y qué sucede si el agente se equivoca. Las funciones disponibles varían según la versión.",
       "related_resource_ids": [],
       "verification_status": "documentary_review",
       "legacy_ui": {
@@ -9190,8 +9190,8 @@
         "https://evilcharts.com",
         "https://github.com/legions-developer/evilcharts/blob/4c2dd7c9bae780703244265c9a4b509d40c055ad/LICENSE"
       ],
-      "limitations": "Verifica los derechos del material y las condiciones de almacenamiento antes de subir archivos de clientes.",
-      "usage_notice": "Verifica los derechos del material y las condiciones de almacenamiento antes de subir archivos de clientes.",
+      "limitations": "Una gráfica puede ocultar diferencias si la escala está recortada. Revisa los ejes, muestra las unidades y evita publicar datos identificables de clientes.",
+      "usage_notice": "Una gráfica puede ocultar diferencias si la escala está recortada. Revisa los ejes, muestra las unidades y evita publicar datos identificables de clientes.",
       "related_resource_ids": [],
       "verification_status": "documentary_review",
       "legacy_ui": {
@@ -9238,8 +9238,8 @@
         "https://boardui.com",
         "https://www.boardui.com/license"
       ],
-      "limitations": "Verifica los derechos del material y las condiciones de almacenamiento antes de subir archivos de clientes.",
-      "usage_notice": "Verifica los derechos del material y las condiciones de almacenamiento antes de subir archivos de clientes.",
+      "limitations": "Comprueba en qué estado de la interfaz se solicita una confirmación. Un botón dibujado en un prototipo todavía requiere una acción implementada y probada.",
+      "usage_notice": "Comprueba en qué estado de la interfaz se solicita una confirmación. Un botón dibujado en un prototipo todavía requiere una acción implementada y probada.",
       "related_resource_ids": [],
       "verification_status": "documentary_review",
       "legacy_ui": {
@@ -9887,8 +9887,8 @@
         "https://cleanup.pictures",
         "https://cleanup.pictures/"
       ],
-      "limitations": "Verifica los derechos del material y las condiciones de almacenamiento antes de subir archivos de clientes.",
-      "usage_notice": "Verifica los derechos del material y las condiciones de almacenamiento antes de subir archivos de clientes.",
+      "limitations": "El editor puede reconstruir detalles que nunca estuvieron en la foto. Conserva el original y señala el retoque si la imagen sirve como registro.",
+      "usage_notice": "El editor puede reconstruir detalles que nunca estuvieron en la foto. Conserva el original y señala el retoque si la imagen sirve como registro.",
       "related_resource_ids": [],
       "verification_status": "documentary_review",
       "legacy_ui": {
@@ -10172,8 +10172,8 @@
       "evidence_urls": [
         "https://github.com/chiphuyen/dmls-book/blob/b9d1d085d121ec582ae2a41807b8b446d62492df/README.md"
       ],
-      "limitations": "Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo.",
-      "usage_notice": "Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo.",
+      "limitations": "Los costos y tiempos de respuesta de un ejemplo dependen de la carga y del equipo. Antes de extrapolarlos, mide un caso representativo de tu proyecto.",
+      "usage_notice": "Los costos y tiempos de respuesta de un ejemplo dependen de la carga y del equipo. Antes de extrapolarlos, mide un caso representativo de tu proyecto.",
       "related_resource_ids": [],
       "verification_status": "documentary_review",
       "legacy_ui": {
@@ -10649,8 +10649,8 @@
         "https://bundlephobia.com",
         "https://github.com/pastelsky/bundlephobia/blob/c2d713f444f4570551ecf12a40cecc2652eadaa4/LICENSE"
       ],
-      "limitations": "Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo.",
-      "usage_notice": "Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo.",
+      "limitations": "El tamaño estimado de un paquete puede diferir del aumento real en tu aplicación. Compara dos compilaciones equivalentes, con la dependencia y sin ella.",
+      "usage_notice": "El tamaño estimado de un paquete puede diferir del aumento real en tu aplicación. Compara dos compilaciones equivalentes, con la dependencia y sin ella.",
       "related_resource_ids": [],
       "verification_status": "documentary_review",
       "legacy_ui": {
@@ -10695,8 +10695,8 @@
         "https://roadmap.sh",
         "https://roadmap.sh/terms"
       ],
-      "limitations": "Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo.",
-      "usage_notice": "Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo.",
+      "limitations": "Una ruta sugiere un orden de estudio. Contrasta sus etapas con las tareas del puesto o proyecto que te interesa antes de invertir tiempo en cada tema.",
+      "usage_notice": "Una ruta sugiere un orden de estudio. Contrasta sus etapas con las tareas del puesto o proyecto que te interesa antes de invertir tiempo en cada tema.",
       "related_resource_ids": [],
       "verification_status": "documentary_review",
       "legacy_ui": {
@@ -10779,8 +10779,8 @@
       "evidence_urls": [
         "https://academy.openai.com"
       ],
-      "limitations": "Contrasta los requisitos, la fecha y la edición con el tema que vas a estudiar.",
-      "usage_notice": "Contrasta los requisitos, la fecha y la edición con el tema que vas a estudiar.",
+      "limitations": "Verifica el idioma, la zona horaria y la disponibilidad de una grabación en la convocatoria. Evita prometer acceso posterior si el organizador aún no lo confirma.",
+      "usage_notice": "Verifica el idioma, la zona horaria y la disponibilidad de una grabación en la convocatoria. Evita prometer acceso posterior si el organizador aún no lo confirma.",
       "related_resource_ids": [],
       "verification_status": "documentary_review",
       "legacy_ui": {
@@ -11320,8 +11320,8 @@
         "https://learnxinyminutes.com",
         "https://github.com/adambard/learnxinyminutes-docs/blob/78548dd09e4e5e9bd9ee235e3d59b43dfeccea05/LICENSE.txt"
       ],
-      "limitations": "Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo.",
-      "usage_notice": "Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo.",
+      "limitations": "Un ejemplo breve puede omitir diferencias de versión, tipos o manejo de errores. Comprueba su significado en el manual del lenguaje antes de enseñarlo.",
+      "usage_notice": "Un ejemplo breve puede omitir diferencias de versión, tipos o manejo de errores. Comprueba su significado en el manual del lenguaje antes de enseñarlo.",
       "related_resource_ids": [],
       "verification_status": "documentary_review",
       "legacy_ui": {
@@ -11615,8 +11615,8 @@
         "https://docs.nvidia.com/openshell/latest",
         "https://docs.nvidia.com/openshell/resources/license"
       ],
-      "limitations": "Limita la consulta al contexto defensivo y a sistemas propios o expresamente autorizados. Los resultados requieren validación humana.",
-      "usage_notice": "Limita la consulta al contexto defensivo y a sistemas propios o expresamente autorizados. Los resultados requieren validación humana.",
+      "limitations": "Trabaja en un entorno propio con datos de prueba. Verifica qué recursos puede usar el agente y conserva una revisión humana para las acciones sensibles.",
+      "usage_notice": "Trabaja en un entorno propio con datos de prueba. Verifica qué recursos puede usar el agente y conserva una revisión humana para las acciones sensibles.",
       "related_resource_ids": [],
       "verification_status": "documentary_review",
       "legacy_ui": {
@@ -11787,8 +11787,8 @@
         "https://github.com/lycheeverse/lychee/blob/44cac3edd825bac0503f336efb54c4512a540097/LICENSE-APACHE",
         "https://github.com/lycheeverse/lychee/blob/44cac3edd825bac0503f336efb54c4512a540097/LICENSE-MIT"
       ],
-      "limitations": "Limita la consulta al contexto defensivo y a sistemas propios o expresamente autorizados. Los resultados requieren validación humana.",
-      "usage_notice": "Limita la consulta al contexto defensivo y a sistemas propios o expresamente autorizados. Los resultados requieren validación humana.",
+      "limitations": "Una demora, una restricción de acceso o un límite de consultas pueden parecer un enlace roto. Comprueba el destino manualmente antes de eliminarlo de tu documentación.",
+      "usage_notice": "Una demora, una restricción de acceso o un límite de consultas pueden parecer un enlace roto. Comprueba el destino manualmente antes de eliminarlo de tu documentación.",
       "related_resource_ids": [],
       "verification_status": "documentary_review",
       "legacy_ui": {
@@ -13070,8 +13070,8 @@
         "https://ts.sdk.modelcontextprotocol.io/v2/",
         "https://github.com/modelcontextprotocol/typescript-sdk/blob/afbf9de8303246c7af7a60fa5baa5c85fe6e20db/LICENSE"
       ],
-      "limitations": "Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo.",
-      "usage_notice": "Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo.",
+      "limitations": "Los ejemplos de una versión del SDK pueden ser incompatibles con otra. Verifica qué versión usa el servidor de prueba y qué interfaces ofrece el paquete instalado.",
+      "usage_notice": "Los ejemplos de una versión del SDK pueden ser incompatibles con otra. Verifica qué versión usa el servidor de prueba y qué interfaces ofrece el paquete instalado.",
       "related_resource_ids": [],
       "verification_status": "documentary_review",
       "legacy_ui": {
@@ -13428,8 +13428,8 @@
       "evidence_urls": [
         "https://github.com/whaleyxbt/patchright-enhanced/blob/3f89dce74b9fc69799843f8ac676971e9d9b9746/readme.md"
       ],
-      "limitations": "Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo.",
-      "usage_notice": "Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo.",
+      "limitations": "Limita las pruebas a páginas propias con datos ficticios. Comprueba las versiones del navegador y del proyecto antes de atribuir un fallo a la interfaz.",
+      "usage_notice": "Limita las pruebas a páginas propias con datos ficticios. Comprueba las versiones del navegador y del proyecto antes de atribuir un fallo a la interfaz.",
       "related_resource_ids": [],
       "verification_status": "documentary_review",
       "legacy_ui": {
@@ -14046,8 +14046,8 @@
       "evidence_urls": [
         "https://www.anthropic.com/engineering/building-effective-agents"
       ],
-      "limitations": "Contrasta los requisitos, la fecha y la edición con el tema que vas a estudiar.",
-      "usage_notice": "Contrasta los requisitos, la fecha y la edición con el tema que vas a estudiar.",
+      "limitations": "Un flujo más autónomo también puede aumentar el tiempo y el costo por tarea. Compara ambos diseños con los mismos ejemplos y registra los errores.",
+      "usage_notice": "Un flujo más autónomo también puede aumentar el tiempo y el costo por tarea. Compara ambos diseños con los mismos ejemplos y registra los errores.",
       "related_resource_ids": [],
       "verification_status": "documentary_review",
       "legacy_ui": {
@@ -14090,8 +14090,8 @@
         "https://code.claude.com/docs/en/best-practices",
         "https://code.claude.com/docs/en/legal-and-compliance"
       ],
-      "limitations": "Contrasta los requisitos, la fecha y la edición con el tema que vas a estudiar.",
-      "usage_notice": "Contrasta los requisitos, la fecha y la edición con el tema que vas a estudiar.",
+      "limitations": "Antes de aceptar un cambio, revisa los archivos modificados y ejecuta las pruebas del proyecto. Excluye credenciales y datos de clientes del contexto compartido.",
+      "usage_notice": "Antes de aceptar un cambio, revisa los archivos modificados y ejecuta las pruebas del proyecto. Excluye credenciales y datos de clientes del contexto compartido.",
       "related_resource_ids": [],
       "verification_status": "documentary_review",
       "legacy_ui": {
@@ -14565,8 +14565,8 @@
         "https://github.com/tldraw/tldraw/blob/4ef85f2787670b6eaaf5e4f94786dac1bac9bd93/README.md",
         "https://tldraw.dev/community/license"
       ],
-      "limitations": "Verifica los derechos del material y las condiciones de almacenamiento antes de subir archivos de clientes.",
-      "usage_notice": "Verifica los derechos del material y las condiciones de almacenamiento antes de subir archivos de clientes.",
+      "limitations": "Quien recibe el enlace podría tener permiso de edición. Prueba el acceso en modo de lectura y elimina datos privados del lienzo antes de enviarlo.",
+      "usage_notice": "Quien recibe el enlace podría tener permiso de edición. Prueba el acceso en modo de lectura y elimina datos privados del lienzo antes de enviarlo.",
       "related_resource_ids": [],
       "verification_status": "documentary_review",
       "legacy_ui": {
@@ -14611,8 +14611,8 @@
         "https://github.com/excalidraw/excalidraw/blob/a0351b808cc3c41286da8f0f0cc5e746dc7cccca/README.md",
         "https://github.com/excalidraw/excalidraw/blob/3eeb6026bc7f25884491fbadc1941aaffe0ed104/LICENSE"
       ],
-      "limitations": "Verifica los derechos del material y las condiciones de almacenamiento antes de subir archivos de clientes.",
-      "usage_notice": "Verifica los derechos del material y las condiciones de almacenamiento antes de subir archivos de clientes.",
+      "limitations": "Al exportar revisa si el archivo incluye datos editables de la escena. Evita compartir notas internas, nombres de clientes o detalles privados de infraestructura.",
+      "usage_notice": "Al exportar revisa si el archivo incluye datos editables de la escena. Evita compartir notas internas, nombres de clientes o detalles privados de infraestructura.",
       "related_resource_ids": [],
       "verification_status": "documentary_review",
       "legacy_ui": {

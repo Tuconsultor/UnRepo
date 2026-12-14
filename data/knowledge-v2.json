@@ -9419,13 +9419,13 @@
         "Decidir qué tareas de un proceso requieren intervención humana al diseñar un agente."
       ],
       "limitations": [
-        "Contrasta los requisitos, la fecha y la edición con el tema que vas a estudiar."
+        "Antes de delegar una decisión sensible, define quién revisa el resultado y qué sucede si el agente se equivoca. Las funciones disponibles varían según la versión."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Contrasta los requisitos, la fecha y la edición con el tema que vas a estudiar.",
+      "application_risk": "Antes de delegar una decisión sensible, define quién revisa el resultado y qué sucede si el agente se equivoca. Las funciones disponibles varían según la versión.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/"
@@ -9898,13 +9898,13 @@
         "Integrar una gráfica interactiva en React y comprobar si los valores también pueden leerse como tabla."
       ],
       "limitations": [
-        "Verifica los derechos del material y las condiciones de almacenamiento antes de subir archivos de clientes."
+        "Una gráfica puede ocultar diferencias si la escala está recortada. Revisa los ejes, muestra las unidades y evita publicar datos identificables de clientes."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Verifica los derechos del material y las condiciones de almacenamiento antes de subir archivos de clientes.",
+      "application_risk": "Una gráfica puede ocultar diferencias si la escala está recortada. Revisa los ejes, muestra las unidades y evita publicar datos identificables de clientes.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://evilcharts.com"
@@ -9929,13 +9929,13 @@
         "Prototipar una interfaz que muestre qué paso realiza un asistente y dónde puede detenerse."
       ],
       "limitations": [
-        "Verifica los derechos del material y las condiciones de almacenamiento antes de subir archivos de clientes."
+        "Comprueba en qué estado de la interfaz se solicita una confirmación. Un botón dibujado en un prototipo todavía requiere una acción implementada y probada."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Verifica los derechos del material y las condiciones de almacenamiento antes de subir archivos de clientes.",
+      "application_risk": "Comprueba en qué estado de la interfaz se solicita una confirmación. Un botón dibujado en un prototipo todavía requiere una acción implementada y probada.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://boardui.com"
@@ -10363,13 +10363,13 @@
         "Retirar una mancha de una fotografía propia conservando la versión original."
       ],
       "limitations": [
-        "Verifica los derechos del material y las condiciones de almacenamiento antes de subir archivos de clientes."
+        "El editor puede reconstruir detalles que nunca estuvieron en la foto. Conserva el original y señala el retoque si la imagen sirve como registro."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Verifica los derechos del material y las condiciones de almacenamiento antes de subir archivos de clientes.",
+      "application_risk": "El editor puede reconstruir detalles que nunca estuvieron en la foto. Conserva el original y señala el retoque si la imagen sirve como registro.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://cleanup.pictures"
@@ -10580,13 +10580,13 @@
         "Identificar los compromisos entre calidad, costo y latencia al diseñar un servicio de aprendizaje automático."
       ],
       "limitations": [
-        "Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo."
+        "Los costos y tiempos de respuesta de un ejemplo dependen de la carga y del equipo. Antes de extrapolarlos, mide un caso representativo de tu proyecto."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Repositorio público consultado en GitHub. Revisa requisitos de ejecución y posibles servicios de pago.",
       "maturity": null,
-      "application_risk": "Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo.",
+      "application_risk": "Los costos y tiempos de respuesta de un ejemplo dependen de la carga y del equipo. Antes de extrapolarlos, mide un caso representativo de tu proyecto.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://github.com/chiphuyen/dmls-book"
@@ -10952,13 +10952,13 @@
         "Estimar cuánto aumentaría el tamaño de una aplicación web al incluir una dependencia."
       ],
       "limitations": [
-        "Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo."
+        "El tamaño estimado de un paquete puede diferir del aumento real en tu aplicación. Compara dos compilaciones equivalentes, con la dependencia y sin ella."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo.",
+      "application_risk": "El tamaño estimado de un paquete puede diferir del aumento real en tu aplicación. Compara dos compilaciones equivalentes, con la dependencia y sin ella.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://bundlephobia.com"
@@ -10983,13 +10983,13 @@
         "Localizar las competencias básicas y avanzadas de una especialidad de desarrollo."
       ],
       "limitations": [
-        "Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo."
+        "Una ruta sugiere un orden de estudio. Contrasta sus etapas con las tareas del puesto o proyecto que te interesa antes de invertir tiempo en cada tema."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo.",
+      "application_risk": "Una ruta sugiere un orden de estudio. Contrasta sus etapas con las tareas del puesto o proyecto que te interesa antes de invertir tiempo en cada tema.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://roadmap.sh"
@@ -11045,13 +11045,13 @@
         "Elegir materiales introductorios sobre IA para un equipo con distintos niveles de experiencia."
       ],
       "limitations": [
-        "Contrasta los requisitos, la fecha y la edición con el tema que vas a estudiar."
+        "Verifica el idioma, la zona horaria y la disponibilidad de una grabación en la convocatoria. Evita prometer acceso posterior si el organizador aún no lo confirma."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Contrasta los requisitos, la fecha y la edición con el tema que vas a estudiar.",
+      "application_risk": "Verifica el idioma, la zona horaria y la disponibilidad de una grabación en la convocatoria. Evita prometer acceso posterior si el organizador aún no lo confirma.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://academy.openai.com"
@@ -11455,13 +11455,13 @@
         "Comparar la sintaxis de una misma estructura de datos en dos lenguajes."
       ],
       "limitations": [
-        "Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo."
+        "Un ejemplo breve puede omitir diferencias de versión, tipos o manejo de errores. Comprueba su significado en el manual del lenguaje antes de enseñarlo."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo.",
+      "application_risk": "Un ejemplo breve puede omitir diferencias de versión, tipos o manejo de errores. Comprueba su significado en el manual del lenguaje antes de enseñarlo.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://learnxinyminutes.com"
@@ -11672,13 +11672,13 @@
         "Diseñar límites de acceso a archivos y recursos de cómputo para un asistente local."
       ],
       "limitations": [
-        "Limita la consulta al contexto defensivo y a sistemas propios o expresamente autorizados. Los resultados requieren validación humana."
+        "Trabaja en un entorno propio con datos de prueba. Verifica qué recursos puede usar el agente y conserva una revisión humana para las acciones sensibles."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Limita la consulta al contexto defensivo y a sistemas propios o expresamente autorizados. Los resultados requieren validación humana.",
+      "application_risk": "Trabaja en un entorno propio con datos de prueba. Verifica qué recursos puede usar el agente y conserva una revisión humana para las acciones sensibles.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://docs.nvidia.com/openshell/latest"
@@ -11796,13 +11796,13 @@
         "Detectar enlaces desactualizados en la documentación de un proyecto antes de publicarla."
       ],
       "limitations": [
-        "Limita la consulta al contexto defensivo y a sistemas propios o expresamente autorizados. Los resultados requieren validación humana."
+        "Una demora, una restricción de acceso o un límite de consultas pueden parecer un enlace roto. Comprueba el destino manualmente antes de eliminarlo de tu documentación."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Limita la consulta al contexto defensivo y a sistemas propios o expresamente autorizados. Los resultados requieren validación humana.",
+      "application_risk": "Una demora, una restricción de acceso o un límite de consultas pueden parecer un enlace roto. Comprueba el destino manualmente antes de eliminarlo de tu documentación.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://lychee.cli.rs/"
@@ -12788,13 +12788,13 @@
         "Diseñar un cliente TypeScript que consulte herramientas de un servidor de prueba compatible."
       ],
       "limitations": [
-        "Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo."
+        "Los ejemplos de una versión del SDK pueden ser incompatibles con otra. Verifica qué versión usa el servidor de prueba y qué interfaces ofrece el paquete instalado."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo.",
+      "application_risk": "Los ejemplos de una versión del SDK pueden ser incompatibles con otra. Verifica qué versión usa el servidor de prueba y qué interfaces ofrece el paquete instalado.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://ts.sdk.modelcontextprotocol.io/v2/"
@@ -13067,13 +13067,13 @@
         "Comparar los límites y permisos de las automatizaciones de navegador en un entorno de pruebas propio."
       ],
       "limitations": [
-        "Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo."
+        "Limita las pruebas a páginas propias con datos ficticios. Comprueba las versiones del navegador y del proyecto antes de atribuir un fallo a la interfaz."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Repositorio público consultado en GitHub. Revisa requisitos de ejecución y posibles servicios de pago.",
       "maturity": null,
-      "application_risk": "Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo.",
+      "application_risk": "Limita las pruebas a páginas propias con datos ficticios. Comprueba las versiones del navegador y del proyecto antes de atribuir un fallo a la interfaz.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://github.com/whaleyxbt/patchright-enhanced"
@@ -13532,13 +13532,13 @@
         "Contrastar un flujo con pasos predefinidos y uno donde el agente decide la secuencia."
       ],
       "limitations": [
-        "Contrasta los requisitos, la fecha y la edición con el tema que vas a estudiar."
+        "Un flujo más autónomo también puede aumentar el tiempo y el costo por tarea. Compara ambos diseños con los mismos ejemplos y registra los errores."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Contrasta los requisitos, la fecha y la edición con el tema que vas a estudiar.",
+      "application_risk": "Un flujo más autónomo también puede aumentar el tiempo y el costo por tarea. Compara ambos diseños con los mismos ejemplos y registra los errores.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://www.anthropic.com/engineering/building-effective-agents"
@@ -13563,13 +13563,13 @@
         "Definir cuánto contexto y qué pruebas requiere una tarea de programación asistida."
       ],
       "limitations": [
-        "Contrasta los requisitos, la fecha y la edición con el tema que vas a estudiar."
+        "Antes de aceptar un cambio, revisa los archivos modificados y ejecuta las pruebas del proyecto. Excluye credenciales y datos de clientes del contexto compartido."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Contrasta los requisitos, la fecha y la edición con el tema que vas a estudiar.",
+      "application_risk": "Antes de aceptar un cambio, revisa los archivos modificados y ejecuta las pruebas del proyecto. Excluye credenciales y datos de clientes del contexto compartido.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://code.claude.com/docs/en/best-practices"
@@ -13918,13 +13918,13 @@
         "Bosquejar con un equipo las etapas de un proceso en una pizarra digital."
       ],
       "limitations": [
-        "Verifica los derechos del material y las condiciones de almacenamiento antes de subir archivos de clientes."
+        "Quien recibe el enlace podría tener permiso de edición. Prueba el acceso en modo de lectura y elimina datos privados del lienzo antes de enviarlo."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Verifica los derechos del material y las condiciones de almacenamiento antes de subir archivos de clientes.",
+      "application_risk": "Quien recibe el enlace podría tener permiso de edición. Prueba el acceso en modo de lectura y elimina datos privados del lienzo antes de enviarlo.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://tldraw.com"
@@ -13949,13 +13949,13 @@
         "Dibujar una arquitectura sencilla y exportarla como imagen para una explicación."
       ],
       "limitations": [
-        "Verifica los derechos del material y las condiciones de almacenamiento antes de subir archivos de clientes."
+        "Al exportar revisa si el archivo incluye datos editables de la escena. Evita compartir notas internas, nombres de clientes o detalles privados de infraestructura."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Verifica los derechos del material y las condiciones de almacenamiento antes de subir archivos de clientes.",
+      "application_risk": "Al exportar revisa si el archivo incluye datos editables de la escena. Evita compartir notas internas, nombres de clientes o detalles privados de infraestructura.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://excalidraw.com"

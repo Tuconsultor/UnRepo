@@ -128,6 +128,7 @@ def main() -> None:
     canonical_urls: set[str] = set()
     known_ids = {row["url"] for row in expected}
     guidance: set[str] = set()
+    notices: set[str] = set()
     for index, (old, new) in enumerate(zip(expected, actual), start=1):
         if not isinstance(new, dict) or set(new) - {"sharing"} != RESOURCE_REQUIRED:
             fail(f"Record {index} has missing or unexpected schema v1 fields")
@@ -177,6 +178,9 @@ def main() -> None:
             if (len(share["credit"].strip()) < 2 or len(share["guidance"].strip()) < 40
                     or share["guidance"] in guidance):
                 fail(f"Record {index} needs attribution and individual guidance")
+            if new["usage_notice"] in notices:
+                fail(f"Record {index} repeats a generic caution in the sharing collection")
+            notices.add(new["usage_notice"])
             guidance.add(share["guidance"])
         license_url = meta.get("licenseURL")
         if license_url and (not canonical(license_url).startswith("https://") or
