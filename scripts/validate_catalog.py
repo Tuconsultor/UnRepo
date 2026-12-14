@@ -6,6 +6,7 @@ This is an integrity check, not a claim that external resources work.
 """
 from __future__ import annotations
 
+from datetime import date
 import hashlib
 import json
 import pathlib
@@ -126,8 +127,9 @@ def main() -> None:
     ids: set[str] = set()
     canonical_urls: set[str] = set()
     known_ids = {row["url"] for row in expected}
+    guidance: set[str] = set()
     for index, (old, new) in enumerate(zip(expected, actual), start=1):
-        if not isinstance(new, dict) or set(new) != RESOURCE_REQUIRED:
+        if not isinstance(new, dict) or set(new) - {"sharing"} != RESOURCE_REQUIRED:
             fail(f"Record {index} has missing or unexpected schema v1 fields")
         for target, original in (
             ("id", "url"),
@@ -150,6 +152,32 @@ def main() -> None:
                 or new["use_cases"][:1] != [meta["example"]] or not meta["caution"].strip()
                 or meta["license"] != new["license"] or meta["caution"] != new["usage_notice"]):
             fail(f"Record {index} has inconsistent presentation data")
+        share = new.get("sharing")
+        if share != meta.get("sharing"):
+            fail(f"Record {index} changed attribution between views")
+        unresolved = re.search(r"por verificar|sin confirmar|no verificad", new["license"], re.I)
+        if unresolved and not share:
+            fail(f"Record {index} has untracked rights questions")
+        if share is not None:
+            if not isinstance(share, dict) or set(share) != {
+                "credit", "guidance", "rights_status", "rights_sources", "checked_on"
+            }:
+                fail(f"Record {index} has invalid sharing metadata")
+            links = share["rights_sources"]
+            status = share["rights_status"]
+            if (status not in {"documented", "partial", "pending"}
+                    or not isinstance(links, list) or len(set(links)) != len(links)
+                    or (status == "pending") != bool(unresolved)
+                    or (status != "pending") != bool(links)
+                    or (links and links[0] != meta.get("licenseURL"))
+                    or any(not canonical(x).startswith("https://") or
+                           x not in new["evidence_urls"] for x in links)):
+                fail(f"Record {index} has inconsistent reuse evidence")
+            date.fromisoformat(share["checked_on"])
+            if (len(share["credit"].strip()) < 2 or len(share["guidance"].strip()) < 40
+                    or share["guidance"] in guidance):
+                fail(f"Record {index} needs attribution and individual guidance")
+            guidance.add(share["guidance"])
         license_url = meta.get("licenseURL")
         if license_url and (not canonical(license_url).startswith("https://") or
                             license_url not in new["evidence_urls"]):
@@ -183,6 +211,9 @@ def main() -> None:
             fail(f"Duplicate stable ID: {new['id']}")
         canonical_urls.add(url_key)
         ids.add(new["id"])
+    if len(guidance) < 110:
+        fail("Missing editorial sharing notes")
+    print(f"PASS: {len(guidance)} individual sharing notes with consistent rights evidence")
     if len(expected) < 375:
         fail(f"Baseline inventory fell below 375: {len(expected)}")
     print(f"PASS: {len(actual)} shadow resources match the embedded catalog exactly")

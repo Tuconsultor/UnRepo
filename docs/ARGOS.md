@@ -2,7 +2,40 @@
 
 Corte del 13 de diciembre de 2026. La base de comparación es `dd1fa23b` en [main](https://github.com/Tuconsultor/UnRepo/tree/dd1fa23b3f558a36b5ab6b0ba680a7089214b9a3). Los resultados corresponden a la propuesta de cambio. La publicación tiene su propia comprobación.
 
-## Cobertura y criterio
+## Depuración de las 110 fichas con reservas
+
+El lote reúne las 107 fichas que tenían permisos sin confirmar, las 23 que dependían de referencias indirectas y las dos cuyo contenido no se pudo verificar. Veintidós fichas figuraban en más de un grupo. Se retienen las 470 entradas en su orden original. No se incorporaron candidatos.
+
+| Fuente principal | Antes de depurar | Después |
+|---|---:|---:|
+| Documento versionado | 351 | 352 |
+| Página del responsable o editor | 94 | 107 |
+| Referencia indirecta | 23 | 9 |
+| Contenido pendiente | 2 | 2 |
+
+Se recuperó evidencia directa para Kitploit, Understanding Deep Learning, NASA Images, AWS Skill Builder, MCP Registry, Submarine Cable Map, MarineTraffic, Windy, Lightning Maps, WebXash, ILOVEYOU, el manual de CCDCOE, pwn.college y Microcorruption. Una publicación del responsable puede acreditar la existencia de un proyecto sin demostrar que su servicio siga operativo. Cada anotación explica el alcance.
+
+| Condiciones de uso en el lote | Fichas | Lectura |
+|---|---:|---|
+| Documentadas | 27 | Hay condiciones para el uso citado. Pueden ser restrictivas. |
+| Parciales | 24 | Hay una declaración o fuente, con elementos aún por verificar. |
+| Por confirmar | 59 | No se localizó una base suficiente para atribuir permisos de reutilización. |
+
+Tres de las 27 ya contaban con referencias de condiciones en el corte anterior. En las otras 360 fichas del catálogo se mantienen los avisos previos. La copia de una ficha incluye una explicación de UnRepo y un enlace local a las fuentes. Para reproducir una obra externa hace falta revisar las condiciones del material concreto.
+
+### Consulta y continuidad
+
+En la portada, abre los detalles de la tarjeta. **Copiar ficha** reúne el resumen, ejemplo, procedencia, advertencias y enlace. **Enlace a la ficha** abre una sola tarjeta en Frontier, con evidencia desplegada. Los enlaces dependen del identificador estable de favoritos. Una clave desconocida o ambigua nunca dirige al visitante a otro sitio.
+
+En Frontier, el filtro de condiciones separa los tres grupos de la tabla y permite consultar las 110 fichas juntas. El informe semanal mantiene en seguimiento las 59 sin evidencia suficiente y las 24 con alcance parcial. Los pendientes de contraste documental se superponen con esas cifras.
+
+- **Sin revisión suficiente**. Google One Tools requiere una fuente autorizada sobre el contenido deshabilitado. En la colección de Soxoj falta acceder al directorio y contrastar sus entradas.
+- **Solo con evidencia indirecta**. Tiktokio, OpenFilm, DeepLearning.AI, The Simpsons Hit & Run WASM, Agents en Kaggle, la charla introductoria de Karpathy, WASM Arcade, Collapse OS y el aviso ST04-014 de CISA. Una portada, un título o un reproductor por sí solos son insuficientes para confirmar el contenido.
+- **Control de cambios**. Los campos de `sharing` registran crédito, orientación concreta, alcance, fuentes de condiciones y fecha de consulta. La validación comprueba su equivalencia entre vistas y la integridad de identificadores y enlaces. Las pruebas de navegador comprueban el enlace individual, la copia manual y con portapapeles, los filtros y el regreso al catálogo.
+
+## Corte anterior a la depuración
+
+### Cobertura y criterio
 
 | Indicador | Antes | Propuesta |
 |---|---:|---:|

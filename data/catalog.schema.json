@@ -228,6 +228,47 @@
               "type": "string"
             }
           }
+        },
+        "sharing": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "credit",
+            "guidance",
+            "rights_status",
+            "rights_sources",
+            "checked_on"
+          ],
+          "properties": {
+            "credit": {
+              "type": "string",
+              "minLength": 2
+            },
+            "guidance": {
+              "type": "string",
+              "minLength": 40
+            },
+            "rights_status": {
+              "enum": [
+                "pending",
+                "partial",
+                "documented"
+              ]
+            },
+            "rights_sources": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              }
+            },
+            "checked_on": {
+              "type": "string",
+              "format": "date"
+            }
+          }
         }
       }
     }
