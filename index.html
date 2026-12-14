@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://tuconsultor.github.io/UnRepo/assets/social/unrepo-icon-2026.png">
 <meta name="twitter:image:alt" content="Icono de UnRepo Nexus: libro tecnológico abierto y lupa, enmarcados por un arco romano y laureles.">
 <script defer src="./assets/js/catalog-reference.js"></script>
-<script defer src="./assets/js/catalog-details.js?v=5bef092c7e1c"></script>
+<script defer src="./assets/js/catalog-details.js?v=6144a5bc87e2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=optional" rel="stylesheet" media="print" onload="this.media='all'">
@@ -622,7 +622,7 @@ const resourcesData = [
             { title: "AI Agents for Beginners", desc: "Curso de Microsoft que introduce los componentes de un agente de IA con lecciones y ejemplos de programación.", url: "https://github.com/microsoft/ai-agents-for-beginners", category: "dev", icon: "fa-github", tag: "Repo" },
             { title: "Hugging Face Learn", desc: "Portal de aprendizaje de Hugging Face con cursos sobre modelos de lenguaje, agentes y otras aplicaciones de aprendizaje automático.", url: "https://huggingface.co/learn", category: "learn", icon: "fa-face-smiling-hands", tag: "Comunidad" },
             { title: "Microsoft Learn", desc: "Catálogo de formación de Microsoft con módulos y rutas organizados por producto, objetivo y perfil profesional.", url: "https://learn.microsoft.com/en-us/training/", category: "learn", icon: "fa-microsoft", tag: "Big Tech" },
-            { title: "DeepLearning.AI", desc: "Portal de formación en aprendizaje automático e inteligencia artificial. Su catálogo permite orientar la elección de un curso según el tema y el nivel de partida.", url: "https://deeplearning.ai", category: "learn", icon: "fa-graduation-cap", tag: "Academia" },
+            { title: "DeepLearning.AI", desc: "DeepLearning.AI ofrece formación en aprendizaje automático e inteligencia artificial. Su comunidad organiza preguntas por curso y distingue los cursos breves de los programas más extensos.", url: "https://deeplearning.ai", category: "learn", icon: "fa-graduation-cap", tag: "Academia" },
             { title: "Coding Interview University", desc: "Plan de estudio organizado por temas de ciencias de la computación para preparar entrevistas de programación y repasar algoritmos.", url: "https://github.com/jwasham/coding-interview-university", category: "learn", icon: "fa-bookmark", tag: "Learning & References" },
             { title: "Project Based Learning", desc: "Colección de tutoriales agrupados por lenguaje que enseñan programación mediante la construcción de aplicaciones concretas.", url: "https://github.com/practical-tutorials/project-based-learning", category: "learn", icon: "fa-bookmark", tag: "Learning & References" },
             { title: "You Don't Know JS", desc: "Serie de libros sobre el funcionamiento de JavaScript. Profundiza en el ámbito de las variables, los tipos y la ejecución del lenguaje.", url: "https://github.com/getify/You-Dont-Know-JS", category: "learn", icon: "fa-bookmark", tag: "Learning & References" },
@@ -681,7 +681,7 @@ const resourcesData = [
             { title: "Open Library", desc: "Catálogo bibliográfico colaborativo de obras, autores y ediciones. Algunas fichas enlazan ejemplares digitalizados o servicios de préstamo.", url: "https://openlibrary.org", category: "explore", icon: "fa-book-open-reader", tag: "Libros" },
             { title: "NASA Images", desc: "Buscador de fotografías, audio y video de la NASA. Las fichas permiten identificar misiones, fechas y créditos del material.", url: "https://images.nasa.gov", category: "explore", icon: "fa-rocket", tag: "Espacio" },
             { title: "Google AI Agents Whitepaper", desc: "Referencia al documento Agents alojado en Kaggle. El resumen indexado presenta el papel de los modelos y las herramientas en un agente de IA.", url: "https://www.kaggle.com/whitepaper-agents", category: "learn", icon: "fa-file-pdf", tag: "Paper" },
-            { title: "Intro a LLM (Andrej Karpathy)", desc: "Conferencia introductoria atribuida a Andrej Karpathy sobre modelos de lenguaje. El título y el reproductor están visibles en YouTube. Falta contrastar el contenido completo.", url: "https://youtube.com/watch?v=zjkBMFhNzNc", category: "learn", icon: "fa-youtube", tag: "Video" },
+            { title: "Intro a LLM (Andrej Karpathy)", desc: "Andrej Karpathy presenta esta conferencia sobre modelos de lenguaje en su selección de videos para público general. Es una introducción para situar el tema antes de pasar a sus clases técnicas.", url: "https://youtube.com/watch?v=zjkBMFhNzNc", category: "learn", icon: "fa-youtube", tag: "Video" },
             { title: "AWS Skill Builder", desc: "Plataforma de capacitación técnica de AWS con cursos y ejercicios sobre servicios de nube, datos y aprendizaje automático.", url: "https://skillbuilder.aws", category: "learn", icon: "fa-aws", tag: "Big Tech" },
             { title: "IBM SkillsBuild", desc: "Programa de formación de IBM con rutas sobre competencias digitales, inteligencia artificial y habilidades de trabajo.", url: "https://skillsbuild.org", category: "learn", icon: "fa-laptop-code", tag: "Big Tech" },
             { title: "NVIDIA Developer — CUDA Toolkit", desc: "Página de CUDA Toolkit de NVIDIA con herramientas y documentación para desarrollar aplicaciones que aprovechan el procesamiento paralelo de las GPU.", url: "https://developer.nvidia.com/cuda", category: "learn", icon: "fa-microchip", tag: "Big Tech" },
@@ -1127,7 +1127,7 @@ const RESOURCE_METADATA={
 "https://github.com/microsoft/ai-agents-for-beginners":{"level":"Intermedio","license":"MIT"},
 "https://huggingface.co/learn":{"level":"Intermedio","license":"Términos de Hugging Face · consultar cada curso"},
 "https://learn.microsoft.com/en-us/training/":{"level":"Inicial","license":"Condiciones de Microsoft Learn"},
-"https://deeplearning.ai":{"showCaution":true,"level":"Inicial","caution":"El temario se identificó en el índice de búsqueda. Falta comprobar el acceso a las unidades y el costo de cada modalidad.","license":"Permisos de materiales educativos por verificar"},
+"https://deeplearning.ai":{"showCaution":true,"level":"Inicial","caution":"El catálogo del proveedor y el de Coursera pueden variar. Comprueba en la plataforma elegida qué unidades requieren inscripción, pago o conocimientos previos.","license":"Coursera · uso personal y no comercial salvo autorización"},
 "https://github.com/jwasham/coding-interview-university":{"level":"Intermedio","license":"CC-BY-SA-4.0"},
 "https://github.com/practical-tutorials/project-based-learning":{"level":"Intermedio","license":"MIT"},
 "https://github.com/getify/You-Dont-Know-JS":{"level":"Intermedio","license":"CC BY-NC-ND 4.0"},
@@ -1185,7 +1185,7 @@ const RESOURCE_METADATA={
 "https://openlibrary.org":{"level":"Inicial","license":"Condiciones de los datos del catálogo · revisar cada obra"},
 "https://images.nasa.gov":{"level":"Inicial","license":"Guía de medios de NASA · revisar créditos y marcas"},
 "https://www.kaggle.com/whitepaper-agents":{"showCaution":true,"level":"Intermedio","caution":"Kaggle mostró el título, sin texto suficiente para verificar el documento completo, su edición o los permisos de copia.","license":"Permisos de materiales educativos por verificar"},
-"https://youtube.com/watch?v=zjkBMFhNzNc":{"destination":"https://www.youtube.com/watch?v=zjkBMFhNj_g","showCaution":true,"level":"Inicial","caution":"La página del video confirma el título. El contenido de la charla se mantiene como referencia indirecta hasta revisar la grabación o una transcripción.","license":"Condiciones de YouTube · permiso del video pendiente"},
+"https://youtube.com/watch?v=zjkBMFhNzNc":{"destination":"https://www.youtube.com/watch?v=zjkBMFhNj_g","showCaution":true,"level":"Inicial","caution":"Se confirmó la autoría y el enlace de la conferencia. Para atribuir una afirmación concreta revisa el minuto correspondiente o la transcripción.","license":"Condiciones de YouTube · permiso del video pendiente"},
 "https://skillbuilder.aws":{"level":"Inicial","license":"Condiciones de formación de AWS"},
 "https://skillsbuild.org":{"level":"Inicial","license":"Condiciones para estudiantes y docentes"},
 "https://developer.nvidia.com/cuda":{"level":"Avanzado","license":"Términos de acceso de NVIDIA Developer"},
@@ -1266,7 +1266,7 @@ const RESOURCE_METADATA={
 "https://marinetraffic.com":{"showCaution":true,"level":"Inicial","caution":"Si un buque deja de aparecer, revisa la hora y la cobertura antes de interpretar el dato. Una posición ausente no prueba que el buque se haya detenido.","license":"Permisos de los datos y archivos por verificar"},
 "https://windy.com":{"level":"Inicial","license":"Condiciones según servicio de Windy"},
 "https://lightningmaps.org":{"showCaution":true,"level":"Inicial","caution":"La red puede omitir descargas o mostrarlas con retraso. Para decisiones de seguridad consulta las alertas oficiales de tu localidad.","license":"Permisos de los datos y archivos por verificar"},
-"https://archive.org":{"level":"Inicial","license":"Permisos de los datos y archivos por verificar"},
+"https://archive.org":{"level":"Inicial","license":"Información por obra · Internet Archive no garantiza los derechos"},
 "https://ourworldindata.org":{"level":"Inicial","license":"Comprobar atribución y condiciones del proveedor de datos"},
 "https://radiooooo.com":{"level":"Inicial","license":"Condiciones del servicio · música con derechos propios"},
 "https://penpot.app":{"level":"Intermedio","license":"Términos del servicio Penpot"},
@@ -1371,9 +1371,9 @@ const RESOURCE_METADATA={
 "https://hoseinhadipour.com/course-cryptanalysis/":{"level":"Avanzado","license":"Permisos de materiales educativos por verificar"},
 "https://github.com/rui314/chibicc":{"level":"Avanzado","license":"MIT"},
 "https://64k-scene.github.io/resources.html":{"level":"Intermedio","license":"Apache-2.0 del sitio · obras externas por separado"},
-"https://toool.us/education/":{"level":"Inicial","license":"Permisos de materiales educativos por verificar"},
+"https://toool.us/education/":{"level":"Inicial","license":"TOOOL se reserva los derechos sobre su página educativa"},
 "https://tasvideos.org/ES/WelcomeToTASVideos":{"level":"Inicial","license":"La guía en español cita CC BY 2.0 para películas y condiciones adicionales","caution":"El acceso directo a la ruta inglesa fue irregular. La guía en español sí pudo consultarse. Revisa las condiciones de cada película antes de publicarla.","showCaution":true},
-"https://softwarefoundations.cis.upenn.edu/":{"level":"Avanzado","license":"Permisos de materiales educativos por verificar"}
+"https://softwarefoundations.cis.upenn.edu/":{"level":"Avanzado","license":"Logical Foundations · se pide no publicar soluciones"}
 };
 const DEFAULT_METADATA={level:"Por evaluar",license:"Por verificar",caution:"Nivel orientativo por categoría; verifica requisitos, licencia, privacidad, costos y permisos en la fuente oficial."};
 const LEVEL_GUIDANCE={space:"Avanzado",silicon:"Avanzado",osint:"Intermedio",sound:"Intermedio",editing:"Intermedio",delivery:"Intermedio",agentskills:"Intermedio",training:"Avanzado",speech:"Intermedio",media:"Inicial",knowledge:"Intermedio",sources:"Intermedio",finance:"Avanzado",marketing:"Intermedio",breakthroughs:"Intermedio",ai:"Intermedio",dev:"Intermedio",security:"Avanzado",learn:"Inicial",design:"Inicial",explore:"Inicial",games:"Inicial",evals:"Avanzado"};

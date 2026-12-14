@@ -9526,8 +9526,22 @@
     {
       "review_status": "documentary_review",
       "existence": "source_observed",
-      "claims_status": "indirect_reference_only",
+      "claims_status": "author_documented_not_reproduced",
       "sources": [
+        {
+          "url": "https://community.deeplearning.ai/",
+          "blob_sha": null,
+          "kind": "publisher_page",
+          "reviewed_on": "2026-12-13",
+          "scope": "El espacio de DeepLearning.AI identifica cursos completos y breves y los foros de consulta de cada uno."
+        },
+        {
+          "url": "https://www.coursera.org/partners/deeplearning-ai",
+          "blob_sha": null,
+          "kind": "publisher_page",
+          "reviewed_on": "2026-12-13",
+          "scope": "El perfil de DeepLearning.AI en Coursera describe la oferta de cursos que se presenta en esa plataforma."
+        },
         {
           "url": "https://www.deeplearning.ai/courses/",
           "blob_sha": null,
@@ -9537,19 +9551,19 @@
         }
       ],
       "capabilities": [
-        "Portal de formación en aprendizaje automático e inteligencia artificial. Su catálogo permite orientar la elección de un curso según el tema y el nivel de partida."
+        "DeepLearning.AI ofrece formación en aprendizaje automático e inteligencia artificial. Su comunidad organiza preguntas por curso y distingue los cursos breves de los programas más extensos."
       ],
       "use_cases": [
         "Distinguir un curso introductorio de IA de una especialización que requiere programación."
       ],
       "limitations": [
-        "El temario se identificó en el índice de búsqueda. Falta comprobar el acceso a las unidades y el costo de cada modalidad."
+        "El catálogo del proveedor y el de Coursera pueden variar. Comprueba en la plataforma elegida qué unidades requieren inscripción, pago o conocimientos previos."
       ],
       "legal_context": [],
       "social_acceptance": null,
-      "access_context": "El temario se identificó en el índice de búsqueda. Falta comprobar el acceso a las unidades y el costo de cada modalidad.",
+      "access_context": "El catálogo del proveedor y el de Coursera pueden variar. Comprueba en la plataforma elegida qué unidades requieren inscripción, pago o conocimientos previos.",
       "maturity": null,
-      "application_risk": "El temario se identificó en el índice de búsqueda. Falta comprobar el acceso a las unidades y el costo de cada modalidad.",
+      "application_risk": "El catálogo del proveedor y el de Coursera pueden variar. Comprueba en la plataforma elegida qué unidades requieren inscripción, pago o conocimientos previos.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://deeplearning.ai"
@@ -11293,30 +11307,37 @@
     {
       "review_status": "documentary_review",
       "existence": "source_observed",
-      "claims_status": "indirect_reference_only",
+      "claims_status": "author_documented_not_reproduced",
       "sources": [
+        {
+          "url": "https://karpathy.ai/",
+          "blob_sha": null,
+          "kind": "publisher_page",
+          "reviewed_on": "2026-12-13",
+          "scope": "Karpathy incluye la conferencia entre sus videos para público general. El enlace del autor conduce a la grabación con identificador zjkBMFhNj_g."
+        },
         {
           "url": "https://www.youtube.com/watch?v=zjkBMFhNj_g",
           "blob_sha": null,
-          "kind": "indexed_publication",
+          "kind": "publisher_page",
           "reviewed_on": "2026-12-13",
-          "scope": "La página confirma el título y el reproductor. El resumen del contenido procede de información indexada."
+          "scope": "Se verificaron el título y el reproductor de YouTube enlazados por el autor. La revisión no abarcó la grabación completa."
         }
       ],
       "capabilities": [
-        "Conferencia introductoria atribuida a Andrej Karpathy sobre modelos de lenguaje. El título y el reproductor están visibles en YouTube. Falta contrastar el contenido completo."
+        "Andrej Karpathy presenta esta conferencia sobre modelos de lenguaje en su selección de videos para público general. Es una introducción para situar el tema antes de pasar a sus clases técnicas."
       ],
       "use_cases": [
-        "Identificar qué significan entrenamiento e inferencia a partir de una conferencia introductoria."
+        "Elegir entre la conferencia introductoria y la ruta técnica según la experiencia de la audiencia."
       ],
       "limitations": [
-        "La página del video confirma el título. El contenido de la charla se mantiene como referencia indirecta hasta revisar la grabación o una transcripción."
+        "Se confirmó la autoría y el enlace de la conferencia. Para atribuir una afirmación concreta revisa el minuto correspondiente o la transcripción."
       ],
       "legal_context": [],
       "social_acceptance": null,
-      "access_context": "La página del video confirma el título. El contenido de la charla se mantiene como referencia indirecta hasta revisar la grabación o una transcripción.",
+      "access_context": "Se confirmó la autoría y el enlace de la conferencia. Para atribuir una afirmación concreta revisa el minuto correspondiente o la transcripción.",
       "maturity": null,
-      "application_risk": "La página del video confirma el título. El contenido de la charla se mantiene como referencia indirecta hasta revisar la grabación o una transcripción.",
+      "application_risk": "Se confirmó la autoría y el enlace de la conferencia. Para atribuir una afirmación concreta revisa el minuto correspondiente o la transcripción.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://youtube.com/watch?v=zjkBMFhNzNc"
