@@ -23,7 +23,30 @@
     return response.json();
   };
   const statusLabel = x => x.sources[0]?.kind==="indexed_publication"?"Referencia indirecta":x.review_status==="documentary_review"?"Revisión documental":"Pendiente de revisión";
-  let rows=[], labels=new Map(), limit=24;
+  let rows=[], labels=new Map(), limit=24, selected=null;
+  const canShare=typeof NexusReference!=="undefined";
+  function clearFilters(){
+    for(const id of filters)$(id).value=id==="query"?"":"all";
+    limit=24;
+  }
+  function leaveCard(){
+    if(selected===null)return;
+    selected=null;
+    history.replaceState(history.state,"",location.pathname+location.search);
+  }
+  function readLink(){
+    if(!location.hash.startsWith("#ficha=")&&!selected)return;
+    clearFilters();
+    const code=location.hash.slice(7);
+    selected=null;
+    if(location.hash.startsWith("#ficha=")){
+      const hits=canShare&&/^[0-9a-f]{8}$/.test(code)?rows.filter(r=>NexusReference.key(r.id)===code):[];
+      selected=hits.length===1?hits[0]:false;
+    }
+    render();
+    $("results").focus({preventScroll:true});
+    $("results").scrollIntoView({block:"start"});
+  }
   const filters = ["query","status","frontier","category","evidence","rights"];
   function list(parent, title, values) {
     if (!values?.length) return;
@@ -42,6 +65,7 @@
     if(uses?.length)article.append(node("p","Ejemplo · "+uses[0]));
     if(r.usage_notice)article.append(node("p",r.usage_notice,"muted"));
     const details=node("details");
+    if(selected)details.open=true;
     details.append(node("summary","Evidencia, contexto y limitaciones"));
     const shown=new Set([r.description,r.usage_notice,uses?.[0]]);
     function unique(title,values){
@@ -65,28 +89,48 @@
         details.append(safeLink(s.url,label),node("p",s.reviewed_on+" · "+s.scope+(s.blob_sha?" · Blob "+s.blob_sha:""),"muted"));
       }
     }
+    const terms=r.sharing?.rights_sources||[];
+    if(terms.length){
+      const links=node("div",undefined,"rights-links");
+      links.append(node("h3","Condiciones de uso"));
+      terms.forEach((url,i)=>links.append(safeLink(url,"Consultar condiciones"+(terms.length>1?" "+(i+1):"")+" ↗")));
+      details.append(links);
+    }
     for(const u of r.evidence_urls||[]){
+      if(terms.includes(u))continue;
       if(u!==r.source_url&&!k.sources.some(s=>s.url===u))details.append(safeLink(u,"Referencia adicional ↗"));
     }
+    if(canShare)NexusReference.append(article,{
+      id:r.id,title:r.title,description:r.description,example:r.use_cases[0],sharing:r.sharing,
+      document:k.sources[0]?.url,reviewed:k.sources[0]?.reviewed_on,evidenceKind:k.sources[0]?.kind,
+      caution:r.usage_notice,license:r.license
+    });
     article.append(details,safeLink(r.source_url,"Consultar fuente original ↗"));
     return article;
   }
   function render(){
     const words=norm($("query").value.trim()).split(/\s+/).filter(Boolean);
     const status=$("status").value,frontier=$("frontier").value,category=$("category").value;
-    const found=rows.filter(r=>{
+    const rights=$("rights").value;
+    const found=selected===false?[]:selected?[selected]:rows.filter(r=>{
       const k=r.knowledge;
-      if($("rights").value==="pending"&&!/por verificar|sin confirmar|no verificad/i.test(r.license))return false;
+      if(rights==="reviewed"&&!r.sharing)return false;
+      if(rights!=="reviewed"&&rights!=="all"&&rights!==r.sharing?.rights_status)return false;
       if($("evidence").value!=="all"&&k.sources[0]?.kind!==$("evidence").value)return false;
       if(status!=="all"&&k.review_status!==status)return false;
       if(frontier==="none"&&k.frontier.length)return false;
       if(!["all","none"].includes(frontier)&&!k.frontier.some(f=>f.code===frontier))return false;
       if(category!=="all"&&r.category!==category)return false;
-      const hay=norm([r.title,r.description,r.category,...r.tags,...(r.capabilities||[]),...(r.use_cases||[]),...k.capabilities,...k.use_cases,...k.limitations,...k.frontier.map(f=>f.code+" "+labels.get(f.code)+" "+f.reason)].join(" "));
+      const hay=norm([r.title,r.description,r.category,r.license,r.sharing?.credit,r.sharing?.guidance,...r.tags,...(r.capabilities||[]),...(r.use_cases||[]),...k.capabilities,...k.use_cases,...k.limitations,...k.frontier.map(f=>f.code+" "+labels.get(f.code)+" "+f.reason)].join(" "));
       return words.every(w=>hay.includes(w));
     });
     $("cards").replaceChildren(...found.slice(0,limit).map(card));
     $("state").textContent=found.length?found.length+(found.length===1?" resultado":" resultados")+" · mostrando "+Math.min(limit,found.length):"Sin coincidencias. Ajusta la búsqueda o los filtros.";
+    $("cards").classList.toggle("focused",Boolean(selected));
+    $("back-to-list").hidden=selected===null;
+    $("results").textContent=selected?"Ficha de UnRepo":"Resultados";
+    if(selected)$("state").textContent=selected.title;
+    if(selected===false)$("state").textContent="No se encontró la ficha. Puedes volver al catálogo y buscar por título.";
     $("more").hidden=found.length<=limit;
     $("more").textContent="Mostrar más ("+Math.max(0,found.length-limit)+" restantes)";
   }
@@ -107,10 +151,13 @@
         const block=node("div");block.append(node("strong",t.code+" · "+t.label),node("small",t.criterion));$("taxonomy").append(block);
       }
       for(const c of [...new Set(rows.map(r=>r.category))].sort()){const opt=node("option",c);opt.value=c;$("category").append(opt)}
-      for(const id of filters)$(id).addEventListener(id==="query"?"input":"change",()=>{limit=24;render()});
-      $("reset").addEventListener("click",()=>{for(const id of filters)$(id).value=id==="query"?"":"all";limit=24;render();$("query").focus()});
+      for(const id of filters)$(id).addEventListener(id==="query"?"input":"change",()=>{leaveCard();limit=24;render()});
+      for(const id of ["reset","back-to-list"])$(id).addEventListener("click",()=>{
+        leaveCard();clearFilters();render();$("query").focus();
+      });
+      window.addEventListener("hashchange",readLink);
       $("more").addEventListener("click",()=>{limit+=24;render()});
-      render();
+      if(location.hash.startsWith("#ficha="))readLink();else render();
     }catch(_){
       $("state").textContent="No se pudo cargar o validar el catálogo. Intenta recargar; el directorio original sigue disponible.";
       for(const id of [...filters,"reset"])$(id).disabled=true;

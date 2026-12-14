@@ -1463,20 +1463,20 @@
         }
       ],
       "capabilities": [
-        "Colección histórica de habilidades de Codex"
+        "Archivo histórico de habilidades para Codex. Los responsables señalan que el proyecto quedó obsoleto y remiten al catálogo de complementos de OpenAI."
       ],
       "use_cases": [
         "Reconocer proyectos que dependen de una colección histórica y comprobar si existe mantenimiento vigente.",
         "Preservar documentación de formatos anteriores"
       ],
       "limitations": [
-        "El README declara el repositorio obsoleto y remite a OpenAI Plugins."
+        "La documentación es histórica. Revisa la alternativa que indica el propio equipo antes de elegir una integración."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Repositorio público consultado en GitHub. Revisa requisitos de ejecución y posibles servicios de pago.",
       "maturity": "sin mantenimiento o deprecado según autor",
-      "application_risk": "No usar como vía principal de instalación. Consultar openai/plugins y documentación actual; cada skill puede tener licencia propia.",
+      "application_risk": "La documentación es histórica. Revisa la alternativa que indica el propio equipo antes de elegir una integración.",
       "frontier": [
         {
           "code": "F06",
@@ -1508,20 +1508,20 @@
         }
       ],
       "capabilities": [
-        "Ejemplos de plugins de Codex y manifiestos"
+        "Catálogo de complementos para Codex. Sus directorios muestran cómo se agrupan instrucciones, conectores y ejemplos para distintos flujos de trabajo."
       ],
       "use_cases": [
         "Identificar qué permisos y conectores requiere un complemento antes de añadirlo a un entorno de trabajo.",
         "Estudio de extensiones de agentes"
       ],
       "limitations": [
-        "Revisar permisos, archivos e instrucciones antes de instalar."
+        "Comprueba los permisos de cada conector y evita compartir claves o información de trabajo."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Repositorio público consultado en GitHub. Revisa requisitos de ejecución y posibles servicios de pago.",
       "maturity": null,
-      "application_risk": "Revisar licencias de cada plugin, permisos de conectores, uso de claves y compatibilidad antes de instalar.",
+      "application_risk": "Comprueba los permisos de cada conector y evita compartir claves o información de trabajo.",
       "frontier": [],
       "relations": []
     },
@@ -1540,20 +1540,20 @@
         }
       ],
       "capabilities": [
-        "Habilidades empaquetadas para agentes de código"
+        "Guías de Vercel Labs que ayudan a revisar componentes React y proyectos Next.js en aspectos como rendimiento, diseño de interfaces y costos."
       ],
       "use_cases": [
         "Revisar un componente React propio en busca de problemas de rendimiento y accesibilidad.",
         "Auditoría de calidad y rendimiento de aplicaciones propias"
       ],
       "limitations": [
-        "Las recomendaciones requieren validación; revisar scripts y accesos."
+        "Comprueba si la regla corresponde a la versión de tu proyecto y revisa los cambios antes de aplicarlos."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Repositorio público consultado en GitHub. Revisa requisitos de ejecución y posibles servicios de pago.",
       "maturity": null,
-      "application_risk": "Consultar licencias de archivos y versiones de reglas; auditar cambios antes de ejecutar recomendaciones.",
+      "application_risk": "Comprueba si la regla corresponde a la versión de tu proyecto y revisa los cambios antes de aplicarlos.",
       "frontier": [],
       "relations": []
     },
@@ -2537,7 +2537,7 @@
         }
       ],
       "capabilities": [
-        "Consulta de información de perfil y de cuentas comerciales según el autor."
+        "Proyecto vinculado a una API de terceros relacionada con WhatsApp. Permite analizar qué responsabilidades de privacidad implica depender de un intermediario."
       ],
       "use_cases": [
         "Evaluar la privacidad de una cuenta propia y el alcance de servicios de terceros.",
@@ -2576,7 +2576,7 @@
         }
       ],
       "capabilities": [
-        "Búsqueda por alias o correo, informes PDF y CSV y análisis opcional con IA."
+        "Proyecto de investigación sobre identificadores públicos. La ficha ilustra los errores de atribución que surgen cuando personas diferentes utilizan alias similares."
       ],
       "use_cases": [
         "Revisar los falsos positivos que puede introducir un informe automático sobre identidad digital.",
@@ -4446,19 +4446,19 @@
         }
       ],
       "capabilities": [
-        "Compilación pública de configuraciones y supuestos prompts de asistentes y herramientas de programación con IA para investigación comparada."
+        "Archivo que reúne configuraciones atribuidas a distintos asistentes de IA. Sirve para estudiar cómo una comunidad documenta versiones y procedencia de textos."
       ],
       "use_cases": [
         "Comparar cómo distintas colecciones describen la organización de instrucciones de asistentes, sin asumir autenticidad."
       ],
       "limitations": [
-        "No hay garantía de autenticidad, actualidad o derecho de reutilización; el material atribuido a terceros puede estar sujeto a copyright o restricciones."
+        "No se corroboraron el origen ni la vigencia de cada texto. Omite información confidencial."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Repositorio público consultado en GitHub. Revisa requisitos de ejecución y posibles servicios de pago.",
       "maturity": null,
-      "application_risk": "No hay garantía de autenticidad, actualidad o derecho de reutilización; el material atribuido a terceros puede estar sujeto a copyright o restricciones.",
+      "application_risk": "No se corroboraron el origen ni la vigencia de cada texto. Omite información confidencial.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools"
@@ -4477,19 +4477,19 @@
         }
       ],
       "capabilities": [
-        "Archivo comunitario que afirma documentar versiones de prompts de numerosos asistentes y agentes de IA, con actualización frecuente."
+        "Colección comunitaria de textos atribuidos a sistemas de IA. Permite examinar cómo se presentan supuestas instrucciones y qué evidencia aporta cada registro."
       ],
       "use_cases": [
         "Estudiar cambios atribuidos a una interfaz de IA entre dos fechas, identificando versiones sin procedencia verificable."
       ],
       "limitations": [
-        "No asumir que los archivos representen prompts auténticos ni que la licencia CC0 se extienda a documentos propietarios de terceros."
+        "La presencia de un texto en la colección no demuestra que pertenezca a un proveedor concreto."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Repositorio público consultado en GitHub. Revisa requisitos de ejecución y posibles servicios de pago.",
       "maturity": null,
-      "application_risk": "No asumir que los archivos representen prompts auténticos ni que la licencia CC0 se extienda a documentos propietarios de terceros.",
+      "application_risk": "La presencia de un texto en la colección no demuestra que pertenezca a un proveedor concreto.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://github.com/asgeirtj/system_prompts_leaks"
@@ -4508,19 +4508,19 @@
         }
       ],
       "capabilities": [
-        "Colección de prompts atribuidos a servicios LLM; sus colaboradores solicitan pruebas reproducibles o enlaces rastreables."
+        "Recopilación de instrucciones atribuidas a servicios de modelos de lenguaje. Es útil para discutir la fiabilidad de fuentes secundarias y el origen de las atribuciones."
       ],
       "use_cases": [
         "Separar ejemplos publicados por la comunidad de instrucciones confirmadas por sus titulares."
       ],
       "limitations": [
-        "Autenticidad, titularidad y consentimiento de publicación no confirmados; no reutilizar contenido propietario sin autorización."
+        "La atribución de cada ejemplo depende de la evidencia aportada por sus colaboradores."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Repositorio público consultado en GitHub. Revisa requisitos de ejecución y posibles servicios de pago.",
       "maturity": null,
-      "application_risk": "Autenticidad, titularidad y consentimiento de publicación no confirmados; no reutilizar contenido propietario sin autorización.",
+      "application_risk": "La atribución de cada ejemplo depende de la evidencia aportada por sus colaboradores.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://github.com/jujumilk3/leaked-system-prompts"
@@ -4942,19 +4942,19 @@
         }
       ],
       "capabilities": [
-        "Framework CTI/OSINT para encontrar y verificar sitios .onion y documentar evidencia con herramientas complementarias."
+        "Proyecto de inteligencia de amenazas descrito por su autor. La ficha sirve para evaluar la procedencia de afirmaciones sobre incidentes y sus limitaciones documentales."
       ],
       "use_cases": [
         "Valorar la calidad y trazabilidad de afirmaciones publicadas en informes de amenazas."
       ],
       "limitations": [
-        "No se encontró un archivo LICENSE verificable; el README anuncia GPL-3.0. No ejecutar scripts desconocidos sin revisión ni investigar sistemas ajenos."
+        "La revisión se limita a la documentación. Falta contrastar la declaración del README con un archivo de licencia independiente."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Repositorio público consultado en GitHub. Revisa requisitos de ejecución y posibles servicios de pago.",
       "maturity": null,
-      "application_risk": "No se encontró un archivo LICENSE verificable; el README anuncia GPL-3.0. No ejecutar scripts desconocidos sin revisión ni investigar sistemas ajenos.",
+      "application_risk": "La revisión se limita a la documentación. Falta contrastar la declaración del README con un archivo de licencia independiente.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://github.com/aryanguenthner/darkfox"
@@ -5934,19 +5934,19 @@
         }
       ],
       "capabilities": [
-        "Sitio de terceros que anuncia descargas de enlaces públicos de TikTok, incluidos archivos MP4."
+        "Una referencia indexada presenta Tiktokio como servicio de descarga de videos de TikTok. Quedan por confirmar el servicio actual y su tratamiento de los datos."
       ],
       "use_cases": [
         "Evaluar las condiciones de privacidad antes de compartir el enlace de una publicación propia."
       ],
       "limitations": [
-        "Solo se obtuvo información indexada. La disponibilidad directa y la privacidad del servicio siguen sin confirmar. No es un sitio oficial de TikTok. Evitar APK, permisos, inicios de sesión o extensiones no confiables; respetar derechos y preferencias del creador."
+        "El servicio es independiente de TikTok. Su disponibilidad y sus prácticas de privacidad siguen sin confirmar. Evita entregar credenciales o instalar archivos."
       ],
       "legal_context": [],
       "social_acceptance": null,
-      "access_context": "Solo se obtuvo información indexada. La disponibilidad directa y la privacidad del servicio siguen sin confirmar.",
+      "access_context": "El servicio es independiente de TikTok. Su disponibilidad y sus prácticas de privacidad siguen sin confirmar. Evita entregar credenciales o instalar archivos.",
       "maturity": null,
-      "application_risk": "Solo se obtuvo información indexada. La disponibilidad directa y la privacidad del servicio siguen sin confirmar. No es un sitio oficial de TikTok. Evitar APK, permisos, inicios de sesión o extensiones no confiables; respetar derechos y preferencias del creador.",
+      "application_risk": "El servicio es independiente de TikTok. Su disponibilidad y sus prácticas de privacidad siguen sin confirmar. Evita entregar credenciales o instalar archivos.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://tiktokio.bio"
@@ -6430,19 +6430,19 @@
         }
       ],
       "capabilities": [
-        "Aplicación Flask para consultar metadatos públicos de filtraciones sin descargar contenido robado."
+        "Proyecto que el autor relaciona con avisos públicos de filtraciones. Permite discutir qué evidencia se necesita para distinguir una alerta de una exposición confirmada."
       ],
       "use_cases": [
         "Distinguir la noticia de una posible filtración de una confirmación oficial del responsable de los datos."
       ],
       "limitations": [
-        "No tratar metadatos como prueba concluyente y respetar privacidad; licencia no localizada."
+        "Una coincidencia no confirma por sí sola la afectación de una persona u organización."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Repositorio público consultado en GitHub. Revisa requisitos de ejecución y posibles servicios de pago.",
       "maturity": null,
-      "application_risk": "No tratar metadatos como prueba concluyente y respetar privacidad; licencia no localizada.",
+      "application_risk": "Una coincidencia no confirma por sí sola la afectación de una persona u organización.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://github.com/Ivancastl/LeakScope"
@@ -6833,19 +6833,19 @@
         }
       ],
       "capabilities": [
-        "Agentes de programación componen videos como páginas web; el editor Studio permite modificar escenas, clips, gráficos y línea de tiempo."
+        "La descripción histórica de OpenFilm proponía editar escenas, clips y gráficos de video en una línea de tiempo basada en páginas web. La disponibilidad actual queda por confirmar."
       ],
       "use_cases": [
         "Conservar la referencia histórica de edición de video basada en páginas web mientras se aclara su disponibilidad."
       ],
       "limitations": [
-        "La dirección del repositorio devolvió 404. Hay una descripción histórica indexada, pero no se confirmó su disponibilidad actual. Requiere agente, Node y FFmpeg; verificar derechos de música e imágenes."
+        "La ruta del repositorio devolvió un error 404. La referencia indexada no acredita una versión disponible ni una licencia vigente."
       ],
       "legal_context": [],
       "social_acceptance": null,
-      "access_context": "La dirección del repositorio devolvió 404. Hay una descripción histórica indexada, pero no se confirmó su disponibilidad actual. Requiere agente, Node y FFmpeg; verificar derechos de música e imágenes.",
+      "access_context": "La ruta del repositorio devolvió un error 404. La referencia indexada no acredita una versión disponible ni una licencia vigente.",
       "maturity": null,
-      "application_risk": "La dirección del repositorio devolvió 404. Hay una descripción histórica indexada, pero no se confirmó su disponibilidad actual. Requiere agente, Node y FFmpeg; verificar derechos de música e imágenes.",
+      "application_risk": "La ruta del repositorio devolvió un error 404. La referencia indexada no acredita una versión disponible ni una licencia vigente.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://github.com/openfilm/openfilm"
@@ -7360,19 +7360,19 @@
         }
       ],
       "capabilities": [
-        "Referencia de investigación sobre el riesgo de robo de credenciales durante el inicio de sesión. Su interés documental es la protección de cuentas."
+        "Referencia documental sobre los riesgos del robo de credenciales y su impacto en la seguridad de las cuentas. El propósito de la ficha es la prevención."
       ],
       "use_cases": [
         "Entender el impacto de la sustracción de credenciales y las obligaciones de respuesta ante un incidente."
       ],
       "limitations": [
-        "Código de robo de credenciales. No instalar ni ejecutar en dispositivos reales; investigar únicamente en laboratorio aislado, propio y autorizado."
+        "Material potencialmente dañino. Limita la consulta al contexto documental y evita descargar o ejecutar archivos."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Repositorio público consultado en GitHub. Revisa requisitos de ejecución y posibles servicios de pago.",
       "maturity": null,
-      "application_risk": "Código de robo de credenciales. No instalar ni ejecutar en dispositivos reales; investigar únicamente en laboratorio aislado, propio y autorizado.",
+      "application_risk": "Material potencialmente dañino. Limita la consulta al contexto documental y evita descargar o ejecutar archivos.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://github.com/S12cybersecurity/LogonStealer"
@@ -7639,19 +7639,19 @@
         }
       ],
       "capabilities": [
-        "Artículo de laboratorio sobre ADStrike y orquestación de evaluaciones de Active Directory mediante IA; describe escenarios de defensa y ataque."
+        "Artículo de Hackers Arise sobre la automatización de evaluaciones de identidad en un laboratorio de Active Directory. Permite discutir los límites de una demostración."
       ],
       "use_cases": [
         "Distinguir una demostración de laboratorio de evidencia sobre un incidente real de identidad."
       ],
       "limitations": [
-        "Contenido de doble uso: aplicar solo en entornos aislados y dominios con autorización."
+        "La demostración corresponde a un entorno de laboratorio. Sus conclusiones requieren validación independiente."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Contenido de doble uso: aplicar solo en entornos aislados y dominios con autorización.",
+      "application_risk": "La demostración corresponde a un entorno de laboratorio. Sus conclusiones requieren validación independiente.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://hackers-arise.com/artificial-intelligence-ai-in-cybersecurity-part-28-using-adstrike-to-compromise-active-directory/"
@@ -7670,19 +7670,19 @@
         }
       ],
       "capabilities": [
-        "Artículo práctico de Hackers Arise sobre PentestCode en pruebas de seguridad web y redes y programas bug bounty autorizados."
+        "Artículo de Hackers Arise sobre PentestCode y el papel de los modelos de IA en evaluaciones de seguridad. Sirve para debatir la fiabilidad de las conclusiones automatizadas."
       ],
       "use_cases": [
         "Examinar el alcance y los límites de las afirmaciones de una reseña de seguridad asistida por IA."
       ],
       "limitations": [
-        "Ejecutar únicamente sobre sistemas propios o explícitamente autorizados; verificar límites de modelos externos."
+        "Las conclusiones del artículo dependen del entorno estudiado. Protege la información de tus sistemas y somete cualquier resultado a revisión humana."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Ejecutar únicamente sobre sistemas propios o explícitamente autorizados; verificar límites de modelos externos.",
+      "application_risk": "Las conclusiones del artículo dependen del entorno estudiado. Protege la información de tus sistemas y somete cualquier resultado a revisión humana.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://hackers-arise.com/artificial-intelligence-ai-in-cybersecurity-part-23-using-pentestcode-for-web-and-network-pentest/"
@@ -9364,8 +9364,15 @@
     {
       "review_status": "documentary_review",
       "existence": "source_observed",
-      "claims_status": "indirect_reference_only",
+      "claims_status": "author_documented_not_reproduced",
       "sources": [
+        {
+          "url": "https://mitpress.mit.edu/9780262048644/understanding-deep-learning/",
+          "blob_sha": null,
+          "kind": "publisher_page",
+          "reviewed_on": "2026-12-13",
+          "scope": "Ficha de MIT Press con autoría y alcance del libro. Los materiales complementarios tienen avisos propios."
+        },
         {
           "url": "https://udlbook.github.io/udlbook/",
           "blob_sha": null,
@@ -9381,13 +9388,13 @@
         "Seguir un capítulo sobre redes neuronales y relacionar sus ecuaciones con los ejemplos del texto."
       ],
       "limitations": [
-        "La consulta directa no devolvió texto suficiente. Se usó documentación complementaria o contenido indexado. La operación actual sigue sin comprobar. Contrasta los requisitos, la fecha y la edición con el tema que vas a estudiar."
+        "Comprueba la edición y la numeración de los capítulos antes de comparar una figura con la versión de la editorial."
       ],
       "legal_context": [],
       "social_acceptance": null,
-      "access_context": "La consulta directa no devolvió texto suficiente. Se usó documentación complementaria o contenido indexado. La operación actual sigue sin comprobar.",
+      "access_context": "Comprueba la edición y la numeración de los capítulos antes de comparar una figura con la versión de la editorial.",
       "maturity": null,
-      "application_risk": "La consulta directa no devolvió texto suficiente. Se usó documentación complementaria o contenido indexado. La operación actual sigue sin comprobar. Contrasta los requisitos, la fecha y la edición con el tema que vas a estudiar.",
+      "application_risk": "Comprueba la edición y la numeración de los capítulos antes de comparar una figura con la versión de la editorial.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://udlbook.github.io/udlbook/"
@@ -9412,13 +9419,13 @@
         "Decidir qué tareas de un proceso requieren intervención humana al diseñar un agente."
       ],
       "limitations": [
-        "Contrasta los requisitos, la fecha y la edición con el tema que vas a estudiar."
+        "Antes de delegar una decisión sensible, define quién revisa el resultado y qué sucede si el agente se equivoca. Las funciones disponibles varían según la versión."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Contrasta los requisitos, la fecha y la edición con el tema que vas a estudiar.",
+      "application_risk": "Antes de delegar una decisión sensible, define quién revisa el resultado y qué sucede si el agente se equivoca. Las funciones disponibles varían según la versión.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/"
@@ -9519,8 +9526,22 @@
     {
       "review_status": "documentary_review",
       "existence": "source_observed",
-      "claims_status": "indirect_reference_only",
+      "claims_status": "author_documented_not_reproduced",
       "sources": [
+        {
+          "url": "https://community.deeplearning.ai/",
+          "blob_sha": null,
+          "kind": "publisher_page",
+          "reviewed_on": "2026-12-13",
+          "scope": "El espacio de DeepLearning.AI identifica cursos completos y breves y los foros de consulta de cada uno."
+        },
+        {
+          "url": "https://www.coursera.org/partners/deeplearning-ai",
+          "blob_sha": null,
+          "kind": "publisher_page",
+          "reviewed_on": "2026-12-13",
+          "scope": "El perfil de DeepLearning.AI en Coursera describe la oferta de cursos que se presenta en esa plataforma."
+        },
         {
           "url": "https://www.deeplearning.ai/courses/",
           "blob_sha": null,
@@ -9530,19 +9551,19 @@
         }
       ],
       "capabilities": [
-        "Oferta educativa de DeepLearning.AI sobre aprendizaje automático e IA generativa, desde cursos breves hasta programas extensos."
+        "DeepLearning.AI ofrece formación en aprendizaje automático e inteligencia artificial. Su comunidad organiza preguntas por curso y distingue los cursos breves de los programas más extensos."
       ],
       "use_cases": [
         "Distinguir un curso introductorio de IA de una especialización que requiere programación."
       ],
       "limitations": [
-        "La consulta directa no devolvió texto suficiente. Se usó documentación complementaria o contenido indexado. La operación actual sigue sin comprobar. Contrasta los requisitos, la fecha y la edición con el tema que vas a estudiar."
+        "El catálogo del proveedor y el de Coursera pueden variar. Comprueba en la plataforma elegida qué unidades requieren inscripción, pago o conocimientos previos."
       ],
       "legal_context": [],
       "social_acceptance": null,
-      "access_context": "La consulta directa no devolvió texto suficiente. Se usó documentación complementaria o contenido indexado. La operación actual sigue sin comprobar.",
+      "access_context": "El catálogo del proveedor y el de Coursera pueden variar. Comprueba en la plataforma elegida qué unidades requieren inscripción, pago o conocimientos previos.",
       "maturity": null,
-      "application_risk": "La consulta directa no devolvió texto suficiente. Se usó documentación complementaria o contenido indexado. La operación actual sigue sin comprobar. Contrasta los requisitos, la fecha y la edición con el tema que vas a estudiar.",
+      "application_risk": "El catálogo del proveedor y el de Coursera pueden variar. Comprueba en la plataforma elegida qué unidades requieren inscripción, pago o conocimientos previos.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://deeplearning.ai"
@@ -9877,13 +9898,13 @@
         "Integrar una gráfica interactiva en React y comprobar si los valores también pueden leerse como tabla."
       ],
       "limitations": [
-        "Verifica los derechos del material y las condiciones de almacenamiento antes de subir archivos de clientes."
+        "Una gráfica puede ocultar diferencias si la escala está recortada. Revisa los ejes, muestra las unidades y evita publicar datos identificables de clientes."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Verifica los derechos del material y las condiciones de almacenamiento antes de subir archivos de clientes.",
+      "application_risk": "Una gráfica puede ocultar diferencias si la escala está recortada. Revisa los ejes, muestra las unidades y evita publicar datos identificables de clientes.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://evilcharts.com"
@@ -9908,13 +9929,13 @@
         "Prototipar una interfaz que muestre qué paso realiza un asistente y dónde puede detenerse."
       ],
       "limitations": [
-        "Verifica los derechos del material y las condiciones de almacenamiento antes de subir archivos de clientes."
+        "Comprueba en qué estado de la interfaz se solicita una confirmación. Un botón dibujado en un prototipo todavía requiere una acción implementada y probada."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Verifica los derechos del material y las condiciones de almacenamiento antes de subir archivos de clientes.",
+      "application_risk": "Comprueba en qué estado de la interfaz se solicita una confirmación. Un botón dibujado en un prototipo todavía requiere una acción implementada y probada.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://boardui.com"
@@ -9970,13 +9991,13 @@
         "Comparar posiciones y trayectorias de cuerpos del sistema solar en una visualización educativa."
       ],
       "limitations": [
-        "Comprueba zona, fecha de actualización y cobertura antes de tomar decisiones con estos datos."
+        "Una recreación de una misión puede representar un instante simulado. Comprueba la fecha y los créditos del modelo."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Comprueba zona, fecha de actualización y cobertura antes de tomar decisiones con estos datos.",
+      "application_risk": "Una recreación de una misión puede representar un instante simulado. Comprueba la fecha y los créditos del modelo.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://eyes.nasa.gov"
@@ -10057,19 +10078,19 @@
         }
       ],
       "capabilities": [
-        "Port no oficial orientado a dispositivos móviles; puede requerir archivos legítimos del juego."
+        "Proyecto comunitario que presenta una adaptación móvil de Halo CE. La página permite conocer el propósito de la adaptación y sus requisitos declarados."
       ],
       "use_cases": [
         "Identificar qué requisitos declara una adaptación móvil no oficial y cuáles dependen de contenido con derechos."
       ],
       "limitations": [
-        "Comprueba la autorización del material y los requisitos del navegador. La presencia de una adaptación comunitaria no acredita derechos sobre los archivos originales."
+        "El sitio es comunitario. Quedan pendientes la compatibilidad de cada dispositivo y los derechos sobre los contenidos originales."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Comprueba la autorización del material y los requisitos del navegador. La presencia de una adaptación comunitaria no acredita derechos sobre los archivos originales.",
+      "application_risk": "El sitio es comunitario. Quedan pendientes la compatibilidad de cada dispositivo y los derechos sobre los contenidos originales.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://hcemobile.com"
@@ -10094,13 +10115,13 @@
         "Distinguir el nombre antiguo de la ficha del proyecto que presenta ahora el destino."
       ],
       "limitations": [
-        "La dirección anterior de Halo CE web lleva ahora a Combat Lab. Revisa la identidad del proyecto antes de continuar. Comprueba la autorización del material y los requisitos del navegador. La presencia de una adaptación comunitaria no acredita derechos sobre los archivos originales."
+        "El enlace histórico ahora conduce a Combat Lab. Comprueba la identidad de la página antes de citarla como una versión anterior."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "La dirección anterior de Halo CE web lleva ahora a Combat Lab. Revisa la identidad del proyecto antes de continuar.",
       "maturity": null,
-      "application_risk": "La dirección anterior de Halo CE web lleva ahora a Combat Lab. Revisa la identidad del proyecto antes de continuar. Comprueba la autorización del material y los requisitos del navegador. La presencia de una adaptación comunitaria no acredita derechos sobre los archivos originales.",
+      "application_risk": "El enlace histórico ahora conduce a Combat Lab. Comprueba la identidad de la página antes de citarla como una versión anterior.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://mitchellhynes.com/halo/"
@@ -10125,13 +10146,13 @@
         "Analizar cómo el diseño de las rampas afecta la sensación de movimiento en una simulación web."
       ],
       "limitations": [
-        "Comprueba la autorización del material y los requisitos del navegador. La presencia de una adaptación comunitaria no acredita derechos sobre los archivos originales."
+        "Los créditos identifican aportaciones de varios autores. La compatibilidad y el permiso de redistribución dependen del elemento concreto."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Comprueba la autorización del material y los requisitos del navegador. La presencia de una adaptación comunitaria no acredita derechos sobre los archivos originales.",
+      "application_risk": "Los créditos identifican aportaciones de varios autores. La compatibilidad y el permiso de redistribución dependen del elemento concreto.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://surfd.net"
@@ -10150,19 +10171,19 @@
         }
       ],
       "capabilities": [
-        "Sitio no oficial relacionado con Skate 3; su ejecución y requisitos deben verificarse antes de usarlo."
+        "Proyecto de aficionados relacionado con Skate 3. Se conserva como referencia sobre adaptaciones de videojuegos de patinaje para navegador."
       ],
       "use_cases": [
         "Evaluar los requisitos de datos propios que declara una recreación comunitaria de patinaje."
       ],
       "limitations": [
-        "Comprueba la autorización del material y los requisitos del navegador. La presencia de una adaptación comunitaria no acredita derechos sobre los archivos originales."
+        "Quedan pendientes la autoría de los recursos gráficos, la disponibilidad de la versión y sus requisitos técnicos."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Comprueba la autorización del material y los requisitos del navegador. La presencia de una adaptación comunitaria no acredita derechos sobre los archivos originales.",
+      "application_risk": "Quedan pendientes la autoría de los recursos gráficos, la disponibilidad de la versión y sus requisitos técnicos.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://skate.aaddpp.lol"
@@ -10181,19 +10202,19 @@
         }
       ],
       "capabilities": [
-        "Adaptación no oficial de PES 6 para navegador; compatibilidad no garantizada."
+        "Página de Optijuegos sobre una adaptación comunitaria de PES 6 para navegador. Documenta el interés por preservar juegos deportivos de generaciones anteriores."
       ],
       "use_cases": [
         "Documentar el propósito histórico de una adaptación de un juego deportivo a navegador."
       ],
       "limitations": [
-        "Comprueba la autorización del material y los requisitos del navegador. La presencia de una adaptación comunitaria no acredita derechos sobre los archivos originales."
+        "La ficha no acredita el origen de los archivos de juego ni su compatibilidad con cada navegador."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Comprueba la autorización del material y los requisitos del navegador. La presencia de una adaptación comunitaria no acredita derechos sobre los archivos originales.",
+      "application_risk": "La ficha no acredita el origen de los archivos de juego ni su compatibilidad con cada navegador.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://pes6.optijuegos.net"
@@ -10212,19 +10233,19 @@
         }
       ],
       "capabilities": [
-        "Demostración no oficial de Half-Life en navegador; ejecución no garantizada."
+        "Demostración comunitaria de Half-Life en el navegador. Ilustra la distinción entre adaptar un programa y conservar los contenidos que utiliza."
       ],
       "use_cases": [
         "Investigar qué parte de una demostración corresponde al motor y qué parte a datos externos."
       ],
       "limitations": [
-        "Comprueba la autorización del material y los requisitos del navegador. La presencia de una adaptación comunitaria no acredita derechos sobre los archivos originales."
+        "El repositorio técnico y los archivos originales pueden tener condiciones distintas. No se comprobó una sesión de juego."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Comprueba la autorización del material y los requisitos del navegador. La presencia de una adaptación comunitaria no acredita derechos sobre los archivos originales.",
+      "application_risk": "El repositorio técnico y los archivos originales pueden tener condiciones distintas. No se comprobó una sesión de juego.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://pixelsuft.github.io/hl/"
@@ -10249,13 +10270,13 @@
         "Registrar el cambio de nombre y la retirada anunciada en la página del proyecto."
       ],
       "limitations": [
-        "El responsable anunció la retirada temporal del juego por una solicitud de derechos de autor. Comprueba la autorización del material y los requisitos del navegador. La presencia de una adaptación comunitaria no acredita derechos sobre los archivos originales."
+        "El responsable comunicó una retirada temporal por una solicitud sobre derechos de autor. El regreso del juego sigue sin confirmar."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "El responsable anunció la retirada temporal del juego por una solicitud de derechos de autor.",
       "maturity": "Servicio suspendido según el aviso del sitio",
-      "application_risk": "El responsable anunció la retirada temporal del juego por una solicitud de derechos de autor. Comprueba la autorización del material y los requisitos del navegador. La presencia de una adaptación comunitaria no acredita derechos sobre los archivos originales.",
+      "application_risk": "El responsable comunicó una retirada temporal por una solicitud sobre derechos de autor. El regreso del juego sigue sin confirmar.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://ovz-game-production.up.railway.app"
@@ -10311,13 +10332,13 @@
         "Preparar una imagen de producto con fondo transparente y revisar el contorno al ampliarla."
       ],
       "limitations": [
-        "El sitio redirige al editor de Canva. Comprueba el tratamiento de imágenes y las condiciones del proveedor de destino. Verifica los derechos del material y las condiciones de almacenamiento antes de subir archivos de clientes."
+        "El destino observado enlaza con Canva. En remove.bg, el uso gratuito está limitado a fines privados. Los planes y créditos se rigen por otras condiciones."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "El sitio redirige al editor de Canva. Comprueba el tratamiento de imágenes y las condiciones del proveedor de destino.",
       "maturity": null,
-      "application_risk": "El sitio redirige al editor de Canva. Comprueba el tratamiento de imágenes y las condiciones del proveedor de destino. Verifica los derechos del material y las condiciones de almacenamiento antes de subir archivos de clientes.",
+      "application_risk": "El destino observado enlaza con Canva. En remove.bg, el uso gratuito está limitado a fines privados. Los planes y créditos se rigen por otras condiciones.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://www.remove.bg"
@@ -10342,13 +10363,13 @@
         "Retirar una mancha de una fotografía propia conservando la versión original."
       ],
       "limitations": [
-        "Verifica los derechos del material y las condiciones de almacenamiento antes de subir archivos de clientes."
+        "El editor puede reconstruir detalles que nunca estuvieron en la foto. Conserva el original y señala el retoque si la imagen sirve como registro."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Verifica los derechos del material y las condiciones de almacenamiento antes de subir archivos de clientes.",
+      "application_risk": "El editor puede reconstruir detalles que nunca estuvieron en la foto. Conserva el original y señala el retoque si la imagen sirve como registro.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://cleanup.pictures"
@@ -10559,13 +10580,13 @@
         "Identificar los compromisos entre calidad, costo y latencia al diseñar un servicio de aprendizaje automático."
       ],
       "limitations": [
-        "Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo."
+        "Los costos y tiempos de respuesta de un ejemplo dependen de la carga y del equipo. Antes de extrapolarlos, mide un caso representativo de tu proyecto."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Repositorio público consultado en GitHub. Revisa requisitos de ejecución y posibles servicios de pago.",
       "maturity": null,
-      "application_risk": "Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo.",
+      "application_risk": "Los costos y tiempos de respuesta de un ejemplo dependen de la carga y del equipo. Antes de extrapolarlos, mide un caso representativo de tu proyecto.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://github.com/chiphuyen/dmls-book"
@@ -10900,13 +10921,13 @@
         "Identificar grupos y coincidencias en expresiones regulares de ejemplo cuando se restablezca el servicio."
       ],
       "limitations": [
-        "RegExr anuncia que el servicio se encuentra temporalmente fuera de línea por mantenimiento. No compartas registros que contengan datos personales al probar expresiones regulares."
+        "Comprueba el motor seleccionado antes de trasladar un patrón a otro lenguaje o versión del editor."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "RegExr anuncia que el servicio se encuentra temporalmente fuera de línea por mantenimiento.",
       "maturity": "Servicio suspendido según el aviso del sitio",
-      "application_risk": "RegExr anuncia que el servicio se encuentra temporalmente fuera de línea por mantenimiento. No compartas registros que contengan datos personales al probar expresiones regulares.",
+      "application_risk": "Comprueba el motor seleccionado antes de trasladar un patrón a otro lenguaje o versión del editor.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://regexr.com"
@@ -10931,13 +10952,13 @@
         "Estimar cuánto aumentaría el tamaño de una aplicación web al incluir una dependencia."
       ],
       "limitations": [
-        "Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo."
+        "El tamaño estimado de un paquete puede diferir del aumento real en tu aplicación. Compara dos compilaciones equivalentes, con la dependencia y sin ella."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo.",
+      "application_risk": "El tamaño estimado de un paquete puede diferir del aumento real en tu aplicación. Compara dos compilaciones equivalentes, con la dependencia y sin ella.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://bundlephobia.com"
@@ -10962,13 +10983,13 @@
         "Localizar las competencias básicas y avanzadas de una especialidad de desarrollo."
       ],
       "limitations": [
-        "Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo."
+        "Una ruta sugiere un orden de estudio. Contrasta sus etapas con las tareas del puesto o proyecto que te interesa antes de invertir tiempo en cada tema."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo.",
+      "application_risk": "Una ruta sugiere un orden de estudio. Contrasta sus etapas con las tareas del puesto o proyecto que te interesa antes de invertir tiempo en cada tema.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://roadmap.sh"
@@ -11024,13 +11045,13 @@
         "Elegir materiales introductorios sobre IA para un equipo con distintos niveles de experiencia."
       ],
       "limitations": [
-        "Contrasta los requisitos, la fecha y la edición con el tema que vas a estudiar."
+        "Verifica el idioma, la zona horaria y la disponibilidad de una grabación en la convocatoria. Evita prometer acceso posterior si el organizador aún no lo confirma."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Contrasta los requisitos, la fecha y la edición con el tema que vas a estudiar.",
+      "application_risk": "Verifica el idioma, la zona horaria y la disponibilidad de una grabación en la convocatoria. Evita prometer acceso posterior si el organizador aún no lo confirma.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://academy.openai.com"
@@ -11224,14 +11245,14 @@
     {
       "review_status": "documentary_review",
       "existence": "source_observed",
-      "claims_status": "indirect_reference_only",
+      "claims_status": "author_documented_not_reproduced",
       "sources": [
         {
           "url": "https://www.nasa.gov/stem-content/nasa-image-and-video-library/",
           "blob_sha": null,
-          "kind": "indexed_publication",
+          "kind": "publisher_page",
           "reviewed_on": "2026-12-13",
-          "scope": "Texto indexado o documentación del editor. No se confirmó la operación del servicio."
+          "scope": "La NASA describe su buscador de imágenes, videos y audio y los tipos de consulta disponibles."
         }
       ],
       "capabilities": [
@@ -11241,13 +11262,13 @@
         "Localizar el material de una misión de la NASA y conservar el crédito y la fecha de cada imagen."
       ],
       "limitations": [
-        "Conserva los créditos y consulta las condiciones de cada pieza, en especial cuando intervienen terceros."
+        "Los créditos y las excepciones pueden variar entre archivos de la misma misión. Revisa la ficha de la pieza concreta."
       ],
       "legal_context": [],
       "social_acceptance": null,
-      "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
+      "access_context": "Los créditos y las excepciones pueden variar entre archivos de la misma misión. Revisa la ficha de la pieza concreta.",
       "maturity": null,
-      "application_risk": "Conserva los créditos y consulta las condiciones de cada pieza, en especial cuando intervienen terceros.",
+      "application_risk": "Los créditos y las excepciones pueden variar entre archivos de la misma misión. Revisa la ficha de la pieza concreta.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://images.nasa.gov"
@@ -11262,23 +11283,23 @@
           "blob_sha": null,
           "kind": "indexed_publication",
           "reviewed_on": "2026-12-13",
-          "scope": "Texto indexado o documentación del editor. No se confirmó la operación del servicio."
+          "scope": "La página identifica Agents. No se obtuvo el documento completo para comprobar la edición."
         }
       ],
       "capabilities": [
-        "Documento de introducción a los agentes de IA alojado en Kaggle. Explica la interacción entre modelos, herramientas y coordinación de tareas."
+        "Referencia al documento Agents alojado en Kaggle. El resumen indexado presenta el papel de los modelos y las herramientas en un agente de IA."
       ],
       "use_cases": [
         "Reconocer cómo el documento distingue modelos, herramientas y coordinación en un agente."
       ],
       "limitations": [
-        "La consulta directa no devolvió texto suficiente. Se usó documentación complementaria o contenido indexado. La operación actual sigue sin comprobar. Contrasta los requisitos, la fecha y la edición con el tema que vas a estudiar."
+        "Kaggle mostró el título, sin texto suficiente para verificar el documento completo, su edición o los permisos de copia."
       ],
       "legal_context": [],
       "social_acceptance": null,
-      "access_context": "La consulta directa no devolvió texto suficiente. Se usó documentación complementaria o contenido indexado. La operación actual sigue sin comprobar.",
+      "access_context": "Kaggle mostró el título, sin texto suficiente para verificar el documento completo, su edición o los permisos de copia.",
       "maturity": null,
-      "application_risk": "La consulta directa no devolvió texto suficiente. Se usó documentación complementaria o contenido indexado. La operación actual sigue sin comprobar. Contrasta los requisitos, la fecha y la edición con el tema que vas a estudiar.",
+      "application_risk": "Kaggle mostró el título, sin texto suficiente para verificar el documento completo, su edición o los permisos de copia.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://www.kaggle.com/whitepaper-agents"
@@ -11286,30 +11307,37 @@
     {
       "review_status": "documentary_review",
       "existence": "source_observed",
-      "claims_status": "indirect_reference_only",
+      "claims_status": "author_documented_not_reproduced",
       "sources": [
+        {
+          "url": "https://karpathy.ai/",
+          "blob_sha": null,
+          "kind": "publisher_page",
+          "reviewed_on": "2026-12-13",
+          "scope": "Karpathy incluye la conferencia entre sus videos para público general. El enlace del autor conduce a la grabación con identificador zjkBMFhNj_g."
+        },
         {
           "url": "https://www.youtube.com/watch?v=zjkBMFhNj_g",
           "blob_sha": null,
-          "kind": "indexed_publication",
+          "kind": "publisher_page",
           "reviewed_on": "2026-12-13",
-          "scope": "Texto indexado o documentación del editor. No se confirmó la operación del servicio."
+          "scope": "Se verificaron el título y el reproductor de YouTube enlazados por el autor. La revisión no abarcó la grabación completa."
         }
       ],
       "capabilities": [
-        "Conferencia introductoria de Andrej Karpathy sobre cómo se entrenan y utilizan los modelos de lenguaje y cuáles son sus principales limitaciones."
+        "Andrej Karpathy presenta esta conferencia sobre modelos de lenguaje en su selección de videos para público general. Es una introducción para situar el tema antes de pasar a sus clases técnicas."
       ],
       "use_cases": [
-        "Identificar qué significan entrenamiento e inferencia a partir de una conferencia introductoria."
+        "Elegir entre la conferencia introductoria y la ruta técnica según la experiencia de la audiencia."
       ],
       "limitations": [
-        "Se corrigió la dirección de la conferencia. El enlace anterior se conserva como identificador de favoritos. Contrasta los requisitos, la fecha y la edición con el tema que vas a estudiar."
+        "Se confirmó la autoría y el enlace de la conferencia. Para atribuir una afirmación concreta revisa el minuto correspondiente o la transcripción."
       ],
       "legal_context": [],
       "social_acceptance": null,
-      "access_context": "Se corrigió la dirección de la conferencia. El enlace anterior se conserva como identificador de favoritos.",
+      "access_context": "Se confirmó la autoría y el enlace de la conferencia. Para atribuir una afirmación concreta revisa el minuto correspondiente o la transcripción.",
       "maturity": null,
-      "application_risk": "Se corrigió la dirección de la conferencia. El enlace anterior se conserva como identificador de favoritos. Contrasta los requisitos, la fecha y la edición con el tema que vas a estudiar.",
+      "application_risk": "Se confirmó la autoría y el enlace de la conferencia. Para atribuir una afirmación concreta revisa el minuto correspondiente o la transcripción.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://youtube.com/watch?v=zjkBMFhNzNc"
@@ -11317,14 +11345,14 @@
     {
       "review_status": "documentary_review",
       "existence": "source_observed",
-      "claims_status": "indirect_reference_only",
+      "claims_status": "author_documented_not_reproduced",
       "sources": [
         {
           "url": "https://aws.amazon.com/es/training/digital/",
           "blob_sha": null,
-          "kind": "indexed_publication",
+          "kind": "publisher_page",
           "reviewed_on": "2026-12-13",
-          "scope": "Texto indexado o documentación del editor. No se confirmó la operación del servicio."
+          "scope": "AWS describe sus cursos digitales, prácticas y modalidades de acceso."
         }
       ],
       "capabilities": [
@@ -11334,13 +11362,13 @@
         "Elegir material de formación para una función de trabajo en servicios de nube de AWS."
       ],
       "limitations": [
-        "Contrasta los requisitos, la fecha y la edición con el tema que vas a estudiar."
+        "El acceso a un curso puede diferir del acceso a sus laboratorios o a un examen de certificación."
       ],
       "legal_context": [],
       "social_acceptance": null,
-      "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
+      "access_context": "El acceso a un curso puede diferir del acceso a sus laboratorios o a un examen de certificación.",
       "maturity": null,
-      "application_risk": "Contrasta los requisitos, la fecha y la edición con el tema que vas a estudiar.",
+      "application_risk": "El acceso a un curso puede diferir del acceso a sus laboratorios o a un examen de certificación.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://skillbuilder.aws"
@@ -11427,13 +11455,13 @@
         "Comparar la sintaxis de una misma estructura de datos en dos lenguajes."
       ],
       "limitations": [
-        "Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo."
+        "Un ejemplo breve puede omitir diferencias de versión, tipos o manejo de errores. Comprueba su significado en el manual del lenguaje antes de enseñarlo."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo.",
+      "application_risk": "Un ejemplo breve puede omitir diferencias de versión, tipos o manejo de errores. Comprueba su significado en el manual del lenguaje antes de enseñarlo.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://learnxinyminutes.com"
@@ -11452,7 +11480,7 @@
         }
       ],
       "capabilities": [
-        "Escáner oficial de vulnerabilidades de dependencias de software y contenedores; utilizable en terminal y CI/CD con datos de OSV.dev."
+        "Herramienta de Google que compara las dependencias de un proyecto propio con avisos de seguridad de OSV para ayudar a priorizar actualizaciones."
       ],
       "use_cases": [
         "Comprobar qué dependencias de un proyecto propio requieren una actualización de seguridad."
@@ -11483,7 +11511,7 @@
         }
       ],
       "capabilities": [
-        "Base de datos abierta de vulnerabilidades de software, con versiones afectadas y una API pública."
+        "Base de avisos de seguridad organizada por ecosistema, paquete y versión. Cada registro ayuda a localizar la fuente original antes de tomar decisiones de mantenimiento."
       ],
       "use_cases": [
         "Verificar qué versiones de una biblioteca están mencionadas en un aviso público."
@@ -11638,19 +11666,19 @@
         }
       ],
       "capabilities": [
-        "Runtime de código abierto para ejecutar flotas de agentes autónomos en entornos aislados con protección a nivel de kernel."
+        "Entorno de ejecución de NVIDIA que separa los agentes de IA del sistema anfitrión. Su documentación presenta controles para delimitar los recursos de cada tarea."
       ],
       "use_cases": [
         "Diseñar límites de acceso a archivos y recursos de cómputo para un asistente local."
       ],
       "limitations": [
-        "Limita la consulta al contexto defensivo y a sistemas propios o expresamente autorizados. Los resultados requieren validación humana."
+        "Trabaja en un entorno propio con datos de prueba. Verifica qué recursos puede usar el agente y conserva una revisión humana para las acciones sensibles."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Limita la consulta al contexto defensivo y a sistemas propios o expresamente autorizados. Los resultados requieren validación humana.",
+      "application_risk": "Trabaja en un entorno propio con datos de prueba. Verifica qué recursos puede usar el agente y conserva una revisión humana para las acciones sensibles.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://docs.nvidia.com/openshell/latest"
@@ -11762,19 +11790,19 @@
         }
       ],
       "capabilities": [
-        "Auditor asíncrono y de alto rendimiento en Rust para validar masivamente enlaces web en CI/CD y prevenir enlaces rotos."
+        "Verificador de enlaces escrito en Rust. Permite detectar referencias que requieren revisión en la documentación de un proyecto."
       ],
       "use_cases": [
         "Detectar enlaces desactualizados en la documentación de un proyecto antes de publicarla."
       ],
       "limitations": [
-        "Limita la consulta al contexto defensivo y a sistemas propios o expresamente autorizados. Los resultados requieren validación humana."
+        "Una demora, una restricción de acceso o un límite de consultas pueden parecer un enlace roto. Comprueba el destino manualmente antes de eliminarlo de tu documentación."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Limita la consulta al contexto defensivo y a sistemas propios o expresamente autorizados. Los resultados requieren validación humana.",
+      "application_risk": "Una demora, una restricción de acceso o un límite de consultas pueden parecer un enlace roto. Comprueba el destino manualmente antes de eliminarlo de tu documentación.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://lychee.cli.rs/"
@@ -12760,13 +12788,13 @@
         "Diseñar un cliente TypeScript que consulte herramientas de un servidor de prueba compatible."
       ],
       "limitations": [
-        "Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo."
+        "Los ejemplos de una versión del SDK pueden ser incompatibles con otra. Verifica qué versión usa el servidor de prueba y qué interfaces ofrece el paquete instalado."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo.",
+      "application_risk": "Los ejemplos de una versión del SDK pueden ser incompatibles con otra. Verifica qué versión usa el servidor de prueba y qué interfaces ofrece el paquete instalado.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://ts.sdk.modelcontextprotocol.io/v2/"
@@ -12774,30 +12802,30 @@
     {
       "review_status": "documentary_review",
       "existence": "source_observed",
-      "claims_status": "indirect_reference_only",
+      "claims_status": "author_documented_not_reproduced",
       "sources": [
         {
           "url": "https://blog.modelcontextprotocol.io/posts/2025-09-08-mcp-registry-preview/",
           "blob_sha": null,
-          "kind": "indexed_publication",
+          "kind": "publisher_page",
           "reviewed_on": "2026-12-13",
-          "scope": "Texto indexado o documentación del editor. No se confirmó la operación del servicio."
+          "scope": "El equipo de MCP explica la finalidad y el alcance inicial del registro en su anuncio de presentación."
         }
       ],
       "capabilities": [
-        "Catálogo central para descubrir y publicar servidores compatibles con Model Context Protocol."
+        "Directorio del proyecto Model Context Protocol donde los responsables de servidores publican metadatos para que otros usuarios puedan localizarlos y comparar versiones."
       ],
       "use_cases": [
         "Contrastar la identidad y los metadatos de un servidor MCP antes de decidir si se integra."
       ],
       "limitations": [
-        "La consulta directa no devolvió texto suficiente. Se usó documentación complementaria o contenido indexado. La operación actual sigue sin comprobar. Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo."
+        "El anuncio describe la finalidad del registro. La inclusión de un servidor no garantiza su seguridad, mantenimiento o disponibilidad."
       ],
       "legal_context": [],
       "social_acceptance": null,
-      "access_context": "La consulta directa no devolvió texto suficiente. Se usó documentación complementaria o contenido indexado. La operación actual sigue sin comprobar.",
+      "access_context": "El anuncio describe la finalidad del registro. La inclusión de un servidor no garantiza su seguridad, mantenimiento o disponibilidad.",
       "maturity": null,
-      "application_risk": "La consulta directa no devolvió texto suficiente. Se usó documentación complementaria o contenido indexado. La operación actual sigue sin comprobar. Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo.",
+      "application_risk": "El anuncio describe la finalidad del registro. La inclusión de un servidor no garantiza su seguridad, mantenimiento o disponibilidad.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://registry.modelcontextprotocol.io/docs"
@@ -13039,13 +13067,13 @@
         "Comparar los límites y permisos de las automatizaciones de navegador en un entorno de pruebas propio."
       ],
       "limitations": [
-        "Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo."
+        "Limita las pruebas a páginas propias con datos ficticios. Comprueba las versiones del navegador y del proyecto antes de atribuir un fallo a la interfaz."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Repositorio público consultado en GitHub. Revisa requisitos de ejecución y posibles servicios de pago.",
       "maturity": null,
-      "application_risk": "Comprueba versiones y dependencias en un proyecto de prueba antes de modificar un entorno de trabajo.",
+      "application_risk": "Limita las pruebas a páginas propias con datos ficticios. Comprueba las versiones del navegador y del proyecto antes de atribuir un fallo a la interfaz.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://github.com/whaleyxbt/patchright-enhanced"
@@ -13498,19 +13526,19 @@
         }
       ],
       "capabilities": [
-        "Guía de ingeniería sobre patrones recomendados de diseño: routing, chains, evaluadores y orquestadores."
+        "Artículo de Anthropic que compara flujos con pasos definidos y agentes que deciden cómo continuar una tarea. Ayuda a elegir entre ambos según la incertidumbre del trabajo."
       ],
       "use_cases": [
         "Contrastar un flujo con pasos predefinidos y uno donde el agente decide la secuencia."
       ],
       "limitations": [
-        "Contrasta los requisitos, la fecha y la edición con el tema que vas a estudiar."
+        "Un flujo más autónomo también puede aumentar el tiempo y el costo por tarea. Compara ambos diseños con los mismos ejemplos y registra los errores."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Contrasta los requisitos, la fecha y la edición con el tema que vas a estudiar.",
+      "application_risk": "Un flujo más autónomo también puede aumentar el tiempo y el costo por tarea. Compara ambos diseños con los mismos ejemplos y registra los errores.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://www.anthropic.com/engineering/building-effective-agents"
@@ -13529,19 +13557,19 @@
         }
       ],
       "capabilities": [
-        "Directrices para maximizar la calidad de código, pruebas y seguridad al usar agentes en terminal."
+        "Guía de Anthropic para organizar el contexto, revisar cambios y comprobar resultados al colaborar con Claude Code en un proyecto."
       ],
       "use_cases": [
         "Definir cuánto contexto y qué pruebas requiere una tarea de programación asistida."
       ],
       "limitations": [
-        "Contrasta los requisitos, la fecha y la edición con el tema que vas a estudiar."
+        "Antes de aceptar un cambio, revisa los archivos modificados y ejecuta las pruebas del proyecto. Excluye credenciales y datos de clientes del contexto compartido."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Contrasta los requisitos, la fecha y la edición con el tema que vas a estudiar.",
+      "application_risk": "Antes de aceptar un cambio, revisa los archivos modificados y ejecuta las pruebas del proyecto. Excluye credenciales y datos de clientes del contexto compartido.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://code.claude.com/docs/en/best-practices"
@@ -13580,30 +13608,30 @@
     {
       "review_status": "documentary_review",
       "existence": "source_observed",
-      "claims_status": "indirect_reference_only",
+      "claims_status": "author_documented_not_reproduced",
       "sources": [
         {
           "url": "https://resources.telegeography.com/2026-submarine-cable-map",
           "blob_sha": null,
-          "kind": "indexed_publication",
+          "kind": "publisher_page",
           "reviewed_on": "2026-12-13",
-          "scope": "Texto indexado o documentación del editor. No se confirmó la operación del servicio."
+          "scope": "TeleGeography presenta la edición 2026 del mapa y la opción de solicitar una licencia de datos."
         }
       ],
       "capabilities": [
-        "Mapa interactivo de sistemas de cables submarinos internacionales."
+        "Mapa de TeleGeography que representa sistemas de cables submarinos y sus puntos de conexión. La edición publicada permite comparar rutas entre regiones."
       ],
       "use_cases": [
         "Examinar la distribución geográfica de cables submarinos y la fecha de actualización del mapa."
       ],
       "limitations": [
-        "La consulta directa no devolvió texto suficiente. Se usó documentación complementaria o contenido indexado. La operación actual sigue sin comprobar. Comprueba zona, fecha de actualización y cobertura antes de tomar decisiones con estos datos."
+        "La edición consultada es de 2026. Las rutas representadas son esquemáticas y pueden cambiar entre ediciones."
       ],
       "legal_context": [],
       "social_acceptance": null,
-      "access_context": "La consulta directa no devolvió texto suficiente. Se usó documentación complementaria o contenido indexado. La operación actual sigue sin comprobar.",
+      "access_context": "La edición consultada es de 2026. Las rutas representadas son esquemáticas y pueden cambiar entre ediciones.",
       "maturity": null,
-      "application_risk": "La consulta directa no devolvió texto suficiente. Se usó documentación complementaria o contenido indexado. La operación actual sigue sin comprobar. Comprueba zona, fecha de actualización y cobertura antes de tomar decisiones con estos datos.",
+      "application_risk": "La edición consultada es de 2026. Las rutas representadas son esquemáticas y pueden cambiar entre ediciones.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://submarinecablemap.com"
@@ -13642,8 +13670,15 @@
     {
       "review_status": "documentary_review",
       "existence": "source_observed",
-      "claims_status": "indirect_reference_only",
+      "claims_status": "author_documented_not_reproduced",
       "sources": [
+        {
+          "url": "https://support.marinetraffic.com/en/articles/9552924-why-can-t-i-see-a-vessel-on-the-live-map",
+          "blob_sha": null,
+          "kind": "publisher_page",
+          "reviewed_on": "2026-12-13",
+          "scope": "La ayuda de MarineTraffic explica qué limita la visibilidad de una embarcación en Live Map."
+        },
         {
           "url": "https://support.marinetraffic.com/en/articles/9552663-the-ais-protocol",
           "blob_sha": null,
@@ -13653,19 +13688,19 @@
         }
       ],
       "capabilities": [
-        "Rastreo marítimo global de embarcaciones y cargueros mediante el sistema AIS."
+        "Mapa de tráfico marítimo basado en posiciones comunicadas por embarcaciones mediante AIS. Ayuda a interpretar recorridos y a entender por qué pueden faltar posiciones."
       ],
       "use_cases": [
         "Interpretar la antigüedad y cobertura de los datos de tráfico marítimo de un puerto comercial."
       ],
       "limitations": [
-        "La consulta directa no devolvió texto suficiente. Se usó documentación complementaria o contenido indexado. La operación actual sigue sin comprobar. Comprueba zona, fecha de actualización y cobertura antes de tomar decisiones con estos datos."
+        "Si un buque deja de aparecer, revisa la hora y la cobertura antes de interpretar el dato. Una posición ausente no prueba que el buque se haya detenido."
       ],
       "legal_context": [],
       "social_acceptance": null,
-      "access_context": "La consulta directa no devolvió texto suficiente. Se usó documentación complementaria o contenido indexado. La operación actual sigue sin comprobar.",
+      "access_context": "Si un buque deja de aparecer, revisa la hora y la cobertura antes de interpretar el dato. Una posición ausente no prueba que el buque se haya detenido.",
       "maturity": null,
-      "application_risk": "La consulta directa no devolvió texto suficiente. Se usó documentación complementaria o contenido indexado. La operación actual sigue sin comprobar. Comprueba zona, fecha de actualización y cobertura antes de tomar decisiones con estos datos.",
+      "application_risk": "Si un buque deja de aparecer, revisa la hora y la cobertura antes de interpretar el dato. Una posición ausente no prueba que el buque se haya detenido.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://marinetraffic.com"
@@ -13673,8 +13708,15 @@
     {
       "review_status": "documentary_review",
       "existence": "source_observed",
-      "claims_status": "indirect_reference_only",
+      "claims_status": "author_documented_not_reproduced",
       "sources": [
+        {
+          "url": "https://www.windy.com/-weather-radar-the-science-behind-the-colorful-images/articles/41513",
+          "blob_sha": null,
+          "kind": "publisher_page",
+          "reviewed_on": "2026-12-13",
+          "scope": "Windy explica cómo se interpreta la capa de radar y qué representa la intensidad mostrada."
+        },
         {
           "url": "https://www.windy.com/menu",
           "blob_sha": null,
@@ -13684,7 +13726,7 @@
         }
       ],
       "capabilities": [
-        "Modelo meteorológico interactivo de corrientes de aire, presiones y tormentas en tiempo real."
+        "Mapa meteorológico con capas de viento, presión y precipitación. Permite comparar pronósticos de diferentes modelos con observaciones de radar donde existe cobertura."
       ],
       "use_cases": [
         "Comparar pronósticos de lluvia para una misma zona y hora con diferentes modelos meteorológicos."
@@ -13694,7 +13736,7 @@
       ],
       "legal_context": [],
       "social_acceptance": null,
-      "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
+      "access_context": "Los modelos pueden discrepar. Para emergencias consulta los avisos de las autoridades locales.",
       "maturity": null,
       "application_risk": "Los modelos pueden discrepar. Para emergencias consulta los avisos de las autoridades locales.",
       "frontier": [],
@@ -13704,30 +13746,30 @@
     {
       "review_status": "documentary_review",
       "existence": "source_observed",
-      "claims_status": "indirect_reference_only",
+      "claims_status": "author_documented_not_reproduced",
       "sources": [
         {
           "url": "https://www.lightningmaps.org/",
           "blob_sha": null,
-          "kind": "indexed_publication",
+          "kind": "publisher_page",
           "reviewed_on": "2026-12-13",
-          "scope": "Texto indexado o documentación del editor. No se confirmó la operación del servicio."
+          "scope": "La interfaz acredita a Blitzortung.org y sus colaboradores como proveedores de los datos."
         }
       ],
       "capabilities": [
-        "Detección de impactos de rayos a nivel mundial en tiempo real mediante triangulación comunitaria."
+        "Mapa de actividad eléctrica atmosférica alimentado por una red comunitaria. Muestra detecciones recientes y su distribución geográfica dentro de la cobertura disponible."
       ],
       "use_cases": [
         "Distinguir las descargas registradas recientemente de una predicción de tormenta."
       ],
       "limitations": [
-        "La consulta directa no devolvió texto suficiente. Se usó documentación complementaria o contenido indexado. La operación actual sigue sin comprobar. Un mapa de observaciones puede tener retrasos y zonas sin cobertura. Consulta las alertas oficiales."
+        "La red puede omitir descargas o mostrarlas con retraso. Para decisiones de seguridad consulta las alertas oficiales de tu localidad."
       ],
       "legal_context": [],
       "social_acceptance": null,
-      "access_context": "La consulta directa no devolvió texto suficiente. Se usó documentación complementaria o contenido indexado. La operación actual sigue sin comprobar.",
+      "access_context": "La red puede omitir descargas o mostrarlas con retraso. Para decisiones de seguridad consulta las alertas oficiales de tu localidad.",
       "maturity": null,
-      "application_risk": "La consulta directa no devolvió texto suficiente. Se usó documentación complementaria o contenido indexado. La operación actual sigue sin comprobar. Un mapa de observaciones puede tener retrasos y zonas sin cobertura. Consulta las alertas oficiales.",
+      "application_risk": "La red puede omitir descargas o mostrarlas con retraso. Para decisiones de seguridad consulta las alertas oficiales de tu localidad.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://lightningmaps.org"
@@ -13746,7 +13788,7 @@
         }
       ],
       "capabilities": [
-        "Biblioteca digital global: Wayback Machine, software preservado, libros y grabaciones históricas."
+        "Biblioteca digital que preserva publicaciones, programas y capturas de páginas web. Wayback Machine permite consultar versiones históricas de una dirección."
       ],
       "use_cases": [
         "Buscar una versión histórica de una página y registrar la fecha exacta de captura."
@@ -13808,19 +13850,19 @@
         }
       ],
       "capabilities": [
-        "Mapa musical interactivo para explorar música por país y década."
+        "Mapa musical que permite elegir un país y una década para explorar grabaciones y situarlas en su contexto cultural."
       ],
       "use_cases": [
         "Explorar cómo cambia la selección musical de una región entre dos décadas."
       ],
       "limitations": [
-        "Comprueba zona, fecha de actualización y cobertura antes de tomar decisiones con estos datos."
+        "La selección es curatorial y puede variar. Una canción por sí sola no representa la producción de todo un país o una década."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Comprueba zona, fecha de actualización y cobertura antes de tomar decisiones con estos datos.",
+      "application_risk": "La selección es curatorial y puede variar. Una canción por sí sola no representa la producción de todo un país o una década.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://radiooooo.com"
@@ -13870,19 +13912,19 @@
         }
       ],
       "capabilities": [
-        "Lienzo colaborativo infinito y minimalista para diagramación y dibujo técnico rápido."
+        "Pizarra colaborativa en línea para ordenar ideas en un lienzo y elaborar diagramas. El proyecto también ofrece un kit de desarrollo para integrar el editor en aplicaciones."
       ],
       "use_cases": [
         "Bosquejar con un equipo las etapas de un proceso en una pizarra digital."
       ],
       "limitations": [
-        "Verifica los derechos del material y las condiciones de almacenamiento antes de subir archivos de clientes."
+        "Quien recibe el enlace podría tener permiso de edición. Prueba el acceso en modo de lectura y elimina datos privados del lienzo antes de enviarlo."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Verifica los derechos del material y las condiciones de almacenamiento antes de subir archivos de clientes.",
+      "application_risk": "Quien recibe el enlace podría tener permiso de edición. Prueba el acceso en modo de lectura y elimina datos privados del lienzo antes de enviarlo.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://tldraw.com"
@@ -13901,19 +13943,19 @@
         }
       ],
       "capabilities": [
-        "Herramienta virtual de bocetos de arquitectura y diagramas técnicos con estilo dibujado a mano."
+        "Editor de diagramas con trazos a mano alzada. Sirve para explicar una arquitectura, esbozar una pantalla o comparar versiones de una idea en equipo."
       ],
       "use_cases": [
         "Dibujar una arquitectura sencilla y exportarla como imagen para una explicación."
       ],
       "limitations": [
-        "Verifica los derechos del material y las condiciones de almacenamiento antes de subir archivos de clientes."
+        "Al exportar revisa si el archivo incluye datos editables de la escena. Evita compartir notas internas, nombres de clientes o detalles privados de infraestructura."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Verifica los derechos del material y las condiciones de almacenamiento antes de subir archivos de clientes.",
+      "application_risk": "Al exportar revisa si el archivo incluye datos editables de la escena. Evita compartir notas internas, nombres de clientes o detalles privados de infraestructura.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://excalidraw.com"
@@ -13963,19 +14005,19 @@
         }
       ],
       "capabilities": [
-        "Cliente web multijugador no oficial de QuakeWorld ejecutándose sobre WebAssembly."
+        "Cliente comunitario para explorar cómo se adaptó la experiencia de red de QuakeWorld al navegador."
       ],
       "use_cases": [
         "Documentar los requisitos de una iniciativa comunitaria de preservación de juegos multijugador."
       ],
       "limitations": [
-        "Comprueba la autorización del material y los requisitos del navegador. La presencia de una adaptación comunitaria no acredita derechos sobre los archivos originales."
+        "Quedan por comprobar la disponibilidad de las partidas y los requisitos del cliente comunitario."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Comprueba la autorización del material y los requisitos del navegador. La presencia de una adaptación comunitaria no acredita derechos sobre los archivos originales.",
+      "application_risk": "Quedan por comprobar la disponibilidad de las partidas y los requisitos del cliente comunitario.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://q1.pieter.com"
@@ -13994,19 +14036,19 @@
         }
       ],
       "capabilities": [
-        "Port de Quake II en navegador con aceleración WebGL y soporte para servidores dedicados."
+        "Adaptación web de Quake II que presenta el uso de WebGL para dibujar gráficos tridimensionales en el navegador."
       ],
       "use_cases": [
         "Estudiar qué datos necesita una versión web para recrear el entorno de un título de escritorio."
       ],
       "limitations": [
-        "Comprueba la autorización del material y los requisitos del navegador. La presencia de una adaptación comunitaria no acredita derechos sobre los archivos originales."
+        "El rendimiento depende del navegador y del equipo. La ficha no certifica que los materiales incluidos se puedan redistribuir."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Comprueba la autorización del material y los requisitos del navegador. La presencia de una adaptación comunitaria no acredita derechos sobre los archivos originales.",
+      "application_risk": "El rendimiento depende del navegador y del equipo. La ficha no certifica que los materiales incluidos se puedan redistribuir.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://q2.pieter.com"
@@ -14025,19 +14067,19 @@
         }
       ],
       "capabilities": [
-        "Implementación en WebGL/WASM del clásico shooter competitivo de id Software."
+        "Proyecto de navegador basado en Quake III Arena. Permite estudiar la evolución de las tecnologías web para gráficos interactivos."
       ],
       "use_cases": [
         "Comparar la compatibilidad de una adaptación comunitaria con la plataforma histórica."
       ],
       "limitations": [
-        "Comprueba la autorización del material y los requisitos del navegador. La presencia de una adaptación comunitaria no acredita derechos sobre los archivos originales."
+        "No se comprobó una partida ni la compatibilidad con cada dispositivo gráfico."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Comprueba la autorización del material y los requisitos del navegador. La presencia de una adaptación comunitaria no acredita derechos sobre los archivos originales.",
+      "application_risk": "No se comprobó una partida ni la compatibilidad con cada dispositivo gráfico.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://q3.pieter.com"
@@ -14056,19 +14098,19 @@
         }
       ],
       "capabilities": [
-        "Motor RTCW compilado para navegador; permite partidas multijugador en WebGL."
+        "Adaptación de Return to Castle Wolfenstein para navegador. Ilustra cómo cambia el entorno de ejecución de un juego creado originalmente para escritorio."
       ],
       "use_cases": [
         "Distinguir los componentes reutilizables del motor de los materiales originales con derechos."
       ],
       "limitations": [
-        "Comprueba la autorización del material y los requisitos del navegador. La presencia de una adaptación comunitaria no acredita derechos sobre los archivos originales."
+        "El acceso a funciones en red y los derechos sobre elementos del juego requieren comprobaciones independientes."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Comprueba la autorización del material y los requisitos del navegador. La presencia de una adaptación comunitaria no acredita derechos sobre los archivos originales.",
+      "application_risk": "El acceso a funciones en red y los derechos sobre elementos del juego requieren comprobaciones independientes.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://rtcw.pieter.com"
@@ -14093,13 +14135,13 @@
         "Revisar la atribución a los creadores originales y el alcance de una adaptación no oficial."
       ],
       "limitations": [
-        "Comprueba la autorización del material y los requisitos del navegador. La presencia de una adaptación comunitaria no acredita derechos sobre los archivos originales."
+        "Confirma qué funciones pertenecen al cliente web y cuáles corresponden al juego de escritorio."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Comprueba la autorización del material y los requisitos del navegador. La presencia de una adaptación comunitaria no acredita derechos sobre los archivos originales.",
+      "application_risk": "Confirma qué funciones pertenecen al cliente web y cuáles corresponden al juego de escritorio.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://ut.pieter.com"
@@ -14118,19 +14160,19 @@
         }
       ],
       "capabilities": [
-        "Port del juego Diablo para navegador; puede requerir archivos de una copia legítima."
+        "Adaptación comunitaria de Diablo para navegador. El responsable del proyecto advierte que el origen y los derechos de parte del paquete requieren revisión."
       ],
       "use_cases": [
         "Identificar qué parte de una adaptación para navegador depende de una copia autorizada del juego."
       ],
       "limitations": [
-        "Comprueba la autorización del material y los requisitos del navegador. La presencia de una adaptación comunitaria no acredita derechos sobre los archivos originales."
+        "El propio repositorio advierte dudas sobre la redistribución del archivo compilado. Una copia disponible en línea no resuelve esos derechos."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Comprueba la autorización del material y los requisitos del navegador. La presencia de una adaptación comunitaria no acredita derechos sobre los archivos originales.",
+      "application_risk": "El propio repositorio advierte dudas sobre la redistribución del archivo compilado. Una copia disponible en línea no resuelve esos derechos.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://johnimril.github.io/diablo_web/"
@@ -14149,19 +14191,19 @@
         }
       ],
       "capabilities": [
-        "Archivo de demostraciones técnicas y títulos clásicos compilados a WebAssembly."
+        "Un índice público presenta WASM Arcade como catálogo de adaptaciones a WebAssembly. Falta confirmar la disponibilidad y la procedencia de cada título."
       ],
       "use_cases": [
         "Analizar qué información de autoría y licencia ofrece un directorio de juegos para navegador."
       ],
       "limitations": [
-        "La consulta directa no devolvió texto suficiente. Se usó documentación complementaria o contenido indexado. La operación actual sigue sin comprobar. Comprueba la autorización del material y los requisitos del navegador. La presencia de una adaptación comunitaria no acredita derechos sobre los archivos originales."
+        "La descripción procede de referencias indexadas. Sigue pendiente contrastar el catálogo directamente con el responsable del sitio."
       ],
       "legal_context": [],
       "social_acceptance": null,
-      "access_context": "La consulta directa no devolvió texto suficiente. Se usó documentación complementaria o contenido indexado. La operación actual sigue sin comprobar.",
+      "access_context": "La descripción procede de referencias indexadas. Sigue pendiente contrastar el catálogo directamente con el responsable del sitio.",
       "maturity": null,
-      "application_risk": "La consulta directa no devolvió texto suficiente. Se usó documentación complementaria o contenido indexado. La operación actual sigue sin comprobar. Comprueba la autorización del material y los requisitos del navegador. La presencia de una adaptación comunitaria no acredita derechos sobre los archivos originales.",
+      "application_risk": "La descripción procede de referencias indexadas. Sigue pendiente contrastar el catálogo directamente con el responsable del sitio.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://wasmarcade.com"
@@ -14180,19 +14222,19 @@
         }
       ],
       "capabilities": [
-        "Port de investigación a WebAssembly que ejecuta el motor de Vice City en navegador."
+        "Proyecto experimental que documenta una adaptación de Vice City a WebAssembly. Permite distinguir la licencia del código publicado de los derechos del juego original."
       ],
       "use_cases": [
         "Revisar las condiciones de uso de archivos propios que exige una adaptación web comunitaria."
       ],
       "limitations": [
-        "Comprueba la autorización del material y los requisitos del navegador. La presencia de una adaptación comunitaria no acredita derechos sobre los archivos originales."
+        "La documentación técnica describe una adaptación. La revisión no comprobó una sesión de juego ni autoriza a distribuir archivos comerciales."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Comprueba la autorización del material y los requisitos del navegador. La presencia de una adaptación comunitaria no acredita derechos sobre los archivos originales.",
+      "application_risk": "La documentación técnica describe una adaptación. La revisión no comprobó una sesión de juego ni autoriza a distribuir archivos comerciales.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://joncodeofficial.github.io/gta-vice-city-wasm/"
@@ -14200,8 +14242,15 @@
     {
       "review_status": "documentary_review",
       "existence": "source_observed",
-      "claims_status": "indirect_reference_only",
+      "claims_status": "author_documented_not_reproduced",
       "sources": [
+        {
+          "url": "https://github.com/x8bitrain/webXash/blob/ff86609dac6f67b52a4731260dd9900e2e6fce65/README.md",
+          "blob_sha": "34fe15d8e72fd87a1a299526a7dd2beb7c4b1531",
+          "kind": "primary_documentation",
+          "reviewed_on": "2026-12-13",
+          "scope": "El README vincula la página pública con el proyecto WebXash y describe su relación con el motor."
+        },
         {
           "url": "https://x8bitrain.github.io/webXash/",
           "blob_sha": null,
@@ -14211,19 +14260,19 @@
         }
       ],
       "capabilities": [
-        "Reimplementación web del motor GoldSrc (Half-Life / CS) para pruebas en navegador."
+        "Interfaz de navegador que utiliza una versión del motor Xash3D compilada a WebAssembly. El autor explica qué proyectos se combinaron para realizar la adaptación."
       ],
       "use_cases": [
         "Estudiar los límites de compatibilidad de un motor trasladado a un entorno web."
       ],
       "limitations": [
-        "La consulta directa no devolvió texto suficiente. Se usó documentación complementaria o contenido indexado. La operación actual sigue sin comprobar. Comprueba la autorización del material y los requisitos del navegador. La presencia de una adaptación comunitaria no acredita derechos sobre los archivos originales."
+        "Se revisó la documentación del proyecto. La compatibilidad del navegador y los derechos sobre el contenido original quedan por comprobar."
       ],
       "legal_context": [],
       "social_acceptance": null,
-      "access_context": "La consulta directa no devolvió texto suficiente. Se usó documentación complementaria o contenido indexado. La operación actual sigue sin comprobar.",
+      "access_context": "Se revisó la documentación del proyecto. La compatibilidad del navegador y los derechos sobre el contenido original quedan por comprobar.",
       "maturity": null,
-      "application_risk": "La consulta directa no devolvió texto suficiente. Se usó documentación complementaria o contenido indexado. La operación actual sigue sin comprobar. Comprueba la autorización del material y los requisitos del navegador. La presencia de una adaptación comunitaria no acredita derechos sobre los archivos originales.",
+      "application_risk": "Se revisó la documentación del proyecto. La compatibilidad del navegador y los derechos sobre el contenido original quedan por comprobar.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://x8bitrain.github.io/webXash/"
@@ -14645,19 +14694,19 @@
         }
       ],
       "capabilities": [
-        "Proyecto de sistema operativo en Forth para equipos recuperados. El ensayo sobre su motivación solo pudo consultarse a través del índice de búsqueda."
+        "Proyecto de sistema operativo en Forth orientado a equipos recuperados. La motivación del autor se conoce aquí mediante una referencia indirecta al ensayo."
       ],
       "use_cases": [
         "Estudiar las premisas de un ensayo sobre preservación informática con componentes recuperados."
       ],
       "limitations": [
-        "El 12 de diciembre de 2026 no se pudo abrir el ensayo completo. La disponibilidad del enlace sigue sin confirmar."
+        "No se pudo consultar el ensayo completo. La explicación de sus motivos se mantiene como referencia indirecta."
       ],
       "legal_context": [],
       "social_acceptance": null,
-      "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
+      "access_context": "No se pudo consultar el ensayo completo. La explicación de sus motivos se mantiene como referencia indirecta.",
       "maturity": null,
-      "application_risk": "El 12 de diciembre de 2026 no se pudo abrir el ensayo completo. La disponibilidad del enlace sigue sin confirmar.",
+      "application_risk": "No se pudo consultar el ensayo completo. La explicación de sus motivos se mantiene como referencia indirecta.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://collapseos.org/why.html"
@@ -14727,8 +14776,15 @@
     {
       "review_status": "documentary_review",
       "existence": "source_observed",
-      "claims_status": "indirect_reference_only",
+      "claims_status": "author_documented_not_reproduced",
       "sources": [
+        {
+          "url": "https://nob.cs.ucdavis.edu/classes/ecs155-2005-04/handouts/iloveyou.pdf",
+          "blob_sha": null,
+          "kind": "publisher_page",
+          "reviewed_on": "2026-12-13",
+          "scope": "Documento de Matt Bishop alojado en UC Davis sobre el incidente de 2000."
+        },
         {
           "url": "https://nob.cs.ucdavis.edu/classes/ecs153-2011-02/handouts/iloveyou.pdf#page=1",
           "blob_sha": null,
@@ -14748,7 +14804,7 @@
       ],
       "legal_context": [],
       "social_acceptance": null,
-      "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
+      "access_context": "El documento es una fuente histórica. Las medidas de protección actuales requieren documentación vigente.",
       "maturity": null,
       "application_risk": "El documento es una fuente histórica. Las medidas de protección actuales requieren documentación vigente.",
       "frontier": [],
@@ -14820,8 +14876,15 @@
     {
       "review_status": "documentary_review",
       "existence": "source_observed",
-      "claims_status": "indirect_reference_only",
+      "claims_status": "author_documented_not_reproduced",
       "sources": [
+        {
+          "url": "https://ccdcoe.org/library/publications/malware-reverse-engineering-handbook/",
+          "blob_sha": null,
+          "kind": "publisher_page",
+          "reviewed_on": "2026-12-13",
+          "scope": "Registro bibliográfico de CCDCOE con la autoría, fecha y finalidad del manual."
+        },
         {
           "url": "https://www.ccdcoe.org/library/publications/malware-reverse-engineering-handbook/",
           "blob_sha": null,
@@ -14841,7 +14904,7 @@
       ],
       "legal_context": [],
       "social_acceptance": null,
-      "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
+      "access_context": "La antigüedad del manual exige contrastar herramientas y procedimientos con documentación actual.",
       "maturity": null,
       "application_risk": "La antigüedad del manual exige contrastar herramientas y procedimientos con documentación actual.",
       "frontier": [],
@@ -14934,7 +14997,7 @@
       ],
       "legal_context": [],
       "social_acceptance": null,
-      "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
+      "access_context": "No se pudo confirmar la URL vigente del aviso. Antes de aplicar sus recomendaciones, consulta la orientación actual de CISA.",
       "maturity": null,
       "application_risk": "No se pudo confirmar la URL vigente del aviso. Antes de aplicar sus recomendaciones, consulta la orientación actual de CISA.",
       "frontier": [],
@@ -15006,30 +15069,30 @@
     {
       "review_status": "documentary_review",
       "existence": "source_observed",
-      "claims_status": "indirect_reference_only",
+      "claims_status": "author_documented_not_reproduced",
       "sources": [
         {
           "url": "https://pwn.college/",
           "blob_sha": null,
-          "kind": "indexed_publication",
+          "kind": "publisher_page",
           "reviewed_on": "2026-12-13",
-          "scope": "Texto indexado o documentación del editor. No se confirmó la operación del servicio."
+          "scope": "La portada describe el programa de formación y los usos de sus materiales en el aula."
         }
       ],
       "capabilities": [
-        "Plataforma educativa con itinerarios de seguridad informática y ejercicios en entornos de aprendizaje designados."
+        "Plataforma educativa con itinerarios de seguridad informática, lecciones y actividades en entornos de práctica. Sus docentes explican cómo utilizar el material en clase."
       ],
       "use_cases": [
         "Evaluar el alcance y las normas de una plataforma educativa de seguridad antes de participar."
       ],
       "limitations": [
-        "La guía REA ya remite a la plataforma. La propuesta crea una sola entrada para su catálogo de cursos."
+        "Los permisos de uso docente se refieren a materiales concretos. Respeta las reglas de cada actividad y trabaja solo en el entorno autorizado."
       ],
       "legal_context": [],
       "social_acceptance": null,
-      "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
+      "access_context": "Los permisos de uso docente se refieren a materiales concretos. Respeta las reglas de cada actividad y trabaja solo en el entorno autorizado.",
       "maturity": null,
-      "application_risk": "La guía REA ya remite a la plataforma. La propuesta crea una sola entrada para su catálogo de cursos.",
+      "application_risk": "Los permisos de uso docente se refieren a materiales concretos. Respeta las reglas de cada actividad y trabaja solo en el entorno autorizado.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://pwn.college/dojos"
@@ -15037,30 +15100,30 @@
     {
       "review_status": "documentary_review",
       "existence": "source_observed",
-      "claims_status": "indirect_reference_only",
+      "claims_status": "author_documented_not_reproduced",
       "sources": [
         {
           "url": "https://www.nccgroup.com/research/check-out-our-new-microcorruption-challenges/",
           "blob_sha": null,
-          "kind": "indexed_publication",
+          "kind": "publisher_page",
           "reviewed_on": "2026-12-13",
-          "scope": "Texto indexado o documentación del editor. No se confirmó la operación del servicio."
+          "scope": "Los creadores de los retos explican en NCC Group su relación con la plataforma educativa. La disponibilidad actual sigue pendiente."
         }
       ],
       "capabilities": [
-        "Entorno educativo de seguridad embebida documentado por NCC Group. El acceso actual a los ejercicios queda por comprobar."
+        "Plataforma educativa de seguridad en sistemas embebidos. NCC Group documentó la creación de retos para ella, lo que acredita su trayectoria histórica."
       ],
       "use_cases": [
         "Estudiar la historia de una plataforma de aprendizaje y comprobar si su material sigue disponible."
       ],
       "limitations": [
-        "La portada no mostró texto legible al revisarla. No se comprobó que la plataforma o sus ejercicios estén disponibles."
+        "La portada no mostró texto legible al revisarla. NCC Group documenta los retos, pero queda pendiente comprobar si hoy se puede participar."
       ],
       "legal_context": [],
       "social_acceptance": null,
-      "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
+      "access_context": "La portada no mostró texto legible al revisarla. NCC Group documenta los retos, pero queda pendiente comprobar si hoy se puede participar.",
       "maturity": null,
-      "application_risk": "La portada no mostró texto legible al revisarla. No se comprobó que la plataforma o sus ejercicios estén disponibles.",
+      "application_risk": "La portada no mostró texto legible al revisarla. NCC Group documenta los retos, pero queda pendiente comprobar si hoy se puede participar.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://microcorruption.com/"
@@ -15137,23 +15200,23 @@
           "blob_sha": null,
           "kind": "publisher_page",
           "reviewed_on": "2026-12-13",
-          "scope": "Presentación pública del editor o responsable. La consulta se limita a contenido documental o indexado, sin probar el servicio."
+          "scope": "Se consultó la bienvenida en español y su apartado sobre atribución de las películas."
         }
       ],
       "capabilities": [
-        "Introducción en español a las partidas reproducibles mediante secuencias de entradas y emulación. La ruta original en inglés quedó sin confirmar."
+        "Guía en español de TASVideos sobre partidas asistidas por herramientas. Explica cómo una secuencia de entradas reproducida en un emulador permite documentar una partida."
       ],
       "use_cases": [
         "Distinguir una partida asistida por herramientas de una ejecución en tiempo real al leer su ficha."
       ],
       "limitations": [
-        "Se enlaza la versión en español. Se pudo consultar el texto indexado, pero el acceso directo fue irregular durante la revisión."
+        "El acceso directo a la ruta inglesa fue irregular. La guía en español sí pudo consultarse. Revisa las condiciones de cada película antes de publicarla."
       ],
       "legal_context": [],
       "social_acceptance": null,
       "access_context": "Página del proyecto. La consulta documental no comprueba el acceso a todas sus funciones.",
       "maturity": null,
-      "application_risk": "Se enlaza la versión en español. Se pudo consultar el texto indexado, pero el acceso directo fue irregular durante la revisión.",
+      "application_risk": "El acceso directo a la ruta inglesa fue irregular. La guía en español sí pudo consultarse. Revisa las condiciones de cada película antes de publicarla.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://tasvideos.org/ES/WelcomeToTASVideos"
@@ -15192,30 +15255,30 @@
     {
       "review_status": "documentary_review",
       "existence": "source_observed",
-      "claims_status": "indirect_reference_only",
+      "claims_status": "author_documented_not_reproduced",
       "sources": [
         {
           "url": "https://kitploit.com/en/tools/github/aryanguenthner/darkfox",
-          "kind": "indexed_publication",
-          "scope": "El índice del editor en inglés identifica la ficha y su autor. Falta comprobar la edición en español.",
           "blob_sha": null,
-          "reviewed_on": "2026-12-13"
+          "kind": "publisher_page",
+          "reviewed_on": "2026-12-13",
+          "scope": "Reseña en inglés de Kitploit. Se verificó qué proyecto describe, sin probar el programa."
         }
       ],
       "capabilities": [
-        "Reseña de Kitploit sobre DarkFox. Sitúa el proyecto en el ámbito de la inteligencia de amenazas y permite identificar la procedencia de la ficha."
+        "Reseña de Kitploit sobre DarkFox. Permite comparar cómo describe un directorio externo un proyecto de análisis de amenazas con lo que declara su autor."
       ],
       "use_cases": [
         "Distinguir una reseña externa de la documentación del proyecto al evaluar su procedencia."
       ],
       "limitations": [
-        "La edición en español sigue sin confirmar. La referencia en inglés solo acredita la reseña. Limita cualquier evaluación a información autorizada."
+        "Se pudo leer la reseña en inglés. La edición española y el funcionamiento de DarkFox siguen sin confirmar."
       ],
       "legal_context": [],
       "social_acceptance": null,
-      "access_context": "El índice del editor en inglés identifica la ficha y su autor. Falta comprobar la edición en español.",
+      "access_context": "Se pudo leer la reseña en inglés. La edición española y el funcionamiento de DarkFox siguen sin confirmar.",
       "maturity": null,
-      "application_risk": null,
+      "application_risk": "Se pudo leer la reseña en inglés. La edición española y el funcionamiento de DarkFox siguen sin confirmar.",
       "frontier": [],
       "relations": [],
       "resource_id": "https://kitploit.com/es/tools/github/aryanguenthner/darkfox?utm_campaign=kitploit&utm_content=374462&utm_medium=social&utm_source=x"
@@ -15265,7 +15328,7 @@
         }
       ],
       "capabilities": [
-        "Referencia a una adaptación comunitaria para navegador mediante WebAssembly. Sirve como caso de estudio sobre la conservación de software y sus dependencias."
+        "Referencia indirecta a una adaptación para navegador de The Simpsons Hit & Run mediante WebAssembly. La portada identifica el proyecto, pero falta comprobar su funcionamiento."
       ],
       "use_cases": [
         "Estudiar la conservación de un juego antiguo en navegador y separar motor de recursos artísticos."
@@ -15275,7 +15338,7 @@
       ],
       "legal_context": [],
       "social_acceptance": null,
-      "access_context": "El directorio PortedGames identifica el dominio y el formato WebAssembly. La referencia externa no certifica disponibilidad ni derechos.",
+      "access_context": "La portada y una referencia externa identifican el proyecto. Falta confirmar el funcionamiento y la autorización de los materiales originales.",
       "maturity": null,
       "application_risk": null,
       "frontier": [],
