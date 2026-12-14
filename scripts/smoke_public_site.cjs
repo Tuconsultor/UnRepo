@@ -117,10 +117,16 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
       // Stage 2: each card keeps complete factual copy, source URL and advisories.
       const integrity = await page.evaluate(() => {
         const failures = [];
+        const links = new Set();
         for (const item of resources) {
           const rendered = card(item);
           const meta = metadataFor(item);
           const val = (selector) => rendered.querySelector(selector)?.textContent || "";
+          const permalink = rendered.querySelector(".nx-permalink")?.href;
+          if (!permalink || !/#ficha=[0-9a-f]{8}$/.test(permalink) || links.has(permalink)
+              || !rendered.querySelector(".nx-copy-reference")) failures.push(item.url + ": reference");
+          links.add(permalink);
+          if (meta.sharing && !val(".nx-reference").includes(meta.sharing.guidance)) failures.push(item.url + ": guidance");
           if (val("h3") !== item.title) failures.push(item.url + ": title");
           if (val(".resource-desc") !== (item.desc || "Recurso disponible en su sitio original.")) failures.push(item.url + ": description");
           if (rendered.querySelector("a.external")?.getAttribute("href") !== (meta.destination || item.url)) failures.push(item.url + ": destination");
@@ -443,14 +449,14 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
       // Require exact public bytes before exercising the deployed feature.
       if (!PREVIEW_MODE) {
         await retry(async () => {
-          for (const rel of ["index.html","assets/js/catalog-details.js","frontier.html","assets/js/frontier-explorer.js","EPISTEMIC-INDEPENDENCE.md","data/catalog.json","data/catalog.schema.json","data/knowledge-v2.json","data/knowledge-v2.schema.json"]) {
+          for (const rel of ["index.html","assets/js/catalog-reference.js","assets/js/catalog-details.js","frontier.html","assets/js/frontier-explorer.js","EPISTEMIC-INDEPENDENCE.md","data/catalog.json","data/catalog.schema.json","data/knowledge-v2.json","data/knowledge-v2.schema.json"]) {
             const response=await page.request.get(BASE+rel+"?frontier="+Date.now(),{timeout:30000});
             assert.equal(response.status(),200,"Missing published file: "+rel);
             assert.ok((await response.body()).equals(fs.readFileSync(rel)),"Public bytes differ: "+rel);
           }
         }, "Frontier production parity", 32, 15000);
         await page.goto(BASE+"?frontier="+Date.now(),{waitUntil:"domcontentloaded"});
-        console.log("PASS Frontier public parity: nine exact files");
+        console.log("PASS Frontier public parity: ten exact files");
       }
       {
         assert.ok(await page.locator('a[href="./frontier.html"]').count(),"Frontier entrypoint missing");
@@ -523,9 +529,12 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
           assert.equal(await frontierPage.locator("#cards > article").count(),0);
           await frontierPage.locator("#reset").click();
           if(PREVIEW_MODE){
-            await frontierPage.locator("#rights").selectOption("pending");
-            const rights=JSON.parse(fs.readFileSync("data/catalog.json","utf8")).resources.filter(r=>/por verificar|sin confirmar|no verificad/i.test(r.license));
-            assert.ok((await frontierPage.locator("#state").textContent()).startsWith(rights.length+" "));
+            const all=JSON.parse(fs.readFileSync("data/catalog.json","utf8")).resources;
+            for(const status of ["reviewed","pending","partial","documented"]){
+              await frontierPage.locator("#rights").selectOption(status);
+              const rights=all.filter(r=>status==="reviewed"?r.sharing:r.sharing?.rights_status===status);
+              assert.ok(rights.length>0 && (await frontierPage.locator("#state").textContent()).startsWith(rights.length+" "));
+            }
             await frontierPage.locator("#reset").click();
             for(const kind of ["primary_documentation","publisher_page","indexed_publication"]){
               await frontierPage.locator("#evidence").selectOption(kind);
@@ -533,6 +542,39 @@ async function retry(fn, label, attempts = 8, delayMs = 15000) {
               assert.ok((await frontierPage.locator("#state").textContent()).startsWith(count+" "));
             }
             await frontierPage.locator("#reset").click();
+          }
+          if(PREVIEW_MODE || process.env.NEXUS_EXPECT_FRONTIER==="1"){
+            const book="Understanding Deep Learning";
+            await page.locator("#search").fill(book);
+            const perm=await page.locator("#catalog .nx-permalink").first().getAttribute("href");
+            assert.ok(perm.startsWith(BASE+"frontier.html#ficha="));
+            await page.locator("#search").fill("");
+            await frontierPage.goto(perm);
+            await frontierPage.reload({waitUntil:"domcontentloaded"});
+            await frontierPage.locator("#cards.focused article").waitFor();
+            assert.equal(await frontierPage.locator("#cards article").count(),1);
+            assert.equal(await frontierPage.locator("#cards article > h3").textContent(),book);
+            assert.ok(await frontierPage.locator("#cards details[open] .rights-links a").first().isVisible());
+            await frontierPage.context().grantPermissions(["clipboard-read","clipboard-write"],{origin:new URL(BASE).origin});
+            await frontierPage.bringToFront();
+            await frontierPage.locator(".nx-copy-reference").click();
+            await frontierPage.locator(".nx-reference [role=status]").filter({hasText:"copiada"}).waitFor();
+            const copied=await frontierPage.evaluate(()=>navigator.clipboard.readText());
+            for(const fragment of [perm,book,"MIT Press","Precaución","CC BY-NC-ND","Condiciones parciales"])assert.ok(copied.includes(fragment),fragment);
+            await frontierPage.setViewportSize({width:320,height:850});
+            assert.ok(await frontierPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+            await frontierPage.evaluate(()=>Object.defineProperty(navigator,"clipboard",{value:undefined,configurable:true}));
+            await frontierPage.locator(".nx-copy-reference").click();
+            assert.ok(await frontierPage.locator(".nx-reference textarea").isVisible());
+            assert.equal(await frontierPage.locator(".nx-reference textarea").inputValue(),copied);
+            await frontierPage.locator("#back-to-list").click();
+            assert.equal(await frontierPage.locator("#cards article").count(),24);
+            await frontierPage.goto(BASE+"frontier.html#ficha=invalid");
+            await frontierPage.locator("#state").filter({hasText:"No se encontró"}).waitFor();
+            assert.equal(await frontierPage.locator("#cards article").count(),0);
+            await frontierPage.locator("#back-to-list").click();
+            assert.equal(await frontierPage.evaluate(()=>location.hash),"");
+            console.log("PASS shareable card: stable link, citation, scope, mobile, manual copy and invalid hash");
           }
           await frontierPage.locator("#status").selectOption("pending_review");
           assert.ok((await frontierPage.locator("#state").textContent()).includes(String(expected-overlay.annotations.length)));

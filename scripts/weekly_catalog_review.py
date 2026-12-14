@@ -33,12 +33,19 @@ def inspect(snapshot, cache, today):
                 actions.append("Revisar la disponibilidad en GitHub (" + state + ")")
             if not data.get("checked_at") or (today - date.fromisoformat(data["checked_at"][:10])).days > 7:
                 actions.append("Actualizar la consulta de GitHub")
-        if any(word in r["license"].casefold() for word in ("por verificar", "sin confirmar", "no verificad")):
+        sharing = r.get("sharing", {})
+        status = sharing.get("rights_status")
+        if status == "pending":
             actions.append("Comprobar condiciones de uso antes de reutilizar")
+        elif status == "partial":
+            actions.append("Completar el alcance de los permisos por componente")
+        if sharing and (today - date.fromisoformat(sharing["checked_on"])).days >= 90:
+            actions.append("Renovar la revisión de condiciones de uso")
         items.append({
             "id": r["id"], "title": r["title"], "destination": r["source_url"],
             "example": r["use_cases"][0], "source": src or None, "kind": kind,
             "github_cache": data.get("status"), "checked_at": data.get("checked_at"),
+            "rights_status": status, "rights_sources": sharing.get("rights_sources", []),
             "notice": r["usage_notice"], "actions": actions,
         })
     if len({x["id"] for x in items}) != snapshot["resource_count"]:
